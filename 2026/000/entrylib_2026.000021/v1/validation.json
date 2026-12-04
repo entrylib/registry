@@ -1,0 +1,195 @@
+{
+ "validator": "claimset 0.47.0",
+ "spec": "0.47",
+ "screening": "screening-1",
+ "submission": {
+  "errors": [],
+  "warnings": [
+   {
+    "rule": "W25",
+    "where": "claims:C3",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the paper's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C6",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the paper's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C7",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the paper's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C8",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the paper's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C16",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the paper's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C19",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the paper's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W40",
+    "where": "evidence:E1.results",
+    "message": "14 result entries share the variable geometric mean MSE ratio: record them as a table, rows the compared units and columns the variables, and cite its rows (§3.4, Tables are the standard form)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A1.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A2.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A3.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A4.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A5.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C1.statement",
+    "message": "may hold more than one claim (semicolon; parenthesis): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C1.statement",
+    "message": "repeats 3 values of the tables it cites (1.255, 1, 0.9511): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C2.statement",
+    "message": "may hold more than one claim (semicolon; parenthesis): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C2.statement",
+    "message": "repeats 3 values of the tables it cites (1.23, 1, 0.7751): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C3.statement",
+    "message": "may hold more than one claim (semicolon; contrast 'but'; parenthesis): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C3.statement",
+    "message": "repeats 7 values of the tables it cites (1, 2, 0.2221, 0.2044, 1.358, 1.242, 4): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C4.statement",
+    "message": "may hold more than one claim (semicolon; contrast 'but'; parenthesis): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C4.statement",
+    "message": "repeats 7 values of the tables it cites (1, 2, 0.4581, 0.6964, 1.106, 1.003, 4): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C5.statement",
+    "message": "repeats 9 values of the tables it cites (9, 20, 1025, 5249, 160, 3968, 0, 0.75, 40.22): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C6.statement",
+    "message": "may hold more than one claim (contrast 'although'): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C6.statement",
+    "message": "repeats 5 values of the tables it cites (4, 13, 6, 3, 15): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C7.statement",
+    "message": "repeats 4 values of the tables it cites (0.5884, 1.9, 1.509, 0.9918): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C9.statement",
+    "message": "may hold more than one claim (semicolon): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C10.statement",
+    "message": "repeats 4 values of the tables it cites (22.93, 4.131, 0.8915, 0.9014): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C12.statement",
+    "message": "may hold more than one claim (parenthesis): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C12.statement",
+    "message": "repeats 4 values of the tables it cites (1.561, 13.99, 4.921e+23, 0.7846): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C13.statement",
+    "message": "repeats 4 values of the tables it cites (0.05977, 1.948e-23, 0.9982, 1.187): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C15.statement",
+    "message": "may hold more than one claim (contrast 'although'; parenthesis): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C15.statement",
+    "message": "repeats 5 values of the tables it cites (3, 20, 5, 20370, 0.9997): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C16.statement",
+    "message": "repeats 4 values of the tables it cites (0.7871, 0.9639, 1.012, 1.319): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W24",
+    "where": "claims:C18.statement",
+    "message": "repeats 4 values of the tables it cites (0.5059, 1.531, 0.8608, 3.493): state the pattern the paper concludes and cite the table or rows, repeating a value only when the conclusion turns on it; a claim that only retells a table is removed and the table cited where it is used (§3.4)"
+   },
+   {
+    "rule": "W6",
+    "where": "claims:C1,C2,C3,C4",
+    "message": "these claims share an identical scope; check that each scope fits its own claim"
+   },
+   {
+    "rule": "W6",
+    "where": "claims:C5,C6,C7,C10,C11,C12,C13,C14,C15,C16",
+    "message": "these claims share an identical scope; check that each scope fits its own claim"
+   },
+   {
+    "rule": "W2",
+    "where": "contributors:P1.record_source",
+    "message": "absent or self_reported; details are the agent's own account"
+   }
+  ]
+ },
+ "classifier": "OpenAlex/bert-base-multilingual-cased-finetuned-openalex-topic-classification-title-abstract@7856c776a1d10ae58ee91045af0776807910de96",
+ "subfield": {
+  "chosen_by": "guarantor",
+  "classifier": "openalex:subfields/1702"
+ }
+}
