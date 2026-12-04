@@ -1,0 +1,4021 @@
+{
+ "schema_version": "0.45",
+ "paper": {
+  "title": "Elementary images of the Kolmogorov-Gabor polynomial against neural networks on small data sets",
+  "contributions": [
+   "C1",
+   "C2",
+   "C5",
+   "C18"
+  ],
+  "autonomy": "human_supervised",
+  "contribution_record": "complete",
+  "origin": "native",
+  "exploration": {
+   "lab_record": "A7",
+   "questions": 1,
+   "hypotheses": {
+    "total": 4,
+    "supported": 0,
+    "not_supported": 2,
+    "inconclusive": 2,
+    "revised": 0,
+    "abandoned": 0,
+    "open": 0,
+    "from_exploration": 4
+   },
+   "tests": {
+    "total": 4,
+    "supported": 0,
+    "not_supported": 2,
+    "inconclusive": 2
+   },
+   "runs": {
+    "total": 34,
+    "confirmatory": 1,
+    "exploratory": 33,
+    "failed": 0
+   }
+  },
+  "study": "ei-mk-forecasting",
+  "licence": "CC-BY-4.0",
+  "classification": {
+   "subfield": "openalex:subfields/2002",
+   "keywords": [
+    "elementary image of the Kolmogorov-Gabor polynomial",
+    "nonlinear regression",
+    "neural networks",
+    "Kolmogorov-Arnold networks",
+    "forecast accuracy",
+    "small samples",
+    "polynomial networks"
+   ],
+   "topics": [
+    "openalex:T12261",
+    "openalex:T13487",
+    "openalex:T12404"
+   ]
+  },
+  "declarations": {
+   "funding": [
+    {
+     "funder": "Cara (Council for At-Risk Academics)",
+     "kind": "grant"
+    }
+   ],
+   "competing_interests": "None declared."
+  },
+  "highlights": [
+   "C5",
+   "C1",
+   "C18",
+   "D2"
+  ],
+  "sections": [
+   {
+    "title": "Planned test: EI against neural networks",
+    "claims": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ]
+   },
+   {
+    "title": "Size, complexity and the linear benchmark",
+    "claims": [
+     "C5",
+     "C6",
+     "C7"
+    ]
+   },
+   {
+    "title": "Extensions of EI: cubic first level, error models, networks",
+    "claims": [
+     "C8",
+     "C9",
+     "C10",
+     "C11",
+     "C12",
+     "C13"
+    ]
+   },
+   {
+    "title": "Principal components as factors",
+    "claims": [
+     "C14",
+     "C15",
+     "C16",
+     "C17"
+    ]
+   },
+   {
+    "title": "Time-ordered economic data",
+    "claims": [
+     "C18",
+     "C19"
+    ]
+   }
+  ],
+  "summary": "The study asked whether the elementary image of the Kolmogorov-Gabor polynomial with a sliding power, EI(m,k), a two-level model of a linear regression followed by a polynomial of its output, predicts held-out data more accurately than neural networks. On five small real data sets with 20 random splits each, it did not: tuned sigmoid and ReLU networks had about 1.5 times smaller squared errors overall, and EI(m,k) was more accurate only on one data set. Its comparison with a Kolmogorov-Arnold network and the comparison of fractional with integer powers were undecided. EI used 9 to 20 coefficients against hundreds to thousands for the networks and fitted in under 0.01 s. Exploratory variants (a cubic first level, a model of the errors, a two-level network of EI models, principal components) helped on the strongly nonlinear galaxy data but failed, sometimes badly, on the smallest or nearly linear data. On Danish quarterly money demand, EI(m,k) halved the one-step-ahead squared error of a linear regression and beat each network; on the 16-year Longley data it failed. One of the five planned data sets gave no result because of missing values.",
+  "id": "entrylib:2026.000021",
+  "version": 1,
+  "date": "2026-12-04",
+  "status": "active"
+ },
+ "contributors": [
+  {
+   "id": "P2",
+   "type": "human",
+   "name": "Sergey Svetunkov",
+   "orcid": "0000-0001-6251-7644",
+   "positions": [
+    "supervisor",
+    "guarantor"
+   ],
+   "credit_roles": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "writing_review_editing"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "agent",
+   "name": "Claude Code",
+   "credit_roles": [
+    "methodology",
+    "software",
+    "formal_analysis",
+    "data_curation",
+    "investigation",
+    "writing_original_draft"
+   ],
+   "positions": [
+    "author"
+   ],
+   "models": [
+    {
+     "model": "M1",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-12-02",
+    "end": "2026-12-04"
+   },
+   "tools": [
+    "code_execution",
+    "file_access",
+    "web_search"
+   ],
+   "system": {
+    "name": "Claude Code"
+   },
+   "label": "research",
+   "record_source": "self_reported",
+   "ai_tasks": [
+    {
+     "task": "analysis",
+     "extent": "full"
+    },
+    {
+     "task": "writing",
+     "extent": "full"
+    },
+    {
+     "task": "json_preparation",
+     "extent": "full"
+    }
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "EI(m,k) with integer powers",
+   "kind": "method",
+   "definition": "The elementary image of the Kolmogorov-Gabor polynomial with sliding integer power, for $m$ factors $x_1, \\dots, x_m$ and a target $y$. Its first level is a linear model fitted to $y$ by least squares on the training part, and its second level a polynomial of degree $k$ in the first level's output, fitted to $y$ by least squares on the training part with the first level held fixed:\n\n$$\\begin{aligned} \\acute{y} &= a_0 + \\sum_{i=1}^{m} a_i x_i \\\\ \\hat{y} &= b_0 + \\sum_{j=1}^{k} b_j \\acute{y}^{\\,j} \\end{aligned}$$\n\nThe power $k \\in \\{1, \\dots, m\\}$ is the one with the lowest mean squared error on the validation part. With $k = m$ the model is the elementary image EI(m) of [[B1:Svetunkov (2024)]]; with $k = 1$ it is a linear model. Before the powers are taken, $\\acute{y}$ is rescaled linearly to $[-1, 1]$ by its range on the training part, which leaves the fitted function unchanged.",
+   "symbol": "$\\mathrm{EI}(m,k)$",
+   "short": "EI integer",
+   "source": "B1"
+  },
+  {
+   "id": "D2",
+   "term": "EI(m,L) with fractional powers",
+   "kind": "method",
+   "definition": "The model of [[D1:EI(m,k) with integer powers]] with a second level of fractional powers of $\\acute{y}$:\n\n$$\\hat{y} = b_0 + \\sum_{l=1}^{L} b_l \\, \\acute{y}^{\\,p_l}, \\qquad p_l = \\frac{3 \\cdot 2l}{2m+1},$$\n\nso that every power is below 3. The number of terms $L \\in \\{1, \\dots, m\\}$ is chosen on the validation part. Since $2m+1$ is odd, $\\acute{y}^{\\,p_l}$ is the real $(2m+1)$-th root of $\\acute{y}$ raised to the even power $6l$, so that $\\acute{y}^{\\,p_l} = |\\acute{y}|^{p_l}$ and every term is symmetric about $\\acute{y} = 0$; $\\acute{y}$ is not rescaled.",
+   "symbol": "$\\mathrm{EI}(m,L)$",
+   "short": "EI fractional"
+  },
+  {
+   "id": "D12",
+   "term": "EI with a cubic first level",
+   "kind": "method",
+   "definition": "A variant of [[D2:EI(m,L) with fractional powers]] whose first level is a sum of cubic polynomials of the factors, fitted by least squares on the training part (the minimum-norm solution when it has more coefficients than training observations); a factor with values 0 and 1 only enters once:\n\n$$\\acute{y} = a_0 + \\sum_{i=1}^{m} \\left( a_{i1} x_i + a_{i2} x_i^2 + a_{i3} x_i^3 \\right)$$\n\nThe second level and the choice of $L$ are those of EI(m,L).",
+   "short": "EI cubic"
+  },
+  {
+   "id": "D13",
+   "term": "EI with an error model",
+   "kind": "method",
+   "definition": "A two-stage model. The first stage is [[D1:EI(m,k) with integer powers]] with power $k^{(1)}$, giving $\\hat{y}$. Its training errors $\\varepsilon = y - \\hat{y}$ are modelled by a second EI of the same factors, fitted in the same way with $\\varepsilon$ as its target, with power $k^{(2)} \\in \\{1, \\dots, m\\}$ chosen by the validation mean squared error of the error forecast; the forecast is their sum:\n\n$$\\begin{aligned} \\acute{\\varepsilon} &= c_0 + \\sum_{i=1}^{m} c_i x_i \\\\ \\hat{\\varepsilon} &= d_0 + \\sum_{j=1}^{k^{(2)}} d_j \\acute{\\varepsilon}^{\\,j} \\\\ \\hat{Y} &= \\hat{y} + \\hat{\\varepsilon} \\end{aligned}$$",
+   "short": "EI error"
+  },
+  {
+   "id": "D14",
+   "term": "EI with a fractional-power error model",
+   "kind": "method",
+   "definition": "As [[D13:EI with an error model]], but the second level of the error model has the fractional powers of [[D2:EI(m,L) with fractional powers]], with $L$ chosen on the validation part:\n\n$$\\hat{\\varepsilon} = d_0 + \\sum_{l=1}^{L} d_l \\, |\\acute{\\varepsilon}|^{p_l}$$",
+   "short": "EI error fractional"
+  },
+  {
+   "id": "D15",
+   "term": "EI with a signed fractional-power error model",
+   "kind": "method",
+   "definition": "As [[D14:EI with a fractional-power error model]], with odd terms in place of the symmetric ones:\n\n$$\\hat{\\varepsilon} = d_0 + \\sum_{l=1}^{L} d_l \\, \\operatorname{sign}(\\acute{\\varepsilon}) \\, |\\acute{\\varepsilon}|^{p_l}$$",
+   "short": "EI error signed"
+  },
+  {
+   "id": "D16",
+   "term": "polynomial network of EI models",
+   "kind": "method",
+   "definition": "A two-level network of [[D1:EI(m,k) with integer powers]] models. On level 1, for each factor $i$, the model $\\mathrm{EI}(m-1,k_i)$ of all factors except $x_i$ gives $\\hat{y}_i$, with $k_i \\in \\{1, \\dots, m-1\\}$ chosen on the validation part. On level 2, $\\mathrm{EI}(m,k)$ with $\\hat{y}_1, \\dots, \\hat{y}_m$ as its factors gives the forecast, with $k$ chosen on the validation part. Both levels are fitted on the training part, level 2 on the level-1 outputs for the training observations, which the level-1 models were fitted on [[B2:Svetunkov (2024)]].",
+   "short": "EI net",
+   "source": "B2"
+  },
+  {
+   "id": "D17",
+   "term": "polynomial network with cross-validated stacking",
+   "kind": "method",
+   "definition": "As [[D16:polynomial network of EI models]], except that level 2 is fitted on out-of-fold level-1 outputs: the training part is split at random into 5 blocks, and each block's $\\hat{y}_i$ comes from the level-1 model with the chosen $k_i$ fitted on the other 4 blocks. For the validation and test parts, the level-1 models fitted on the whole training part are used. The validation part only chooses $k_i$ and $k$.",
+   "short": "EI net CV"
+  },
+  {
+   "id": "D3",
+   "term": "LMM",
+   "kind": "method",
+   "definition": "Linear multifactor model $\\hat{y} = a_0 + \\sum_{i=1}^{m} a_i x_i$ fitted by least squares on the training part.",
+   "short": "LMM"
+  },
+  {
+   "id": "D4",
+   "term": "PLMMM",
+   "kind": "method",
+   "definition": "Power multiplicative multifactor model, fitted by least squares on $\\ln y$:\n\n$$\\hat{y} = a \\prod_{i} x_i^{b_i} \\prod_{d} e^{c_d z_d}$$\n\nwhere the continuous factors $x_i$ enter through their logarithms and the factors $z_d$ with values 0 and 1 without a logarithm; a continuous factor with values $\\le 0$ is first shifted by a constant so that its smallest value in the data set is 1. The forecast is the exponential of the fitted logarithm.",
+   "short": "PLMMM"
+  },
+  {
+   "id": "D5",
+   "term": "MLP",
+   "kind": "method",
+   "definition": "Fully connected neural network with two hidden layers of equal width and sigmoid activation, a linear output neuron, squared-error loss, full-batch Adam optimiser and early stopping on the validation part (patience 100 epochs, at most 3000 epochs); factors and target are standardised with training statistics inside the network. The width (8, 16, 32 or 64) and the learning rate ($10^{-3}$ or $10^{-2}$) are chosen on the validation part.",
+   "short": "MLP"
+  },
+  {
+   "id": "D6",
+   "term": "MLP-ReLU",
+   "kind": "method",
+   "definition": "As [[D5:MLP]] with ReLU activation in the hidden layers.",
+   "short": "MLP-ReLU"
+  },
+  {
+   "id": "D7",
+   "term": "KAN",
+   "kind": "method",
+   "definition": "Kolmogorov-Arnold network [[B4:Liu et al. (2024)]] with one hidden layer, as implemented in the pykan library: hidden width $m$ or $2m+1$ and 3 or 5 spline grid intervals, chosen on the validation part; 100 LBFGS steps; factors and target standardised with training statistics.",
+   "short": "KAN",
+   "source": "B4"
+  },
+  {
+   "id": "D18",
+   "term": "the neural networks",
+   "kind": "method",
+   "definition": "The three neural networks compared with EI: [[D5:MLP]], [[D6:MLP-ReLU]] and [[D7:KAN]].",
+   "members": [
+    "D5",
+    "D6",
+    "D7"
+   ]
+  },
+  {
+   "id": "D19",
+   "term": "principal components of the factors",
+   "kind": "method",
+   "definition": "The factors standardised with the means and standard deviations of the training part and projected on the eigenvectors of their training covariance matrix, in decreasing order of eigenvalue. A model run on them takes either all $m$ components or the first $q$, with $q$ chosen by the validation mean squared error of its forecast (for each $q$ the model chooses its own settings, its power ranging over $1, \\dots, q$).",
+   "short": "principal components"
+  },
+  {
+   "id": "D8",
+   "term": "small cross-sectional data sets",
+   "kind": "data",
+   "definition": "Five regression data sets of PMLB [[B3:Romano et al. (2021)]]: bodyfat (252 men; body fat percentage from age, weight, height and 10 body circumferences; the body density column, from which body fat is computed, is removed; $m = 13$), machine_cpu (209 processors; published relative performance from 6 characteristics), auto_price (201 cars of 1985; price from 22 characteristics, the categorical ones as 0/1 variables, 62 factors), galaxy (323 regions of the galaxy NGC 7531; velocity from 4 position variables) and pollution (60 cities of the United States; mortality from 15 climate, demographic and pollution variables). Values in their original units.",
+   "short": "small cross-sectional data",
+   "source": "B3"
+  },
+  {
+   "id": "D20",
+   "term": "time-ordered economic data sets",
+   "kind": "data",
+   "definition": "Three data sets of the datasets module of the statsmodels Python library: danish_data (Danish quarterly data 1974-1987, 55 quarters; target the log of real money, factors the logs of real income and prices and the bond and deposit rates), copper (world copper market 1951-1975, 25 years; target world consumption, factors the copper price, an income index, the aluminium price, an inventory index and a time trend) and longley (United States 1947-1962, 16 years; target total employment, factors the GNP deflator, GNP, the number unemployed, the armed forces, the population and the year).",
+   "short": "time-ordered data"
+  },
+  {
+   "id": "D9",
+   "term": "repeated 70/15/15 split",
+   "kind": "design",
+   "definition": "For each data set, 20 random splits (seeds 1 to 20) of the observations into training (70%), validation (15%) and test (15%) parts, the same for every model; each model is fitted on the training part, its settings are chosen on the validation part, and it is evaluated once on the test part, without refitting.",
+   "short": "70/15/15 split"
+  },
+  {
+   "id": "D21",
+   "term": "rolling one-step-ahead forecast",
+   "kind": "design",
+   "definition": "Each observation $t$ of the last 30% of a time-ordered series is forecast once from observations $0, \\dots, t-1$: the last $\\max(2, \\mathrm{round}(0.15\\,t))$ of them form the validation part and the rest the training part.",
+   "short": "rolling forecast"
+  },
+  {
+   "id": "D10",
+   "term": "test MSE",
+   "kind": "variable",
+   "definition": "Mean squared error of a model's forecasts on the test part of a split, in the squared units of $y$.",
+   "short": "test MSE"
+  },
+  {
+   "id": "D11",
+   "term": "MSE ratio",
+   "kind": "variable",
+   "definition": "For two models A and B evaluated on the same split, the ratio of their [[D10:test MSE]], A over B; summarised over splits and data sets by the geometric mean. A value below 1 means that A is more accurate than B. For a rolling forecast, the ratio of the mean squared errors over the forecast points.",
+   "short": "MSE ratio",
+   "unit": "1"
+  },
+  {
+   "id": "D22",
+   "term": "number of estimated coefficients",
+   "kind": "variable",
+   "definition": "Number of coefficients a model estimates for the settings chosen on a split: for EI(m,k), $(m+1) + (k+1)$; for a network, its weights and biases; for KAN, the trainable parameters of its spline layers.",
+   "short": "coefficients",
+   "unit": "1"
+  },
+  {
+   "id": "D23",
+   "term": "training time per split",
+   "kind": "variable",
+   "definition": "Wall time for fitting a model on one split, including the fits of every setting tried on the validation part, on 2 processor cores, recorded to 0.01 s (a time below 0.005 s is recorded as 0).",
+   "short": "training time",
+   "unit": "s"
+  },
+  {
+   "id": "D24",
+   "term": "chosen complexity",
+   "kind": "variable",
+   "definition": "The power $k$ of [[D1:EI(m,k) with integer powers]] or the number of terms $L$ of [[D2:EI(m,L) with fractional powers]] chosen on the validation part of a split.",
+   "short": "chosen k or L",
+   "unit": "1"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D1:EI(m,k) with integer powers]] did not have a lower [[D10:test MSE]] than [[D5:MLP]]: the geometric mean [[D11:MSE ratio]] of EI(m,k) over MLP across the 100 splits was 1.536 (95% bootstrap interval 1.255 to 1.957), and it was below 1 on 1 of the 5 data sets (bodyfat, 0.9511; on auto_price every fit failed and the ratio is 1).",
+   "about": {
+    "subject": "D1",
+    "relation": "does not have lower test MSE than",
+    "object": "D10",
+    "comparator": "D5",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1",
+      "E1.T2",
+      "E1.T4",
+      "E1.R1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H1",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory_with_deviations",
+   "planned_at": "2026-12-02T18:42:26Z",
+   "planned_at_anchor": "none",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "splits": 20,
+     "seeds": "1-20",
+     "sample": "5 data sets x 20 splits, fixed in advance; no stopping rule"
+    },
+    "quantities": {
+     "g1": {
+      "variable": "geometric mean MSE ratio",
+      "conditions": {
+       "comparison": "EI integer / MLP",
+       "data set": "all"
+      }
+     },
+     "w1": {
+      "variable": "data sets with geometric mean MSE ratio below 1",
+      "conditions": {
+       "comparison": "EI integer / MLP"
+      }
+     }
+    },
+    "supported": "g1 < 1 and w1 >= 4",
+    "not_supported": "g1 >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1"
+   },
+   "limitations": [
+    "L1",
+    "L3",
+    "L5"
+   ],
+   "name": "EI(m,k) is not more accurate than a tuned MLP",
+   "summary": "On five small real data sets, the polynomial model EI(m,k) made larger test errors than a sigmoid neural network tuned on the same validation data, overall about 1.5 times larger; it was more accurate on one data set only.",
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 62 factors"
+   },
+   "relations": [
+    {
+     "type": "qualifies",
+     "reference": "B2",
+     "note": "Svetunkov (2024) argues that the elementary image models nonlinearity more powerfully than artificial neural networks; here a sigmoid network tuned on validation data was more accurate on 4 of 5 small data sets."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "unanchored_plan"
+   ]
+  },
+  {
+   "id": "C2",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D1:EI(m,k) with integer powers]] did not have a lower [[D10:test MSE]] than [[D6:MLP-ReLU]]: the geometric mean [[D11:MSE ratio]] of EI(m,k) over MLP-ReLU across the 100 splits was 1.538 (95% bootstrap interval 1.23 to 2.013), and it was below 1 on 1 of the 5 data sets (bodyfat, 0.7751; on auto_price every fit failed and the ratio is 1).",
+   "about": {
+    "subject": "D1",
+    "relation": "does not have lower test MSE than",
+    "object": "D10",
+    "comparator": "D6",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1",
+      "E1.T2",
+      "E1.T4",
+      "E1.R2"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H2",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory_with_deviations",
+   "planned_at": "2026-12-02T18:42:26Z",
+   "planned_at_anchor": "none",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "splits": 20,
+     "seeds": "1-20",
+     "sample": "5 data sets x 20 splits, fixed in advance; no stopping rule"
+    },
+    "quantities": {
+     "g2": {
+      "variable": "geometric mean MSE ratio",
+      "conditions": {
+       "comparison": "EI integer / MLP-ReLU",
+       "data set": "all"
+      }
+     },
+     "w2": {
+      "variable": "data sets with geometric mean MSE ratio below 1",
+      "conditions": {
+       "comparison": "EI integer / MLP-ReLU"
+      }
+     }
+    },
+    "supported": "g2 < 1 and w2 >= 4",
+    "not_supported": "g2 >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1"
+   },
+   "limitations": [
+    "L1",
+    "L3",
+    "L5"
+   ],
+   "name": "EI(m,k) is not more accurate than a tuned MLP-ReLU",
+   "summary": "On five small real data sets, EI(m,k) made test errors about 1.5 times larger than a ReLU neural network tuned on the same validation data; it was more accurate on one data set only.",
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 62 factors"
+   },
+   "relations": [
+    {
+     "type": "qualifies",
+     "reference": "B2",
+     "note": "Svetunkov (2024) argues that the elementary image models nonlinearity more powerfully than artificial neural networks; here a ReLU network tuned on validation data was more accurate on 4 of 5 small data sets."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "unanchored_plan"
+   ]
+  },
+  {
+   "id": "C3",
+   "statement": "On the [[D8:small cross-sectional data sets]], whether [[D1:EI(m,k) with integer powers]] has a lower [[D10:test MSE]] than [[D7:KAN]] was not decided: the geometric mean [[D11:MSE ratio]] of EI(m,k) over KAN across the 100 splits was 0.5982 (95% bootstrap interval 0.443 to 0.8231), but it was below 1 on only 2 of the 5 data sets (bodyfat 0.2221, machine_cpu 0.2044) and above 1 on galaxy (1.358) and pollution (1.242; on auto_price every fit failed and the ratio is 1), fewer than the 4 the plan required.",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower test MSE than (undecided)",
+    "object": "D10",
+    "comparator": "D7",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1",
+      "E1.T2",
+      "E1.R3"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H3",
+    "outcome": "inconclusive"
+   },
+   "planning": "confirmatory_with_deviations",
+   "planned_at": "2026-12-02T18:42:26Z",
+   "planned_at_anchor": "none",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "splits": 20,
+     "seeds": "1-20",
+     "sample": "5 data sets x 20 splits, fixed in advance; no stopping rule"
+    },
+    "quantities": {
+     "g3": {
+      "variable": "geometric mean MSE ratio",
+      "conditions": {
+       "comparison": "EI integer / KAN",
+       "data set": "all"
+      }
+     },
+     "w3": {
+      "variable": "data sets with geometric mean MSE ratio below 1",
+      "conditions": {
+       "comparison": "EI integer / KAN"
+      }
+     }
+    },
+    "supported": "g3 < 1 and w3 >= 4",
+    "not_supported": "g3 >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1"
+   },
+   "limitations": [
+    "L1",
+    "L3",
+    "L5"
+   ],
+   "name": "EI(m,k) against KAN: undecided",
+   "summary": "Against a Kolmogorov-Arnold network, EI(m,k) was far more accurate on two data sets and less accurate on two others, so the planned rule, which asked for an advantage on at least four of five data sets, gave no verdict.",
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 62 factors"
+   },
+   "verifiability": "open",
+   "verifiability_flags": [
+    "unanchored_plan"
+   ]
+  },
+  {
+   "id": "C4",
+   "statement": "On the [[D8:small cross-sectional data sets]], whether [[D2:EI(m,L) with fractional powers]] has a lower [[D10:test MSE]] than [[D1:EI(m,k) with integer powers]] was not decided: the geometric mean [[D11:MSE ratio]] of EI(m,L) over EI(m,k) across the 100 splits was 0.8124 (95% bootstrap interval 0.6381 to 0.9871), but it was below 1 on only 2 of the 5 data sets (machine_cpu 0.4581, pollution 0.6964) and not on bodyfat (1.106) or galaxy (1.003; on auto_price every fit failed and the ratio is 1), fewer than the 4 the plan required.",
+   "about": {
+    "subject": "D2",
+    "relation": "has lower test MSE than (undecided)",
+    "object": "D10",
+    "comparator": "D1",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1",
+      "E1.T2",
+      "E1.R4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H4",
+    "outcome": "inconclusive"
+   },
+   "planning": "confirmatory_with_deviations",
+   "planned_at": "2026-12-02T18:42:26Z",
+   "planned_at_anchor": "none",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "splits": 20,
+     "seeds": "1-20",
+     "sample": "5 data sets x 20 splits, fixed in advance; no stopping rule"
+    },
+    "quantities": {
+     "g4": {
+      "variable": "geometric mean MSE ratio",
+      "conditions": {
+       "comparison": "EI fractional / EI integer",
+       "data set": "all"
+      }
+     },
+     "w4": {
+      "variable": "data sets with geometric mean MSE ratio below 1",
+      "conditions": {
+       "comparison": "EI fractional / EI integer"
+      }
+     }
+    },
+    "supported": "g4 < 1 and w4 >= 4",
+    "not_supported": "g4 >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1"
+   },
+   "limitations": [
+    "L1",
+    "L3"
+   ],
+   "name": "Fractional against integer powers: undecided",
+   "summary": "The variant of the model with fractional powers below 3 was clearly more accurate on two data sets and not on the other two, so the planned rule gave no verdict.",
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 62 factors"
+   },
+   "verifiability": "open",
+   "verifiability_flags": [
+    "unanchored_plan"
+   ]
+  },
+  {
+   "id": "C5",
+   "statement": "On each of the four [[D8:small cross-sectional data sets]] with usable results, [[D1:EI(m,k) with integer powers]] and [[D2:EI(m,L) with fractional powers]] estimated fewer coefficients and took less training time than each of [[D18:the neural networks]]: a median of 9 to 20 [[D22:estimated coefficients]] against 1025 to 5249 for MLP and MLP-ReLU and 160 to 3968 for KAN, and a median [[D23:training time per split]] of 0 s at the timing resolution against 0.75 to 40.22 s.",
+   "name": "EI is far smaller and faster to fit than the networks",
+   "summary": "The two EI models needed 9 to 20 coefficients and fitted in under a hundredth of a second, while the neural networks needed hundreds to thousands of coefficients and seconds to tens of seconds per fit.",
+   "about": {
+    "subject": "D1",
+    "relation": "estimates fewer coefficients and trains faster than",
+    "object": [
+     "D22",
+     "D23"
+    ],
+    "comparator": "D18",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E2",
+     "results": [
+      "E2.T1",
+      "E2.T2"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "high",
+     "rationale": "Exploratory: counts of coefficients and measured fitting times, not planned in advance; the counts follow from the model definitions and the chosen settings, and the differences span two to three orders of magnitude on every data set."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C6",
+   "statement": "On each of the four [[D8:small cross-sectional data sets]] with usable results, the median [[D24:chosen complexity]], the power $k$ of [[D1:EI(m,k) with integer powers]] chosen on the validation part, was below the number of factors $m$ (4 of 13 on bodyfat, 4 of 6 on machine_cpu, 3 of 4 on galaxy, 3 of 15 on pollution), although on single splits the chosen power reached $m$ on bodyfat and machine_cpu.",
+   "name": "Validation chooses a power below the number of factors",
+   "summary": "When the polynomial degree of EI(m,k) is chosen on validation data, it is typically 3 or 4, well below the number of factors, which the original elementary image EI(m) would use.",
+   "about": {
+    "subject": "D1",
+    "relation": "has chosen power below the number of factors on",
+    "object": "D24",
+    "comparator": null,
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E3",
+     "results": [
+      "E3.T1.r1",
+      "E3.T1.r2",
+      "E3.T1.r3",
+      "E3.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "relations": [
+    {
+     "type": "extends",
+     "reference": "B1",
+     "note": "Svetunkov (2024) defines the elementary image EI(m) with power equal to the number of factors; chosen on validation data, the power is lower."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C7",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D1:EI(m,k) with integer powers]] had a clearly lower [[D10:test MSE]] than [[D3:LMM]] on only one of the four data sets with usable results, galaxy (geometric mean [[D11:MSE ratio]] 0.5884), and a higher one on machine_cpu (1.9) and pollution (1.509), with 0.9918 on bodyfat.",
+   "name": "EI(m,k) beats the linear model on one data set of four",
+   "summary": "The polynomial model EI(m,k) was more accurate than an ordinary linear regression only on the strongly nonlinear galaxy data; on two data sets its errors were 1.5 to 1.9 times larger.",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower test MSE on one data set of four than",
+    "object": "D10",
+    "comparator": "D3",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1",
+      "E1.T3"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C8",
+   "statement": "On galaxy, one of the [[D8:small cross-sectional data sets]], [[D12:EI with a cubic first level]] had a lower [[D10:test MSE]] than [[D1:EI(m,k) with integer powers]] (geometric mean [[D11:MSE ratio]] 0.7154) and than [[D3:LMM]] (0.421).",
+   "name": "A cubic first level helps on the nonlinear galaxy data",
+   "summary": "Giving each factor its own cubic polynomial in the first level made EI about 28% more accurate on the galaxy data, the most nonlinear of the data sets.",
+   "about": {
+    "subject": "D12",
+    "relation": "has lower test MSE than",
+    "object": "D10",
+    "comparator": "D1",
+    "conditions": [
+     "galaxy"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4",
+     "results": [
+      "E4.T1.r1",
+      "E4.T1.r2"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "population": "galaxy data set of PMLB (323 observations, 4 factors)"
+   },
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C9",
+   "statement": "On pollution, one of the [[D8:small cross-sectional data sets]], [[D12:EI with a cubic first level]] had a [[D10:test MSE]] 88.06 times that of [[D3:LMM]] (geometric mean [[D11:MSE ratio]]); its first level, with more coefficients than training observations, was rank deficient on all 20 splits.",
+   "name": "A cubic first level fails when it outnumbers the observations",
+   "summary": "On the smallest data set, the cubic first level had more coefficients than observations, fitted the training data exactly and forecast the test data with errors about 88 times those of a linear regression.",
+   "about": {
+    "subject": "D12",
+    "relation": "has much higher test MSE than",
+    "object": "D10",
+    "comparator": "D3",
+    "conditions": [
+     "pollution"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4",
+     "results": [
+      "E4.T1.r1",
+      "E4.T2.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "population": "pollution data set of PMLB (60 observations, 15 factors)"
+   },
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C10",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D13:EI with an error model]] had a higher [[D10:test MSE]] than [[D1:EI(m,k) with integer powers]] on bodyfat (geometric mean [[D11:MSE ratio]] 22.93) and pollution (4.131), and a lower one on machine_cpu (0.8915) and galaxy (0.9014).",
+   "name": "An error model with integer powers can fail badly",
+   "summary": "Modelling the errors of EI(m,k) with a second EI model cut the errors by about 10% on two data sets but multiplied them by 4 and 23 on the two data sets where EI(m,k) was close to linear.",
+   "about": {
+    "subject": "D13",
+    "relation": "has higher test MSE on two of four data sets than",
+    "object": "D10",
+    "comparator": "D1",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5",
+     "results": [
+      "E5.T1.r2"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C11",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D14:EI with a fractional-power error model]] did not have a lower [[D10:test MSE]] than [[D1:EI(m,k) with integer powers]] on any of the four data sets with usable results (geometric mean [[D11:MSE ratio]] 1.001 to 2.66).",
+   "name": "A fractional-power error model does not improve EI(m,k)",
+   "summary": "With fractional powers in the error model, the correction no longer failed badly, but it did not make EI(m,k) more accurate on any data set either.",
+   "about": {
+    "subject": "D14",
+    "relation": "does not have lower test MSE than",
+    "object": "D10",
+    "comparator": "D1",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5",
+     "results": [
+      "E5.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "relations": [
+    {
+     "type": "qualifies",
+     "target": "C10",
+     "id_type": "local",
+     "note": "EI with an error model fails badly on bodyfat and pollution."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C12",
+   "statement": "On the [[D8:small cross-sectional data sets]], the [[D16:polynomial network of EI models]] had a higher [[D10:test MSE]] than [[D1:EI(m,k) with integer powers]] on three of the four data sets with usable results (geometric mean [[D11:MSE ratio]] 1.561 on bodyfat, 13.99 on machine_cpu and 4.921e+23 on pollution) and a lower one on galaxy (0.7846).",
+   "name": "The polynomial network fails on three data sets of four",
+   "summary": "A two-level network of EI models, with its second level fitted on the first level's in-sample outputs, was more accurate than EI(m,k) only on galaxy; on pollution its forecasts diverged entirely.",
+   "about": {
+    "subject": "D16",
+    "relation": "has higher test MSE on three of four data sets than",
+    "object": "D10",
+    "comparator": "D1",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E6",
+     "results": [
+      "E6.T1.r2"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "relations": [
+    {
+     "type": "qualifies",
+     "reference": "B2",
+     "note": "Svetunkov (2024) proposes polynomial networks of elementary images as an alternative to neural networks; on these small data sets the network with in-sample stacking was unstable."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C13",
+   "statement": "On the [[D8:small cross-sectional data sets]], the [[D17:polynomial network with cross-validated stacking]] had a lower [[D10:test MSE]] than the [[D16:polynomial network of EI models]] on machine_cpu (geometric mean [[D11:MSE ratio]] 0.05977) and pollution (1.948e-23), about the same on galaxy (0.9982) and a higher one on bodyfat (1.187).",
+   "name": "Cross-validated stacking stabilises the polynomial network",
+   "summary": "Fitting the network's second level on out-of-fold first-level forecasts removed the divergence on pollution and cut the error on machine_cpu about 17-fold, but made bodyfat slightly worse.",
+   "about": {
+    "subject": "D17",
+    "relation": "has lower test MSE on two of four data sets than",
+    "object": "D10",
+    "comparator": "D16",
+    "conditions": [
+     "D8"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E6",
+     "results": [
+      "E6.T1.r5"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "relations": [
+    {
+     "type": "qualifies",
+     "target": "C12",
+     "id_type": "local",
+     "note": "The polynomial network fails on three of four data sets."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C14",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D1:EI(m,k) with integer powers]] run on all [[D19:principal components of the factors]] gave the same [[D10:test MSE]] as on the factors on every one of the 80 splits of the four data sets with usable results (largest relative difference 4.465e-13).",
+   "name": "All principal components leave EI(m,k) unchanged",
+   "summary": "Replacing the factors by all their principal components does not change EI(m,k), whose first level is a linear regression: the forecasts agreed to rounding error on every split.",
+   "about": {
+    "subject": "D1",
+    "relation": "gives the same test MSE on all principal components as on",
+    "object": "D10",
+    "comparator": "the factors",
+    "conditions": [
+     "D8",
+     "D19"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E7",
+     "results": [
+      "E7.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "relations": [
+    {
+     "type": "qualifies",
+     "target": "C15",
+     "id_type": "local",
+     "note": "EI with an error model changes under the same rotation."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C15",
+   "statement": "On the [[D8:small cross-sectional data sets]], [[D13:EI with an error model]] run on all [[D19:principal components of the factors]] gave a [[D10:test MSE]] different from that on the factors on 3 of the 20 splits of bodyfat and 5 of pollution (largest relative differences 20370 and 0.9997), although both of its least-squares first levels give the same fitted values on the components as on the factors in exact arithmetic.",
+   "name": "The error model of EI is numerically unstable",
+   "summary": "On some splits the forecasts of EI with an error model changed by up to 20000 times when the factors were merely rotated into principal components, a change that only rounding can cause.",
+   "about": {
+    "subject": "D13",
+    "relation": "is numerically unstable under rotation of the factors on",
+    "object": "D10",
+    "comparator": null,
+    "conditions": [
+     "D8",
+     "D19"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E7",
+     "results": [
+      "E7.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "depends_on": [
+    "C10"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C16",
+   "statement": "On the [[D8:small cross-sectional data sets]], choosing the number of [[D19:principal components of the factors]] on the validation part lowered the [[D10:test MSE]] of [[D1:EI(m,k) with integer powers]] on machine_cpu (geometric mean [[D11:MSE ratio]] 0.7871) and galaxy (0.9639) and raised it on bodyfat (1.012) and pollution (1.319).",
+   "name": "Choosing principal components gives mixed results for EI(m,k)",
+   "summary": "Letting EI(m,k) use only the first principal components, as many as the validation data favoured, helped on two data sets and hurt on the other two.",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower test MSE on two of four data sets on selected principal components than on",
+    "object": "D10",
+    "comparator": "the factors",
+    "conditions": [
+     "D8",
+     "D19"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E7",
+     "results": [
+      "E7.T2.r1",
+      "E7.T3.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "data_type": "cross-sectional regression data, 60 to 323 observations, 4 to 15 factors",
+    "excludes": [
+     "auto_price, on which no fit succeeded"
+    ]
+   },
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C17",
+   "statement": "On pollution, one of the [[D8:small cross-sectional data sets]], choosing the number of [[D19:principal components of the factors]] on the validation part lowered the [[D10:test MSE]] of [[D12:EI with a cubic first level]] to 0.03411 of that on the factors (geometric mean [[D11:MSE ratio]]), with a median of 4.5 components of 15.",
+   "name": "Fewer components rescue EI with a cubic first level on pollution",
+   "summary": "On the smallest data set, using about 4 or 5 principal components instead of 15 factors kept the cubic first level from fitting the training data exactly and cut its test error about 30-fold.",
+   "about": {
+    "subject": "D12",
+    "relation": "has lower test MSE on selected principal components than on",
+    "object": "D10",
+    "comparator": "the factors",
+    "conditions": [
+     "pollution",
+     "D19"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E7",
+     "results": [
+      "E7.T2.r3",
+      "E7.T3.r3"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L2",
+    "L3"
+   ],
+   "scope": {
+    "population": "pollution data set of PMLB (60 observations, 15 factors)"
+   },
+   "depends_on": [
+    "C9"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C18",
+   "statement": "On danish_data, one of the [[D20:time-ordered economic data sets]], [[D1:EI(m,k) with integer powers]] had a lower one-step-ahead mean squared error than each of [[D18:the neural networks]]: its [[D11:MSE ratio]] to [[D3:LMM]] over the 16 [[D21:rolling one-step-ahead forecasts]] was 0.5059, against 1.531 for MLP, 0.8608 for MLP-ReLU and 3.493 for KAN.",
+   "name": "EI(m,k) beats the networks on Danish money demand",
+   "summary": "Forecasting Danish real money one quarter ahead from income, prices and interest rates, EI(m,k) halved the squared error of a linear regression and was more accurate than each neural network.",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower one-step-ahead MSE than",
+    "object": "D11",
+    "comparator": "D18",
+    "conditions": [
+     "danish_data",
+     "D21"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8",
+     "results": [
+      "E8.T1.r1",
+      "E8.T1.r4",
+      "E8.T1.r5",
+      "E8.T1.r6"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L4",
+    "L5"
+   ],
+   "scope": {
+    "population": "danish_data of statsmodels: Danish quarterly money demand 1974-1987, 55 quarters, 4 factors",
+    "period": "forecasts for 1983-1987"
+   },
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory and not planned: one data set, 16 one-step-ahead forecasts from a single rolling scheme, so a few forecasts can change the ratios."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C19",
+   "statement": "On longley, one of the [[D20:time-ordered economic data sets]], [[D1:EI(m,k) with integer powers]] had a one-step-ahead mean squared error 257.6 times that of [[D3:LMM]] ([[D11:MSE ratio]]) over 4 [[D21:rolling one-step-ahead forecasts]], with 10 to 13 training observations for 6 factors.",
+   "name": "EI(m,k) fails on the 16-year Longley data",
+   "summary": "With only 10 to 13 years to learn from and six nearly collinear factors, EI(m,k) forecast employment with errors hundreds of times larger than a linear regression.",
+   "about": {
+    "subject": "D1",
+    "relation": "has much higher one-step-ahead MSE than",
+    "object": "D11",
+    "comparator": "D3",
+    "conditions": [
+     "longley",
+     "D21"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8",
+     "results": [
+      "E8.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "exploratory",
+   "limitations": [
+    "L4"
+   ],
+   "scope": {
+    "population": "longley data of statsmodels: United States employment 1947-1962, 16 years, 6 factors",
+    "conditions": [
+     "10 to 13 training observations per forecast"
+    ]
+   },
+   "verifiability": "open",
+   "verifiability_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Planned benchmark (plan PL1, run RN2) of seven models on the five [[D8:small cross-sectional data sets]] with the [[D9:repeated 70/15/15 split]]. New implementation in Python (NumPy least squares by singular value decomposition; PyTorch networks; pykan 0.2 for KAN); no outlier treatment. A model whose fit fails on a split predicts the training mean of $y$ there, and the failure is counted. For each comparison, the [[D11:MSE ratio]] is computed per split and summarised by its geometric mean over the 20 splits of each data set and over all 100 splits, with a 95% percentile bootstrap interval (10000 resamples of splits within data sets), and by the number of data sets whose geometric mean is below 1. On auto_price every model failed on every split because of missing factor values (limitation L1).",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN2"
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.536172762193199,
+     "interval": {
+      "level": 0.95,
+      "lower": 1.2550354995579767,
+      "upper": 1.9568230811402902,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI integer / MLP",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.538,
+     "interval": {
+      "level": 0.95,
+      "lower": 1.2303560974111154,
+      "upper": 2.01273154572442,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI integer / MLP-ReLU",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.5982,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.4430268972638336,
+      "upper": 0.82307156869918,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI integer / KAN",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.8124,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.6381224860984143,
+      "upper": 0.9870931035771167,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI fractional / EI integer",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R5",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.109,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.8859601624732495,
+      "upper": 1.4655989232873021,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI integer / LMM",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.83,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.6640351078110874,
+      "upper": 1.0847073614626699,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI integer / PLMMM",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R7",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.248,
+     "interval": {
+      "level": 0.95,
+      "lower": 1.1440288904458376,
+      "upper": 1.3637930570016843,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI fractional / MLP",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R8",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.249,
+     "interval": {
+      "level": 0.95,
+      "lower": 1.1449995830427278,
+      "upper": 1.368339575229209,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI fractional / MLP-ReLU",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R9",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.486,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.3935271433415785,
+      "upper": 0.5939433964074282,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI fractional / KAN",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R10",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.9005,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.8499015637676818,
+      "upper": 0.9660813666850806,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "EI fractional / LMM",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R11",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.721,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.666199674737884,
+      "upper": 0.7809597527022055,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "MLP-ReLU / LMM",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R12",
+     "variable": "geometric mean MSE ratio",
+     "value": 0.7216,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.6639233100246971,
+      "upper": 0.7871644631115478,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "MLP / LMM",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R13",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.853,
+     "interval": {
+      "level": 0.95,
+      "lower": 1.5240627793778667,
+      "upper": 2.3002161498433447,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "KAN / LMM",
+      "data set": "all"
+     }
+    },
+    {
+     "id": "R14",
+     "variable": "geometric mean MSE ratio",
+     "value": 1.336,
+     "interval": {
+      "level": 0.95,
+      "lower": 1.2366545164100564,
+      "upper": 1.4412958867849743,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "comparison": "PLMMM / LMM",
+      "data set": "all"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Geometric mean MSE ratio over the 20 splits of each data set, by comparison (model over model) and data set; on auto_price every fit failed and every ratio is 1",
+     "row_labels": [
+      "comparison"
+     ],
+     "columns": [
+      {
+       "variable": "geometric mean MSE ratio",
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "geometric mean MSE ratio",
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "geometric mean MSE ratio",
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "geometric mean MSE ratio",
+       "conditions": {
+        "data set": "pollution"
+       }
+      },
+      {
+       "variable": "geometric mean MSE ratio",
+       "conditions": {
+        "data set": "auto_price"
+       }
+      }
+     ],
+     "artefact": "A6",
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer / MLP"
+       ],
+       "values": [
+        0.9511,
+        2.166,
+        2.453,
+        1.693,
+        1
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI integer / MLP-ReLU"
+       ],
+       "values": [
+        0.7751,
+        2.68,
+        2.503,
+        1.653,
+        1
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI integer / KAN"
+       ],
+       "values": [
+        0.2221,
+        0.2044,
+        1.358,
+        1.242,
+        1
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI fractional / EI integer"
+       ],
+       "values": [
+        1.106,
+        0.4581,
+        1.003,
+        0.6964,
+        1
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI integer / LMM"
+       ],
+       "values": [
+        0.9918,
+        1.9,
+        0.5884,
+        1.509,
+        1
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "EI integer / PLMMM"
+       ],
+       "values": [
+        0.6759,
+        1.515,
+        0.2405,
+        1.6,
+        1
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "EI fractional / MLP"
+       ],
+       "values": [
+        1.052,
+        0.9922,
+        2.46,
+        1.179,
+        1
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "EI fractional / MLP-ReLU"
+       ],
+       "values": [
+        0.8573,
+        1.228,
+        2.51,
+        1.151,
+        1
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "EI fractional / KAN"
+       ],
+       "values": [
+        0.2457,
+        0.09364,
+        1.362,
+        0.865,
+        1
+       ]
+      },
+      {
+       "id": "r10",
+       "label": [
+        "EI fractional / LMM"
+       ],
+       "values": [
+        1.097,
+        0.8705,
+        0.5901,
+        1.051,
+        1
+       ]
+      },
+      {
+       "id": "r11",
+       "label": [
+        "MLP-ReLU / LMM"
+       ],
+       "values": [
+        1.28,
+        0.709,
+        0.2351,
+        0.9132,
+        1
+       ]
+      },
+      {
+       "id": "r12",
+       "label": [
+        "MLP / LMM"
+       ],
+       "values": [
+        1.043,
+        0.8773,
+        0.2399,
+        0.8914,
+        1
+       ]
+      },
+      {
+       "id": "r13",
+       "label": [
+        "KAN / LMM"
+       ],
+       "values": [
+        4.465,
+        9.296,
+        0.4333,
+        1.215,
+        1
+       ]
+      },
+      {
+       "id": "r14",
+       "label": [
+        "PLMMM / LMM"
+       ],
+       "values": [
+        1.467,
+        1.255,
+        2.447,
+        0.9433,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "data sets with geometric mean MSE ratio below 1 by comparison (lab runs RN2)",
+     "row_labels": [
+      "comparison"
+     ],
+     "columns": [
+      "data sets with geometric mean MSE ratio below 1"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer / MLP"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI integer / MLP-ReLU"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI integer / KAN"
+       ],
+       "values": [
+        2
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI fractional / EI integer"
+       ],
+       "values": [
+        2
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI integer / LMM"
+       ],
+       "values": [
+        2
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "EI integer / PLMMM"
+       ],
+       "values": [
+        2
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "EI fractional / MLP"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "EI fractional / MLP-ReLU"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "EI fractional / KAN"
+       ],
+       "values": [
+        3
+       ]
+      },
+      {
+       "id": "r10",
+       "label": [
+        "EI fractional / LMM"
+       ],
+       "values": [
+        2
+       ]
+      },
+      {
+       "id": "r11",
+       "label": [
+        "MLP-ReLU / LMM"
+       ],
+       "values": [
+        3
+       ]
+      },
+      {
+       "id": "r12",
+       "label": [
+        "MLP / LMM"
+       ],
+       "values": [
+        3
+       ]
+      },
+      {
+       "id": "r13",
+       "label": [
+        "KAN / LMM"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r14",
+       "label": [
+        "PLMMM / LMM"
+       ],
+       "values": [
+        1
+       ]
+      }
+     ],
+     "artefact": "A6"
+    },
+    {
+     "id": "T3",
+     "description": "mean test MSE, mean test MAE, mean test R2, median chosen k, median chosen L by data set, model (lab runs RN2)",
+     "row_labels": [
+      "data set",
+      "model"
+     ],
+     "columns": [
+      "mean test MSE",
+      "mean test MAE",
+      "mean test R2",
+      "median chosen k",
+      "median chosen L"
+     ],
+     "artefact": "A6",
+     "rows_file": "A9",
+     "n_rows": 35
+    },
+    {
+     "id": "T4",
+     "description": "failed fits, network trainings stopped at the epoch limit, rank of the EI second-level design below its column count by model (lab runs RN2)",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      "failed fits",
+      "network trainings stopped at the epoch limit",
+      "rank of the EI second-level design below its column count"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "all"
+       ],
+       "values": [
+        140,
+        null,
+        null
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI integer"
+       ],
+       "values": [
+        20,
+        null,
+        0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI fractional"
+       ],
+       "values": [
+        20,
+        null,
+        7
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "LMM"
+       ],
+       "values": [
+        20,
+        null,
+        null
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "PLMMM"
+       ],
+       "values": [
+        20,
+        null,
+        null
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "MLP"
+       ],
+       "values": [
+        20,
+        null,
+        null
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "MLP-ReLU"
+       ],
+       "values": [
+        20,
+        null,
+        null
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "KAN"
+       ],
+       "values": [
+        20,
+        null,
+        null
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "MLP and MLP-ReLU"
+       ],
+       "values": [
+        null,
+        2,
+        null
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "artefacts": [
+    "A6",
+    "A16"
+   ],
+   "setup": {
+    "studied": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D10",
+     "D11"
+    ]
+   },
+   "execution": {
+    "code_version": "d91940cc9d541e3debecca17dae52b91ea9959f9",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+    }
+   },
+   "data_origin": "secondary",
+   "preregistered": false,
+   "n": 100
+  },
+  {
+   "id": "E2",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Number of estimated coefficients and training time of the seven models of the planned benchmark, from the per-split records of run RN2 (run RN3): medians over the 20 splits of each of the four data sets with usable results.",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN3"
+   ],
+   "setup": {
+    "studied": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D22",
+     "D23"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16",
+    "A18"
+   ],
+   "n": 80,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Median number of estimated coefficients by model and data set",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      {
+       "variable": "D22",
+       "statistic": "median",
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "D22",
+       "statistic": "median",
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "D22",
+       "statistic": "median",
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "D22",
+       "statistic": "median",
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer"
+       ],
+       "values": [
+        19,
+        12,
+        9,
+        20
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI fractional"
+       ],
+       "values": [
+        18,
+        13,
+        10,
+        20
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "LMM"
+       ],
+       "values": [
+        14,
+        7,
+        5,
+        16
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "PLMMM"
+       ],
+       "values": [
+        14,
+        7,
+        5,
+        16
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "MLP"
+       ],
+       "values": [
+        3329,
+        2993,
+        1249,
+        5249
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "MLP-ReLU"
+       ],
+       "values": [
+        1025,
+        1313,
+        1249,
+        5249
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "KAN"
+       ],
+       "values": [
+        3780,
+        574,
+        160,
+        3968
+       ]
+      }
+     ],
+     "artefact": "A6"
+    },
+    {
+     "id": "T2",
+     "description": "Median training time per split, in seconds, by model and data set (0 means below 0.01 s)",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      {
+       "variable": "D23",
+       "statistic": "median",
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "D23",
+       "statistic": "median",
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "D23",
+       "statistic": "median",
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "D23",
+       "statistic": "median",
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer"
+       ],
+       "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI fractional"
+       ],
+       "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "LMM"
+       ],
+       "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "PLMMM"
+       ],
+       "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "MLP"
+       ],
+       "values": [
+        3.25,
+        2.62,
+        11.6,
+        1.15
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "MLP-ReLU"
+       ],
+       "values": [
+        1.13,
+        1.56,
+        4.86,
+        0.75
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "KAN"
+       ],
+       "values": [
+        40.22,
+        32.78,
+        36.03,
+        15.11
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Complexity chosen on the validation part by the two EI models of the planned benchmark: the power $k$ of EI(m,k) and the number of terms $L$ of EI(m,L), over the 20 splits of each data set (run RN4 on the records of RN2).",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN4"
+   ],
+   "setup": {
+    "studied": [
+     "D1",
+     "D2"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D24"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16",
+    "A19"
+   ],
+   "n": 80,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Number of factors and the median, smallest and largest complexity chosen on validation, by model and data set",
+     "row_labels": [
+      "model",
+      "data set"
+     ],
+     "columns": [
+      "number of factors m",
+      {
+       "variable": "D24",
+       "statistic": "median"
+      },
+      {
+       "variable": "D24",
+       "statistic": "min"
+      },
+      {
+       "variable": "D24",
+       "statistic": "max"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer",
+        "bodyfat"
+       ],
+       "values": [
+        13,
+        4,
+        1,
+        13
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI integer",
+        "machine_cpu"
+       ],
+       "values": [
+        6,
+        4,
+        2,
+        6
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI integer",
+        "galaxy"
+       ],
+       "values": [
+        4,
+        3,
+        3,
+        4
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI integer",
+        "pollution"
+       ],
+       "values": [
+        15,
+        3,
+        1,
+        10
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI fractional",
+        "bodyfat"
+       ],
+       "values": [
+        13,
+        3,
+        1,
+        13
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "EI fractional",
+        "machine_cpu"
+       ],
+       "values": [
+        6,
+        5,
+        2,
+        6
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "EI fractional",
+        "galaxy"
+       ],
+       "values": [
+        4,
+        4,
+        3,
+        4
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "EI fractional",
+        "pollution"
+       ],
+       "values": [
+        15,
+        3,
+        1,
+        7
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Exploratory benchmark of [[D12:EI with a cubic first level]] on the same 20 splits of the four data sets with usable results, together with EI(m,k), EI(m,L) and LMM, which reproduced the test errors of run RN2 exactly (run RN5).",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN5"
+   ],
+   "setup": {
+    "studied": [
+     "D12",
+     "D1",
+     "D2",
+     "D3"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D10",
+     "D11"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16"
+   ],
+   "n": 80,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Geometric mean MSE ratio of EI with a cubic first level against LMM and against the two EI models, by data set",
+     "row_labels": [
+      "comparison"
+     ],
+     "columns": [
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI cubic / LMM"
+       ],
+       "values": [
+        5.123,
+        1.117,
+        0.421,
+        88.06
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI cubic / EI integer"
+       ],
+       "values": [
+        5.166,
+        0.5877,
+        0.7154,
+        58.35
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI cubic / EI fractional"
+       ],
+       "values": [
+        4.67,
+        1.283,
+        0.7134,
+        83.79
+       ]
+      }
+     ],
+     "artefact": "A6"
+    },
+    {
+     "id": "T2",
+     "description": "Splits on which the first level of EI with a cubic first level is rank deficient (on pollution it has 46 coefficients for 42 training observations)",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      "first-level design rank deficient, splits out of 80"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI cubic"
+       ],
+       "values": [
+        20
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Exploratory benchmark of [[D13:EI with an error model]], [[D14:EI with a fractional-power error model]] and [[D15:EI with a signed fractional-power error model]] on the same 20 splits of the four data sets, with EI(m,k) and LMM (runs RN8 and RN14; EI(m,k) and LMM reproduced run RN2 exactly).",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN8",
+    "RN14"
+   ],
+   "setup": {
+    "studied": [
+     "D13",
+     "D14",
+     "D15",
+     "D1",
+     "D3"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D10",
+     "D11"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16"
+   ],
+   "n": 80,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Geometric mean MSE ratio of the three EI models with an error model against LMM and against EI(m,k), by data set",
+     "row_labels": [
+      "comparison"
+     ],
+     "columns": [
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI error / LMM"
+       ],
+       "values": [
+        22.74,
+        1.694,
+        0.5304,
+        6.235
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI error / EI integer"
+       ],
+       "values": [
+        22.93,
+        0.8915,
+        0.9014,
+        4.131
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI error frac / LMM"
+       ],
+       "values": [
+        2.638,
+        1.903,
+        0.5898,
+        1.864
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI error frac / EI integer"
+       ],
+       "values": [
+        2.66,
+        1.001,
+        1.002,
+        1.235
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI error frac signed / LMM"
+       ],
+       "values": [
+        1.249,
+        1.855,
+        0.5157,
+        3.43
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "EI error frac signed / EI integer"
+       ],
+       "values": [
+        1.26,
+        0.9762,
+        0.8765,
+        2.272
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Exploratory benchmark of the [[D16:polynomial network of EI models]] and of the [[D17:polynomial network with cross-validated stacking]] on the same 20 splits of the four data sets, with EI(m,k), EI(m,L) and LMM (runs RN17 and RN20).",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN17",
+    "RN20"
+   ],
+   "setup": {
+    "studied": [
+     "D16",
+     "D17",
+     "D1",
+     "D3"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D10",
+     "D11"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16"
+   ],
+   "n": 80,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Geometric mean MSE ratio of the two polynomial networks against LMM, against EI(m,k) and against each other, by data set",
+     "row_labels": [
+      "comparison"
+     ],
+     "columns": [
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI net / LMM"
+       ],
+       "values": [
+        1.548,
+        26.59,
+        0.4617,
+        7.427e+23
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI net / EI integer"
+       ],
+       "values": [
+        1.561,
+        13.99,
+        0.7846,
+        4.921e+23
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI net CV / LMM"
+       ],
+       "values": [
+        1.838,
+        1.589,
+        0.4608,
+        14.47
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI net CV / EI integer"
+       ],
+       "values": [
+        1.853,
+        0.8364,
+        0.7832,
+        9.585
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI net CV / EI net"
+       ],
+       "values": [
+        1.187,
+        0.05977,
+        0.9982,
+        1.948e-23
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Exploratory benchmark of five EI models and LMM run on the [[D19:principal components of the factors]], computed from the training part of each of the same 20 splits: with all components (run RN26, compared split by split with the same models on the factors in run RN27) and with the number of components $q$ chosen on the validation part (run RN30).",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN26",
+    "RN27",
+    "RN30"
+   ],
+   "setup": {
+    "studied": [
+     "D19",
+     "D1",
+     "D2",
+     "D12",
+     "D13",
+     "D17",
+     "D3"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D9"
+    ],
+    "lens": [
+     "D10",
+     "D11"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16",
+    "A20"
+   ],
+   "n": 80,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Splits (out of 20) on which a model on all principal components and the same model on the factors give test MSEs that differ by more than 1e-6 in relative terms, and the largest relative difference, by data set",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      {
+       "variable": "splits with differing test MSE",
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "splits with differing test MSE",
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "splits with differing test MSE",
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "splits with differing test MSE",
+       "conditions": {
+        "data set": "pollution"
+       }
+      },
+      {
+       "variable": "largest relative difference of test MSE",
+       "statistic": "max",
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "largest relative difference of test MSE",
+       "statistic": "max",
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "largest relative difference of test MSE",
+       "statistic": "max",
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "largest relative difference of test MSE",
+       "statistic": "max",
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer"
+       ],
+       "values": [
+        0,
+        0,
+        0,
+        0,
+        3.074e-14,
+        4.821e-14,
+        3.002e-14,
+        4.465e-13
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI fractional"
+       ],
+       "values": [
+        5,
+        0,
+        0,
+        1,
+        2.31e-05,
+        8.783e-13,
+        3.46e-11,
+        0.00221
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI cubic"
+       ],
+       "values": [
+        20,
+        20,
+        20,
+        20,
+        419500,
+        11.81,
+        0.8509,
+        248.1
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI error"
+       ],
+       "values": [
+        3,
+        0,
+        0,
+        5,
+        20370,
+        4.809e-14,
+        1.048e-14,
+        0.9997
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI net CV"
+       ],
+       "values": [
+        20,
+        20,
+        20,
+        20,
+        8405,
+        303400000,
+        0.2269,
+        270600000
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "LMM"
+       ],
+       "values": [
+        0,
+        0,
+        0,
+        0,
+        1.166e-13,
+        8.988e-15,
+        2.158e-14,
+        2.797e-14
+       ]
+      }
+     ],
+     "artefact": "A6"
+    },
+    {
+     "id": "T2",
+     "description": "Geometric mean MSE ratio of each model on the first q principal components, q chosen on validation, against the same model on the factors, by data set",
+     "row_labels": [
+      "comparison"
+     ],
+     "columns": [
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "D11",
+       "statistic": {
+        "name": "mean",
+        "kind": "geometric"
+       },
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer PCAq / EI integer"
+       ],
+       "values": [
+        1.012,
+        0.7871,
+        0.9639,
+        1.319
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI fractional PCAq / EI fractional"
+       ],
+       "values": [
+        1.43,
+        1.122,
+        0.9666,
+        1.581
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI cubic PCAq / EI cubic"
+       ],
+       "values": [
+        2.446,
+        0.999,
+        1.01,
+        0.03411
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI error PCAq / EI error"
+       ],
+       "values": [
+        0.6618,
+        1.515,
+        1.005,
+        0.9717
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI net CV PCAq / EI net CV"
+       ],
+       "values": [
+        0.9412,
+        1.643,
+        1.053,
+        0.9506
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "LMM PCAq / LMM"
+       ],
+       "values": [
+        1,
+        1.03,
+        1.003,
+        1.071
+       ]
+      }
+     ],
+     "artefact": "A6"
+    },
+    {
+     "id": "T3",
+     "description": "Median number of principal components q chosen on validation, by model and data set",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      {
+       "variable": "chosen number of components q",
+       "statistic": "median",
+       "conditions": {
+        "data set": "bodyfat"
+       }
+      },
+      {
+       "variable": "chosen number of components q",
+       "statistic": "median",
+       "conditions": {
+        "data set": "machine_cpu"
+       }
+      },
+      {
+       "variable": "chosen number of components q",
+       "statistic": "median",
+       "conditions": {
+        "data set": "galaxy"
+       }
+      },
+      {
+       "variable": "chosen number of components q",
+       "statistic": "median",
+       "conditions": {
+        "data set": "pollution"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer"
+       ],
+       "values": [
+        12.5,
+        5,
+        3,
+        8.5
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI fractional"
+       ],
+       "values": [
+        12,
+        5,
+        3,
+        8.5
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "EI cubic"
+       ],
+       "values": [
+        7,
+        4,
+        3,
+        4.5
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "EI error"
+       ],
+       "values": [
+        13,
+        5,
+        4,
+        10
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "EI net CV"
+       ],
+       "values": [
+        13,
+        5,
+        4,
+        9
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "LMM"
+       ],
+       "values": [
+        13,
+        5,
+        4,
+        9.5
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "profile": "quant",
+   "design": "benchmark",
+   "description": "Exploratory benchmark of the seven models of the planned benchmark on the three [[D20:time-ordered economic data sets]] by [[D21:rolling one-step-ahead forecast]]: 16 forecasts for danish_data, 7 for copper and 4 for longley; no fit failed (run RN32).",
+   "data_origin": "secondary",
+   "preregistered": false,
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN32"
+   ],
+   "setup": {
+    "studied": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7"
+    ],
+    "cases": [
+     "D20"
+    ],
+    "procedure": [
+     "D21"
+    ],
+    "lens": [
+     "D11"
+    ]
+   },
+   "artefacts": [
+    "A6",
+    "A16",
+    "A17"
+   ],
+   "n": 27,
+   "tables": [
+    {
+     "id": "T1",
+     "description": "MSE ratio of each model to LMM over the one-step-ahead forecasts, by data set",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      {
+       "variable": "D11",
+       "conditions": {
+        "data set": "danish"
+       }
+      },
+      {
+       "variable": "D11",
+       "conditions": {
+        "data set": "copper"
+       }
+      },
+      {
+       "variable": "D11",
+       "conditions": {
+        "data set": "longley"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "EI integer"
+       ],
+       "values": [
+        0.5059,
+        0.9754,
+        257.6
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "EI fractional"
+       ],
+       "values": [
+        0.5061,
+        2.354,
+        180.2
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "PLMMM"
+       ],
+       "values": [
+        0.7319,
+        2.742,
+        0.3702
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "MLP"
+       ],
+       "values": [
+        1.531,
+        2.359,
+        0.04396
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "MLP-ReLU"
+       ],
+       "values": [
+        0.8608,
+        0.7173,
+        0.09939
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "KAN"
+       ],
+       "values": [
+        3.493,
+        4.082,
+        1.003
+       ]
+      }
+     ],
+     "artefact": "A6"
+    }
+   ]
+  }
+ ],
+ "warrants": [],
+ "limitations": [
+  {
+   "id": "L1",
+   "category": "deviation",
+   "statement": "In the planned test PL1 (run RN2), every model failed on every split of auto_price, because 8 of its 201 observations have missing factor values that the analysis code did not handle; each model then predicted the training mean, every MSE ratio on auto_price is 1, and auto_price counts among the data sets where a ratio is not below 1. The supervisor decided not to repeat the test. For the KAN and fractional-power comparisons, which were below 1 on 2 of the 4 other data sets, no result on auto_price could have met the rule; for the MLP and MLP-ReLU comparisons, the overall geometric mean would have fallen below 1 only with a ratio of about 0.12 on auto_price.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L2",
+   "category": "analytic_flexibility",
+   "statement": "The exploratory comparisons were run on the same 20 splits of the same four data sets as the planned test, after its results were known, for more than ten model variants and settings; the variants reported were among those tried, and no result was tested on data held out from this exploration.",
+   "affects": [
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C16",
+    "C17"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L3",
+   "category": "sample_size",
+   "statement": "Each test part holds 9 to 48 observations and each validation part 9 to 48, so the power, the number of terms and the network settings are chosen on few observations, and the 20 random splits of one data set overlap; a ratio on one data set is an average over dependent splits.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L4",
+   "category": "sample_size",
+   "statement": "The time-ordered comparisons rest on 16 one-step-ahead forecasts for danish_data and 4 for longley, each from one fit on the data before it, so a single forecast can change a ratio several-fold.",
+   "affects": [
+    "C18",
+    "C19"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L5",
+   "category": "model_specification",
+   "statement": "The networks were tuned over a small grid fixed in the plan: 8 settings of width and learning rate for MLP and MLP-ReLU and 4 of width and grid for KAN, with 100 LBFGS steps; a wider search could make the networks more accurate, and a poorly trained KAN may explain its large errors on bodyfat and machine_cpu.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C18"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A1",
+   "kind": "data",
+   "version": "sha256:f244264b103a426d5fa0b995997dd8d1339dc2c96f77f43b6a0fee3e5b4b7416",
+   "description": "Draft article on forecasting with EI(m,k) (Russian), before this record (application/vnd.openxmlformats-officedocument.wordprocessingml.document), saved by hand on 2026-12-02; recorded in the lab record as SR1 on 2026-12-02. The supervisor's co-authored draft as uploaded; its results (10 M3C series; St Petersburg housing 2000-2021) were computed before this record and count as exploration.",
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "sha256:f244264b103a426d5fa0b995997dd8d1339dc2c96f77f43b6a0fee3e5b4b7416",
+    "comment": "Unpublished manuscript or task description of the guarantor, kept private at his request; the models it describes are defined in full in this claimset."
+   }
+  },
+  {
+   "id": "A2",
+   "kind": "data",
+   "version": "sha256:f51b592d516bb6a88a6e0b1c3408030ad3b72b6c3085e9386d1332599f1af4c9",
+   "description": "Unfinished draft 'Forecasting nonlinear multifactor dependences with a nonparametric model' (Russian), before this record (application/vnd.openxmlformats-officedocument.wordprocessingml.document), saved by hand on 2026-12-02; recorded in the lab record as SR2 on 2026-12-02. Co-authored draft with results computed before this record, which count as exploration: EI(m,k) against LMM, PLMMM and neural networks (RNN; MLP, MLP-ReLU, KAN) on test sets of statsmodels macrodata, California Housing, Real Estate Valuation, Ames Housing, Bike Sharing, Grunfeld, Engel and ISLP Boston (70/15/15 splits); also log-transformed runs on Ames, Bike Sharing and Grunfeld. The supervisor asked that the draft itself not be analysed, only its results read.",
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "sha256:f51b592d516bb6a88a6e0b1c3408030ad3b72b6c3085e9386d1332599f1af4c9",
+    "comment": "Unpublished manuscript or task description of the guarantor, kept private at his request; the models it describes are defined in full in this claimset."
+   }
+  },
+  {
+   "id": "A3",
+   "kind": "data",
+   "version": "sha256:64ee5b091bc4eaaca9f08ac364cbbe23b0208941df790ff8fbe4c82dcc693844",
+   "description": "Task 2: a new EI model with an additive cubic first level (application/vnd.openxmlformats-officedocument.wordprocessingml.document), saved by hand on 2026-12-03; recorded in the lab record as SR3 on 2026-12-03. The supervisor's specification of a new model: first level a0 + sum over factors of (a_i1 x_i + a_i2 x_i^2 + a_i3 x_i^3); second level b0 + sum_l b_l y-acute^(p_l), p_l = 3*2l/(2m+1), l = 1..m.",
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "sha256:64ee5b091bc4eaaca9f08ac364cbbe23b0208941df790ff8fbe4c82dcc693844",
+    "comment": "Unpublished manuscript or task description of the guarantor, kept private at his request; the models it describes are defined in full in this claimset."
+   }
+  },
+  {
+   "id": "A4",
+   "kind": "data",
+   "version": "sha256:03637534a340fa73cc16bdac29b7fb8cdb147b4bc76e36aaba414cab4acd5f09",
+   "description": "Task 3: EI(m,k) with a second EI(m,k) model of its training errors (application/vnd.openxmlformats-officedocument.wordprocessingml.document), saved by hand on 2026-12-03; recorded in the lab record as SR4 on 2026-12-03. The supervisor's specification: the best integer-power EI(m,k(1)) chosen on validation; its training errors modelled by a second EI(m,k) whose k(2) is chosen on validation; final forecast Y = y-hat + eps-hat.",
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "sha256:03637534a340fa73cc16bdac29b7fb8cdb147b4bc76e36aaba414cab4acd5f09",
+    "comment": "Unpublished manuscript or task description of the guarantor, kept private at his request; the models it describes are defined in full in this claimset."
+   }
+  },
+  {
+   "id": "A5",
+   "kind": "data",
+   "version": "sha256:636094d61fd7ef51249c7cf6b0d27d28ac79d58b766e3ebaee9c6d49a3ae04f2",
+   "description": "Task 4: polynomial network of EI(m-1,k) models (application/vnd.openxmlformats-officedocument.wordprocessingml.document), saved by hand on 2026-12-03; recorded in the lab record as SR5 on 2026-12-03. The supervisor's specification: level 1 has m integer-power EI(m-1,k_i) models, each omitting one factor, k_i chosen on validation; level 2 is an integer-power EI(m,k) on their outputs, k chosen on validation.",
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "sha256:636094d61fd7ef51249c7cf6b0d27d28ac79d58b766e3ebaee9c6d49a3ae04f2",
+    "comment": "Unpublished manuscript or task description of the guarantor, kept private at his request; the models it describes are defined in full in this claimset."
+   }
+  },
+  {
+   "id": "A6",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/ei-mk-forecasting.results.csv",
+   "version": "sha256:d0bfd4299c5dc1cb4e6c2a4c5979965a20fe0e571deb300d40b7d6ed7538d1ff",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Every result of the lab record (3796 results of 34 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
+   "columns": [
+    {
+     "name": "lab_result",
+     "dimension": "the result event of the lab record"
+    },
+    {
+     "name": "run",
+     "dimension": "the lab run that produced it"
+    },
+    {
+     "name": "quantity",
+     "dimension": "the quantity, as the run's script named it"
+    },
+    {
+     "name": "conditions",
+     "dimension": "the result's conditions, as JSON"
+    },
+    {
+     "name": "value",
+     "variable": "the value of the quantity, as JSON, at full precision"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A7",
+   "kind": "lab_record",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/lab/lab.jsonl",
+   "version": "sha256:b2546b7528c7d94fbb4e79097c90970124a3974bdeed47163366c8b51cba62d1",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-12-02; exported with claimset 0.45.4). Kept in desk mode, without a remote: the hash chain fixes the order of events, their times are the recording tool's clock, and nothing is anchored.",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A9",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/ei-mk-forecasting.E1.T3.csv",
+   "version": "sha256:01d47a30c990ed02cd12f75fe04bf2f104737375157230b348a4849335d417ec",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 35 rows of table E1.T3: mean test MSE, mean test MAE, mean test R2, median chosen k, median chosen L by data set, model (lab runs RN2)",
+   "columns": [
+    {
+     "name": "data set",
+     "dimension": "data set"
+    },
+    {
+     "name": "model",
+     "dimension": "model"
+    },
+    {
+     "name": "mean test MSE",
+     "variable": "mean test MSE"
+    },
+    {
+     "name": "mean test MAE",
+     "variable": "mean test MAE"
+    },
+    {
+     "name": "mean test R2",
+     "variable": "mean test R2"
+    },
+    {
+     "name": "median chosen k",
+     "variable": "median chosen k"
+    },
+    {
+     "name": "median chosen L",
+     "variable": "median chosen L"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A16",
+   "kind": "code",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/code/compare.py",
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Benchmark script: data loading, the 70/15/15 splits, all models of the study, principal components and the summary of MSE ratios. Final version of the study's code; the commit each run used is in the lab record.",
+   "version": "sha256:60062e78a7302d7f85b16056ebf35e1ba352a8e6e48ed987d39df859d7f5d556"
+  },
+  {
+   "id": "A17",
+   "kind": "code",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/code/rolling.py",
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Rolling one-step-ahead benchmark on the time-ordered data sets; imports compare.py. Final version of the study's code; the commit each run used is in the lab record.",
+   "version": "sha256:670c6f3f11d3b78d1df9ef4849d672d1443888abac1a5fcacd3fa3d7afc4c102"
+  },
+  {
+   "id": "A18",
+   "kind": "code",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/code/size_time.py",
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Counts the estimated coefficients and training times from the per-split records of a benchmark run. Final version of the study's code; the commit each run used is in the lab record.",
+   "version": "sha256:d7fa15913f4b0b981d24bd31dc6281d9322ca53cbe4e98e8abe33f837b6b8f71"
+  },
+  {
+   "id": "A19",
+   "kind": "code",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/code/chosen_order.py",
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Summarises the complexity chosen on validation by the EI models. Final version of the study's code; the commit each run used is in the lab record.",
+   "version": "sha256:e521297501c55dd017d247a830ff4a68e5c5b120a8d9a80c1947339c2806533d"
+  },
+  {
+   "id": "A20",
+   "kind": "code",
+   "uri": "https://entrylib.org/p/2026.000021/v1/files/files/code/pca_pairs.py",
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Compares, split by split, a model on all principal components with the same model on the factors. Final version of the study's code; the commit each run used is in the lab record.",
+   "version": "sha256:0c5daa56e93d45cc73958d85555a6fbd6340d12cde393f083e31ba2163d986f8"
+  }
+ ],
+ "references": [
+  {
+   "id": "B1",
+   "target": "10.57809/2024.3.2.9.1",
+   "id_type": "doi"
+  },
+  {
+   "id": "B2",
+   "target": "10.57809/2024.3.3.10.6",
+   "id_type": "doi"
+  },
+  {
+   "id": "B3",
+   "target": "10.1093/bioinformatics/btab727",
+   "id_type": "doi"
+  },
+  {
+   "id": "B4",
+   "target": "2404.19756",
+   "id_type": "arxiv"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "O1",
+   "question": "Whether a sign-preserving fractional power, $\\operatorname{sign}(\\acute{y})|\\acute{y}|^{p_l}$, at the second level of EI(m,L) makes it more accurate than the symmetric terms $|\\acute{y}|^{p_l}$ is not established.",
+   "claims": [
+    "C4"
+   ]
+  },
+  {
+   "id": "O2",
+   "question": "Whether EI(m,k) forecasts other macroeconomic money-demand or similar smooth relations more accurately than neural networks, as on danish_data, is not established.",
+   "claims": [
+    "C18"
+   ]
+  },
+  {
+   "id": "O3",
+   "question": "Whether choosing the degree of each factor's polynomial in the first level on validation data prevents the failure of EI with a cubic first level on small samples is not established.",
+   "claims": [
+    "C9",
+    "C17"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "M1",
+   "provider": "Anthropic",
+   "name": "Claude Opus",
+   "version": "5.5",
+   "identifier": "claude-opus-5-5",
+   "accessed": "2026-12-02",
+   "weights": "api_only"
+  }
+ ]
+}
