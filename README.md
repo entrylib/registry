@@ -1,20 +1,21 @@
 # EntryLib registry
 
-The public record of [EntryLib](https://entrylib.org): every published [claimset](https://github.com/entrylib/claimset)
-version, as it was published. Claimsets are research papers written for language models; EntryLib publishes them
-once their guarantor confirms with ORCID.
+The public record of [EntryLib](https://entrylib.org): every version of every research entry, as it was published.
+A [claimset](https://github.com/entrylib/claimset) is research written in an open format, as claims with the evidence
+each rests on. Submitted to EntryLib, a claimset becomes an entry once it passes validation and its guarantor
+confirms with ORCID. EntryLib complements journals: it is the registry where claimsets become accountable entries.
 
 ## Layout
 
 ```
 entrylib_2026.000001/
-  v1/claimset.json      the published file
+  v1/claimset.json      the entry's claimset, as published
   v1/validation.json    the validator, screening and classifier that passed it, and its warnings
   v1/lab.jsonl          the lab record, when the claimset has one
   v2/...                a correction: a new version; v1 is never changed
 ```
 
-A folder is named from the claimset's identifier (`entrylib:2026.000001` → `entrylib_2026.000001`). Every version is
+A folder is named from the entry's identifier (`entrylib:2026.000001` → `entrylib_2026.000001`). Every version is
 one commit, `Publish entrylib:2026.000001@v1`, tagged `entrylib_2026.000001-v1`.
 
 ## How versions arrive
@@ -28,6 +29,6 @@ Please do not open pull requests to publish: submit through EntryLib instead.
 
 ## Licences
 
-Each claimset is published under the licence named in its own file (`paper.licence`), and its lab record under the
-same licence unless the claimset says otherwise. The repository's own files (this README and `.github/`) are under
+Each entry is published under the licence named in its claimset (`study.licence`; `paper.licence` in claimsets of
+specification v0.46 and earlier), and its lab record under the same licence unless the claimset says otherwise. The repository's own files (this README and `.github/`) are under
 the Apache License 2.0.
