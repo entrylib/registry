@@ -1,8 +1,9 @@
 The content of this repository is published under more than one licence.
 
-Claimsets and lab records (every folder named entrylib_<year>.<number>/): each claimset is published under the
-licence named in its own file, in the field paper.licence (an SPDX identifier, for example CC-BY-4.0). Its lab record
-is under the same licence unless the claimset says otherwise.
+Entries and lab records (every folder named entrylib_<year>.<number>/): each entry's claimset is published under the
+licence named in its own file, in the field study.licence (paper.licence in claimsets of specification v0.46 and
+earlier), an SPDX identifier, for example CC-BY-4.0. Its lab record is under the same licence unless the claimset says
+otherwise.
 
 The repository's own files (README.md, LICENSE and everything under .github/) are licensed under the Apache License,
 Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
