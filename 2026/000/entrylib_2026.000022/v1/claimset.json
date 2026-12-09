@@ -1,0 +1,921 @@
+{
+ "schema_version": "0.49",
+ "study": {
+  "title": "Feature Transformation on k-Nearest Neighbours Multivariate Regression in Retail Promotional Forecasting",
+  "licence": "CC-BY-NC-4.0",
+  "classification": {
+   "subfield": "openalex:subfields/1803",
+   "keywords": [
+    "k-nearest neighbours regression",
+    "retail promotional forecasting",
+    "feature scaling",
+    "feature centring",
+    "forecast accuracy",
+    "demand forecasting"
+   ],
+   "topics": [
+    "openalex:T11918",
+    "openalex:T11871",
+    "openalex:T12384"
+   ]
+  },
+  "summary": "This study examines how feature preprocessing affects k-nearest-neighbours (k-NN) regression for retail promotional forecasting. Using an encoded retailer dataset covering 60 items, seven preprocessing combinations and rolling-origin evaluation, it compares centring and scaling choices and benchmarks the best k-NN configuration against linear regression, ARIMA, exponential smoothing and a naïve method. Scaling has a statistically significant effect on MASE, whereas centring does not. Both Min-Max and z-score scaling improve MASE relative to no scaling, with no statistically significant difference between the two scaling methods. k-NN performs better than linear regression during promotional weeks. Across all weeks, it does not outperform AutoARIMA or automatic exponential smoothing, although its reported relative errors against the naïve method are below one. The results are specific to the retailer dataset and experimental design.",
+  "contributions": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "highlights": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ],
+  "sections": [
+   {
+    "title": "Effect of feature scaling and centring",
+    "claims": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ]
+   },
+   {
+    "title": "Benchmarking k-NN against other forecasting methods",
+    "claims": [
+     "C5",
+     "C6"
+    ]
+   }
+  ],
+  "autonomy": "human_assisted",
+  "contribution_record": "partial",
+  "origin": "native",
+  "declarations": {
+   "funding": [
+    {
+     "funder": "PRONABEC (Programa Nacional de Becas y Crédito Educativo), Ministerio de Educación",
+     "kind": "grant",
+     "role": "Funding was provided; the funder's role in study design, analysis and publication was not stated."
+    }
+   ],
+   "competing_interests": "The guarantor declares no competing interests.",
+   "ethics": [],
+   "consent": "The study used an encoded dataset from previous research; the guarantor states that ethical approval was not required."
+  }
+ },
+ "contributors": [
+  {
+   "id": "P1",
+   "type": "human",
+   "name": "Carlos-Eduardo Rodriguez-Calderon",
+   "orcid": "0000-0003-0591-5966",
+   "positions": [
+    "guarantor",
+    "contributor"
+   ],
+   "credit_roles": [
+    "conceptualization",
+    "methodology",
+    "investigation",
+    "formal_analysis",
+    "writing_original_draft"
+   ]
+  },
+  {
+   "id": "P2",
+   "type": "human",
+   "name": "Sven F. Crone",
+   "positions": [
+    "supervisor",
+    "coauthor"
+   ],
+   "credit_roles": [
+    "conceptualization",
+    "supervision",
+    "writing_review_editing"
+   ],
+   "orcid": "0000-0003-4952-318X"
+  },
+  {
+   "id": "P3",
+   "type": "agent",
+   "name": "ChatGPT",
+   "label": "claimset preparation",
+   "positions": [
+    "author"
+   ],
+   "models": [
+    {
+     "model": "M1",
+     "role": "sole"
+    }
+   ],
+   "credit_roles": [
+    "formal_analysis",
+    "writing_original_draft"
+   ],
+   "ai_tasks": [
+    {
+     "task": "analysis",
+     "extent": "substantial"
+    },
+    {
+     "task": "writing",
+     "extent": "full"
+    },
+    {
+     "task": "json_preparation",
+     "extent": "full"
+    }
+   ],
+   "tools": [
+    "web_search",
+    "file_access"
+   ],
+   "record_source": "harness"
+  }
+ ],
+ "models": [
+  {
+   "id": "M1",
+   "provider": "OpenAI",
+   "name": "GPT-6",
+   "version": "GPT-6",
+   "identifier": "GPT-6",
+   "weights": "api_only",
+   "accessed": "2026-12-09"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "k-nearest-neighbours regression",
+   "kind": "method",
+   "definition": "A regression method that predicts a numerical response using the responses of the k training cases nearest to the case being predicted, according to a selected distance measure."
+  },
+  {
+   "id": "D2",
+   "term": "feature scaling",
+   "kind": "method",
+   "definition": "A transformation that rescales feature values, in this study using Min-Max range scaling or z-score standardisation."
+  },
+  {
+   "id": "D3",
+   "term": "feature centring",
+   "kind": "method",
+   "definition": "A translation of feature values, in this study by reference to a minimum or a mean, without necessarily changing their scale."
+  },
+  {
+   "id": "D4",
+   "term": "Mean Absolute Scaled Error",
+   "kind": "variable",
+   "short": "MASE",
+   "definition": "The mean absolute value of forecast errors scaled by the in-sample mean absolute difference between consecutive observations."
+  },
+  {
+   "id": "D5",
+   "term": "rolling-origin evaluation",
+   "kind": "design",
+   "definition": "A time-series evaluation procedure in which the training sample is advanced through successive forecast origins and predictions are evaluated at each origin."
+  },
+  {
+   "id": "D6",
+   "term": "promotional weeks",
+   "kind": "population",
+   "definition": "Weeks in the retailer dataset identified as weeks in which the relevant item was on promotion."
+  },
+  {
+   "id": "D7",
+   "term": "relative error",
+   "kind": "variable",
+   "definition": "The ratio of the error measure for k-NN to the corresponding error measure for a comparator algorithm; values below one indicate lower error for k-NN."
+  },
+  {
+   "id": "D8",
+   "term": "encoded retailer dataset",
+   "kind": "data",
+   "definition": "The secondary dataset from a manufacturing company specialising in household products, containing weekly sales and promotional information for 60 items, with different history lengths."
+  },
+  {
+   "id": "D9",
+   "term": "10-fold cross-validation with three repetitions",
+   "kind": "design",
+   "definition": "The repeated 10-fold cross-validation procedure applied to the training data to select the number of neighbours for each item and preprocessing combination."
+  },
+  {
+   "id": "D10",
+   "term": "symmetric mean absolute percentage error",
+   "short": "sMAPE",
+   "kind": "variable",
+   "definition": "The symmetric mean absolute percentage error used to evaluate forecast accuracy."
+  },
+  {
+   "id": "D11",
+   "term": "mean absolute error",
+   "short": "MAE",
+   "kind": "variable",
+   "definition": "The mean absolute difference between actual and forecast values."
+  },
+  {
+   "id": "D12",
+   "term": "root mean squared error",
+   "short": "RMSE",
+   "kind": "variable",
+   "definition": "The square root of the mean squared difference between actual and forecast values."
+  },
+  {
+   "id": "D13",
+   "term": "absolute error",
+   "short": "Abs. Err.",
+   "kind": "variable",
+   "definition": "The absolute difference between actual and forecast values."
+  },
+  {
+   "id": "D14",
+   "term": "mean error",
+   "short": "ME",
+   "kind": "variable",
+   "definition": "The mean signed difference between actual and forecast values, used in the manuscript as a measure of bias."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "name": "Scaling affects k-NN MASE",
+   "statement": "The [[D1:k-nearest-neighbours regression]] forecast's [[D4:Mean Absolute Scaled Error]] is affected by [[D2:feature scaling]] in the [[D8:encoded retailer dataset]] under [[D5:rolling-origin evaluation]] (ANOVA F = 14.626, p = 4.60e-07).",
+   "about": {
+    "subject": "D1",
+    "relation": "is affected by",
+    "object": "D2",
+    "comparator": null,
+    "conditions": [
+     "D8",
+     "D5"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "scope": {
+    "population": "The 60 items in the encoded retailer dataset",
+    "conditions": [
+     "The seven feature-preprocessing combinations evaluated in the experiment",
+     "Item-level MASE results aggregated over the rolling-origin evaluation"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "artefacts": [
+      "A1"
+     ],
+     "results": [
+      "E1.R1",
+      "E1.R12"
+     ]
+    }
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "The reported ANOVA finds a scaling effect on MASE (F = 14.626, p = 4.60 × 10^-7) across the evaluated item-level rolling-origin results; the evidence is from one retailer dataset."
+    }
+   ],
+   "verifiability": "audit_only",
+   "verifiability_flags": [
+    "support_material_withheld"
+   ],
+   "provenance": "author_stated",
+   "novelty": "no_prior_found",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B1",
+     "note": "Gertheiss and Tutz examine variable scaling in nearest-neighbour methods; the present study examines its effect in retail forecasting."
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "Kunz and colleagues examine data preprocessing in a retail optimisation system; the present study examines feature scaling in k-NN retail forecasting."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C2",
+   "name": "Min-Max scaling improves MASE over no scaling",
+   "statement": "In the [[D8:encoded retailer dataset]] under [[D5:rolling-origin evaluation]], [[D1:k-nearest-neighbours regression]] with Min-Max [[D2:feature scaling]] has lower [[D4:Mean Absolute Scaled Error]] than k-NN without scaling (Tukey HSD adjusted p = 0.00003).",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower",
+    "object": "D4",
+    "comparator": "k-NN without feature scaling",
+    "conditions": [
+     "D8",
+     "D5"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "scope": {
+    "population": "The 60 items in the encoded retailer dataset",
+    "conditions": [
+     "The Tukey HSD contrast between Min-Max scaling and no scaling",
+     "MASE across the evaluated item-level rolling-origin results"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "artefacts": [
+      "A1"
+     ],
+     "results": [
+      "E1.R2"
+     ]
+    }
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "The Tukey HSD comparison reports an adjusted p-value of 0.00003 for no scaling versus Min-Max scaling."
+    }
+   ],
+   "verifiability": "audit_only",
+   "verifiability_flags": [
+    "support_material_withheld"
+   ],
+   "provenance": "author_stated",
+   "novelty": "no_prior_found",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B1",
+     "note": "Gertheiss and Tutz examine variable scaling in nearest-neighbour methods; the present study tests Min-Max scaling in retail promotional forecasting."
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "Kunz and colleagues examine preprocessing in a retail optimisation system; the present study tests Min-Max scaling for k-NN forecasts."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C3",
+   "name": "Z-score scaling improves MASE over no scaling",
+   "statement": "In the [[D8:encoded retailer dataset]] under [[D5:rolling-origin evaluation]], [[D1:k-nearest-neighbours regression]] with z-score [[D2:feature scaling]] has lower [[D4:Mean Absolute Scaled Error]] than k-NN without scaling (Tukey HSD adjusted p = 0.00002).",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower",
+    "object": "D4",
+    "comparator": "k-NN without feature scaling",
+    "conditions": [
+     "D8",
+     "D5"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "scope": {
+    "population": "The 60 items in the encoded retailer dataset",
+    "conditions": [
+     "The Tukey HSD contrast between z-score scaling and no scaling",
+     "MASE across the evaluated item-level rolling-origin results"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "artefacts": [
+      "A1"
+     ],
+     "results": [
+      "E1.R3"
+     ]
+    }
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "The Tukey HSD comparison reports an adjusted p-value of 0.00002 for no scaling versus z-score scaling."
+    }
+   ],
+   "verifiability": "audit_only",
+   "verifiability_flags": [
+    "support_material_withheld"
+   ],
+   "provenance": "author_stated",
+   "novelty": "no_prior_found",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B1",
+     "note": "Gertheiss and Tutz examine variable scaling in nearest-neighbour methods; the present study tests z-score scaling in retail promotional forecasting."
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "Kunz and colleagues examine preprocessing in a retail optimisation system; the present study tests z-score scaling for k-NN forecasts."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C4",
+   "name": "Centring has no significant MASE effect",
+   "statement": "The ANOVA of [[D4:Mean Absolute Scaled Error]] for [[D1:k-nearest-neighbours regression]] found no evidence of an effect of [[D3:feature centring]] in the [[D8:encoded retailer dataset]] under [[D5:rolling-origin evaluation]] (p = 0.49398).",
+   "about": {
+    "subject": "D1",
+    "relation": "is not significantly affected by",
+    "object": "D3",
+    "comparator": null,
+    "conditions": [
+     "D8",
+     "D5"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "scope": {
+    "population": "The 60 items in the encoded retailer dataset",
+    "conditions": [
+     "The ANOVA of MASE across the centring levels and scaling combinations",
+     "The evaluated item-level rolling-origin results"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "artefacts": [
+      "A1"
+     ],
+     "results": [
+      "E1.R4"
+     ]
+    }
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "The ANOVA reports p = 0.49398 for centring. This is a failure to find a statistically significant effect, not proof that the effect is exactly zero."
+    }
+   ],
+   "verifiability": "audit_only",
+   "verifiability_flags": [
+    "support_material_withheld"
+   ],
+   "provenance": "author_stated",
+   "novelty": "no_prior_found",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B1",
+     "note": "Gertheiss and Tutz examine variable scaling in nearest-neighbour methods; the present study separately evaluates whether centring affects retail k-NN forecasts."
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "Kunz and colleagues examine preprocessing in a retail optimisation system; the present study evaluates centring in k-NN retail forecasting."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C5",
+   "name": "k-NN beats linear regression in promotional weeks",
+   "statement": "During [[D6:promotional weeks]] in the [[D8:encoded retailer dataset]], [[D1:k-nearest-neighbours regression]] has lower errors than linear regression using the same feature vector: the k-NN-to-linear-regression relative errors are 0.680 for [[D10:symmetric mean absolute percentage error]], 0.657 for [[D11:mean absolute error]], 0.624 for [[D12:root mean squared error]] and 0.803 for [[D13:absolute error]].",
+   "about": {
+    "subject": "D1",
+    "relation": "has lower forecast errors than",
+    "object": null,
+    "comparator": "linear regression using the same feature vector",
+    "conditions": [
+     "D8",
+     "D6"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "scope": {
+    "population": "Promotional weeks in the encoded retailer dataset",
+    "conditions": [
+     "The benchmark using the best k-NN preprocessing option",
+     "The comparison uses the same feature vector for k-NN and linear regression"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "artefacts": [
+      "A1"
+     ],
+     "results": [
+      "E1.R5",
+      "E1.R6",
+      "E1.R7",
+      "E1.R8"
+     ]
+    }
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "The reported k-NN-to-linear-regression relative error ratios are below one for all four metrics during promotional weeks (0.680, 0.657, 0.624 and 0.803)."
+    }
+   ],
+   "verifiability": "audit_only",
+   "verifiability_flags": [
+    "support_material_withheld"
+   ],
+   "provenance": "author_stated",
+   "novelty": "no_prior_found",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B3",
+     "note": "Martínez and colleagues develop k-nearest-neighbour regression for time-series forecasting; the present study evaluates its performance against linear regression during retail promotional weeks."
+    },
+    {
+     "type": "addresses",
+     "reference": "B4",
+     "note": "Trapero and colleagues study retail sales forecasting in the presence of promotions; the present study evaluates k-NN regression using promotional features."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C6",
+   "name": "k-NN does not beat univariate methods overall",
+   "statement": "Across all weeks in the [[D8:encoded retailer dataset]], [[D1:k-nearest-neighbours regression]] does not outperform AutoARIMA or automatic exponential smoothing overall: its relative sMAPE is 1.048 against AutoARIMA and 1.056 against automatic exponential smoothing.",
+   "about": {
+    "subject": "D1",
+    "relation": "does not outperform",
+    "object": null,
+    "comparator": "AutoARIMA and automatic exponential smoothing",
+    "conditions": [
+     "D8",
+     "all weeks"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "scope": {
+    "population": "All weeks in the encoded retailer dataset",
+    "conditions": [
+     "The benchmark using the best k-NN preprocessing option",
+     "The geometric-mean comparison of average relative errors for all weeks"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "artefacts": [
+      "A1"
+     ],
+     "results": [
+      "E1.R9",
+      "E1.R10"
+     ]
+    }
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "The manuscript's geometric-mean comparison concludes that k-NN does not outperform the univariate algorithms overall. The all-weeks sMAPE relative-error ratios are above one for AutoARIMA (1.048) and automatic exponential smoothing (1.056). The naïve method is not included in this negative claim because its reported all-weeks relative error ratios are below one."
+    }
+   ],
+   "verifiability": "audit_only",
+   "verifiability_flags": [
+    "support_material_withheld"
+   ],
+   "provenance": "author_stated",
+   "novelty": "no_prior_found",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B3",
+     "note": "Martínez and colleagues develop k-nearest-neighbour regression for time-series forecasting; the present study compares its overall accuracy with univariate forecasting methods in a retail dataset."
+    },
+    {
+     "type": "addresses",
+     "reference": "B4",
+     "note": "Trapero and colleagues study forecasting with promotional information; the present study benchmarks k-NN against automatic univariate forecasting methods."
+    }
+   ],
+   "planning": "exploratory"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "profile": "quant",
+   "description": "Quantitative evaluation of k-NN feature preprocessing and forecasting performance using an encoded retailer dataset covering 60 items. The experiment considers seven preprocessing combinations and rolling-origin evaluation, and benchmarks the best k-NN configuration against linear regression, AutoARIMA, automatic exponential smoothing and a naïve method.",
+   "setup": {
+    "studied": [
+     "D1",
+     "D2",
+     "D3",
+     "D6"
+    ],
+    "cases": [
+     "D8"
+    ],
+    "procedure": [
+     "D5",
+     "D9"
+    ],
+    "lens": [
+     "D4",
+     "D10",
+     "D11",
+     "D12",
+     "D13",
+     "D14",
+     "D7"
+    ]
+   },
+   "design": "benchmark",
+   "n": 60,
+   "data_origin": "secondary",
+   "artefacts": [
+    "A1"
+   ],
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "2bde1873eec2d075874e7655cab64e6cbef2d85caad3f2706de4f81ce4c6c136"
+   },
+   "results": [
+    {
+     "id": "R1",
+     "variable": "ANOVA F statistic for scaling effect on MASE",
+     "value": 14.626,
+     "statistic": "test_statistic",
+     "conditions": {
+      "factor": "Scaling"
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "Adjusted Tukey HSD p-value for no scaling versus Min-Max scaling on MASE",
+     "value": 3e-05,
+     "statistic": "p_value"
+    },
+    {
+     "id": "R3",
+     "variable": "Adjusted Tukey HSD p-value for no scaling versus z-score scaling on MASE",
+     "value": 2e-05,
+     "statistic": "p_value"
+    },
+    {
+     "id": "R4",
+     "variable": "ANOVA p-value for centring effect on MASE",
+     "value": 0.49398,
+     "statistic": "p_value"
+    },
+    {
+     "id": "R5",
+     "variable": "k-NN to linear-regression relative sMAPE during promotional weeks",
+     "value": 0.68,
+     "statistic": "ratio",
+     "conditions": {
+      "period": "promotional weeks"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "k-NN to linear-regression relative MAE during promotional weeks",
+     "value": 0.657,
+     "statistic": "ratio",
+     "conditions": {
+      "period": "promotional weeks"
+     }
+    },
+    {
+     "id": "R7",
+     "variable": "k-NN to linear-regression relative RMSE during promotional weeks",
+     "value": 0.624,
+     "statistic": "ratio",
+     "conditions": {
+      "period": "promotional weeks"
+     }
+    },
+    {
+     "id": "R8",
+     "variable": "k-NN to linear-regression relative absolute error during promotional weeks",
+     "value": 0.803,
+     "statistic": "ratio",
+     "conditions": {
+      "period": "promotional weeks"
+     }
+    },
+    {
+     "id": "R9",
+     "variable": "k-NN to AutoARIMA relative error comparison for all weeks",
+     "value": 1.048,
+     "statistic": "ratio",
+     "conditions": {
+      "metric": "sMAPE",
+      "period": "all weeks"
+     }
+    },
+    {
+     "id": "R10",
+     "variable": "k-NN to automatic exponential smoothing relative error comparison for all weeks",
+     "value": 1.056,
+     "statistic": "ratio",
+     "conditions": {
+      "metric": "sMAPE",
+      "period": "all weeks"
+     }
+    },
+    {
+     "id": "R11",
+     "variable": "k-NN to naïve relative error comparison for all weeks",
+     "value": 0.949,
+     "statistic": "ratio",
+     "conditions": {
+      "metric": "sMAPE",
+      "period": "all weeks"
+     }
+    },
+    {
+     "id": "R12",
+     "variable": "ANOVA p-value for scaling effect on MASE",
+     "value": 4.6e-07,
+     "statistic": "p_value",
+     "conditions": {
+      "factor": "Scaling"
+     }
+    }
+   ]
+  }
+ ],
+ "warrants": [],
+ "limitations": [
+  {
+   "id": "L1",
+   "category": "sampling",
+   "statement": "The empirical evaluation uses one encoded retailer dataset covering 60 items; the manuscript does not establish that the results generalise to other retailers or product populations.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L2",
+   "category": "measurement",
+   "statement": "The underlying retailer dataset and R code are not publicly available and are reported as author-only, limiting independent reproduction by readers.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L3",
+   "category": "model_specification",
+   "statement": "The k-NN neighbour count is selected by cross-validation within the range 1 to 30; the manuscript states that the adequacy of this search range requires further investigation.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A1",
+   "kind": "manuscript",
+   "version": "SHA-256:2bde1873eec2d075874e7655cab64e6cbef2d85caad3f2706de4f81ce4c6c136",
+   "licence": "CC-BY-NC-4.0",
+   "availability": {
+    "level": "author_only",
+    "reason": "other",
+    "content_hash": "2bde1873eec2d075874e7655cab64e6cbef2d85caad3f2706de4f81ce4c6c136"
+   },
+   "description": "Unpublished 31-page manuscript supplied by the guarantor and used as the source for this native claimset."
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "O1",
+   "question": "Whether adding autoregressive sales features can improve k-NN forecasting accuracy during promotional periods remains to be tested.",
+   "claims": [
+    "C5",
+    "C6"
+   ]
+  },
+  {
+   "id": "O2",
+   "question": "Whether additional feature-selection and feature-weighting procedures can improve k-NN accuracy and reduce forecast uncertainty during promotional weeks remains to be tested.",
+   "claims": [
+    "C1",
+    "C5",
+    "C6"
+   ]
+  },
+  {
+   "id": "O3",
+   "question": "Whether the neighbour-count search range of 1 to 30 is adequate for the different preprocessing configurations and items remains to be established.",
+   "claims": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "B1",
+   "target": "10.1002/cem.1211",
+   "id_type": "doi"
+  },
+  {
+   "id": "B2",
+   "target": "10.1016/j.dss.2016.01.003",
+   "id_type": "doi"
+  },
+  {
+   "id": "B3",
+   "target": "10.1007/s10462-017-9593-z",
+   "id_type": "doi"
+  },
+  {
+   "id": "B4",
+   "target": "10.1057/jors.2013.174",
+   "id_type": "doi"
+  }
+ ],
+ "entry": {
+  "id": "entrylib:2026.000022",
+  "version": 1,
+  "date": "2026-12-09",
+  "status": "active"
+ }
+}
