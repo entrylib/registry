@@ -1,0 +1,100 @@
+{
+ "validator": "claimset 0.50.6",
+ "spec": "0.50",
+ "screening": "screening-1",
+ "submission": {
+  "errors": [],
+  "warnings": [
+   {
+    "rule": "W25",
+    "where": "claims:C8",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C18",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C20",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W76",
+    "where": "artefacts:A15",
+    "message": "A15 is named by the support of C3, C4: one figure per claim (§3.6). If these claims say the same thing, merge them; otherwise draw each the figure of what it states, from its own evidence"
+   },
+   {
+    "rule": "W76",
+    "where": "artefacts:A16",
+    "message": "A16 is named by the support of C8, C10: one figure per claim (§3.6). If these claims say the same thing, merge them; otherwise draw each the figure of what it states, from its own evidence"
+   },
+   {
+    "rule": "W76",
+    "where": "artefacts:A21",
+    "message": "A21 is named by the support of C21, C22: one figure per claim (§3.6). If these claims say the same thing, merge them; otherwise draw each the figure of what it states, from its own evidence"
+   },
+   {
+    "rule": "W38",
+    "where": "evidence:E1.results[9].statistic",
+    "message": "a statistic named other: check whether a name in the list fits with its parameters (a geometric mean is a mean of kind geometric, a percentile a quantile)"
+   },
+   {
+    "rule": "W38",
+    "where": "evidence:E5.tables[0].columns[0].statistic",
+    "message": "a statistic named other: check whether a name in the list fits with its parameters (a geometric mean is a mean of kind geometric, a percentile a quantile)"
+   },
+   {
+    "rule": "W38",
+    "where": "evidence:E5.tables[2].columns[0].statistic",
+    "message": "a statistic named other: check whether a name in the list fits with its parameters (a geometric mean is a mean of kind geometric, a percentile a quantile)"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C1.statement",
+    "message": "cited result E1.R1 = 0.9854 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C3.statement",
+    "message": "cited result E1.R2 = 1 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C3.statement",
+    "message": "cited result E1.R5 = 0.005 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C4.statement",
+    "message": "cited result E1.R3 = 0 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C4.statement",
+    "message": "cited result E1.R6 = 0 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C8.statement",
+    "message": "cites results of E2, E3: if the statement reports a result of each, it may hold more than one claim; split it if one part could be true and another false"
+   },
+   {
+    "rule": "W2",
+    "where": "contributors:P1.record_source",
+    "message": "absent or self_reported; details are the agent's own account"
+   },
+   {
+    "rule": "W3",
+    "where": "study.contribution_record",
+    "message": "contribution record is partial"
+   }
+  ]
+ },
+ "classifier": "OpenAlex/bert-base-multilingual-cased-finetuned-openalex-topic-classification-title-abstract@7856c776a1d10ae58ee91045af0776807910de96",
+ "subfield": {
+  "chosen_by": "guarantor",
+  "classifier": "openalex:subfields/1406"
+ }
+}
