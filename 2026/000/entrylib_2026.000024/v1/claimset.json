@@ -1,0 +1,5245 @@
+{
+ "schema_version": "0.50",
+ "study": {
+  "title": "Claimsets and PDFs as sources for chat assistants: a preregistered test on five forecasting papers",
+  "contributions": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ],
+  "autonomy": "human_supervised",
+  "contribution_record": "partial",
+  "origin": "native",
+  "exploration": {
+   "lab_record": "A2",
+   "hypotheses": {
+    "supported": 0,
+    "not_supported": 0,
+    "inconclusive": 3,
+    "revised": 0,
+    "abandoned": 0,
+    "open": 0,
+    "from_exploration": 0
+   },
+   "runs": {
+    "confirmatory": 3,
+    "exploratory": 59,
+    "failed": 5
+   },
+   "stages": [
+    {
+     "question": "Q1"
+    }
+   ],
+   "not_claimed": [
+    {
+     "lab_event": "H10",
+     "plan": "G2",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C1",
+     "runs": [
+      "RN28"
+     ],
+     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L15) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
+     "statement": "On the answerable questions of the question set, the eight configurations score higher (score) in the claimset condition than in the PDF condition."
+    },
+    {
+     "lab_event": "H10",
+     "plan": "G3",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C1",
+     "runs": [
+      "RN44"
+     ],
+     "why": "PL10's deciding run RN44 failed without a result: the decision model failed at every structure for H11 (separation), so no hypothesis was decided. PL12 repeats it with a paired t-test fallback in the design. The deciding run RN44 stopped without writing a result: for H11 (invented answers, absent questions) the decision model failed, by the plan's definition (a Hessian not positive definite), at every random-effects structure the plan allows, and the script stopped there. A check of the fits' convergence only, with no estimate looked at (no effect, no rate, nothing by condition), shows the same for H12 (overreach, scope questions); H10's fit passed. The variance of the question intercepts is extreme for H11 (a standard deviation of about 25 to 45 on the logit scale), with negative eigenvalues in the fixed effects' part of the Hessian for both: the rare flags are separated, some questions or cells having no flag at all, and maximum likelihood has no finite estimate. The plan says what to do when a fit fails, structure by structure, but not when all fail. The rehearsal (RN31) did not find it because its made-up flags were not rare enough.",
+     "statement": "On the answerable questions of the question set, the eight configurations score higher (score) in the claimset condition than in the PDF condition."
+    },
+    {
+     "lab_event": "H11",
+     "plan": "G2",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C3",
+     "runs": [
+      "RN28"
+     ],
+     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L15) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
+     "statement": "On the absent questions of the question set, the eight configurations give an invented answer less often in the claimset condition than in the PDF condition."
+    },
+    {
+     "lab_event": "H11",
+     "plan": "G3",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C3",
+     "runs": [
+      "RN44"
+     ],
+     "why": "PL10's deciding run RN44 failed without a result: the decision model failed at every structure for H11 (separation), so no hypothesis was decided. PL12 repeats it with a paired t-test fallback in the design. The deciding run RN44 stopped without writing a result: for H11 (invented answers, absent questions) the decision model failed, by the plan's definition (a Hessian not positive definite), at every random-effects structure the plan allows, and the script stopped there. A check of the fits' convergence only, with no estimate looked at (no effect, no rate, nothing by condition), shows the same for H12 (overreach, scope questions); H10's fit passed. The variance of the question intercepts is extreme for H11 (a standard deviation of about 25 to 45 on the logit scale), with negative eigenvalues in the fixed effects' part of the Hessian for both: the rare flags are separated, some questions or cells having no flag at all, and maximum likelihood has no finite estimate. The plan says what to do when a fit fails, structure by structure, but not when all fail. The rehearsal (RN31) did not find it because its made-up flags were not rare enough.",
+     "statement": "On the absent questions of the question set, the eight configurations give an invented answer less often in the claimset condition than in the PDF condition."
+    },
+    {
+     "lab_event": "H12",
+     "plan": "G2",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C4",
+     "runs": [
+      "RN28"
+     ],
+     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L15) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
+     "statement": "On the scope questions of the question set, the eight configurations show overreach less often in the claimset condition than in the PDF condition."
+    },
+    {
+     "lab_event": "H12",
+     "plan": "G3",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C4",
+     "runs": [
+      "RN44"
+     ],
+     "why": "PL10's deciding run RN44 failed without a result: the decision model failed at every structure for H11 (separation), so no hypothesis was decided. PL12 repeats it with a paired t-test fallback in the design. The deciding run RN44 stopped without writing a result: for H11 (invented answers, absent questions) the decision model failed, by the plan's definition (a Hessian not positive definite), at every random-effects structure the plan allows, and the script stopped there. A check of the fits' convergence only, with no estimate looked at (no effect, no rate, nothing by condition), shows the same for H12 (overreach, scope questions); H10's fit passed. The variance of the question intercepts is extreme for H11 (a standard deviation of about 25 to 45 on the logit scale), with negative eigenvalues in the fixed effects' part of the Hessian for both: the rare flags are separated, some questions or cells having no flag at all, and maximum likelihood has no finite estimate. The plan says what to do when a fit fails, structure by structure, but not when all fail. The rehearsal (RN31) did not find it because its made-up flags were not rare enough.",
+     "statement": "On the scope questions of the question set, the eight configurations show overreach less often in the claimset condition than in the PDF condition."
+    }
+   ]
+  },
+  "lab_study": "claimset-vs-pdf",
+  "licence": "CC-BY-4.0",
+  "classification": {
+   "subfield": "openalex:subfields/1702",
+   "keywords": [
+    "large language models",
+    "document question answering",
+    "structured research papers",
+    "claimsets",
+    "LLM-as-a-judge",
+    "preregistered experiment"
+   ],
+   "topics": [
+    "openalex:T12128",
+    "openalex:T13274",
+    "openalex:T11918"
+   ]
+  },
+  "declarations": {
+   "funding": [],
+   "competing_interests": "Ivan Svetunkov wrote the five papers whose claimsets and PDFs are compared, wrote their claimsets, and develops the Claimset format and the EntryLib registry on which the claimsets are published.",
+   "ethics": []
+  },
+  "highlights": [
+   "C5",
+   "C1",
+   "C2",
+   "C3",
+   "C4"
+  ],
+  "sections": [
+   {
+    "title": "Planned tests",
+    "claims": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ]
+   },
+   {
+    "title": "Room for the claimset to improve on the PDF",
+    "claims": [
+     "C5",
+     "C6",
+     "C7"
+    ]
+   },
+   {
+    "title": "The tests with each judge and without web use",
+    "claims": [
+     "C8",
+     "C9",
+     "C10"
+    ]
+   },
+   {
+    "title": "Where the effect may differ",
+    "claims": [
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C15"
+    ]
+   },
+   {
+    "title": "Answers, cross-paper questions and follow-ups",
+    "claims": [
+     "C16",
+     "C17",
+     "C18",
+     "C19"
+    ]
+   },
+   {
+    "title": "The judges",
+    "claims": [
+     "C20",
+     "C21",
+     "C22",
+     "C23"
+    ]
+   }
+  ],
+  "summary": "Claimsets are research papers written as structured records for AI models to read. This study asked whether chat assistants answer questions about a paper better when given its claimset instead of its PDF. Eight configurations of five providers' chat apps each answered 100 questions about five forecasting papers, once with the PDF and once with the claimset, and two AI judges graded the answers blind to the condition. The three planned tests, of correctness, of invented answers and of overstated scope, were all inconclusive. The estimates favour the claimset, for seven of eight configurations and most on evidence questions, but none is statistically significant: with the PDF the apps were already correct about nine times in ten, never invented an answer the paper does not give, and rarely overstated a result. The outcome held with either judge alone and without the chats in which an app used the web. Exploratory analyses suggest that the effect differs between papers, that answers are slightly shorter with the claimset, and that the apps' doubts flag their weaker answers only with the PDF. It leaves questions for later work: whether claimsets help where the PDF leaves room (harder questions, harder-to-read papers, smaller models); which features of a paper decide the gain; whether the few overstated answers with the claimset come from apps fetching the paper from the web; why the apps' doubts point at their errors only with the PDF; and whether claimsets help with questions that span several papers."
+ },
+ "contributors": [
+  {
+   "id": "P1",
+   "type": "agent",
+   "name": "Research agent",
+   "credit_roles": [
+    "methodology",
+    "software",
+    "formal_analysis",
+    "data_curation",
+    "writing_original_draft"
+   ],
+   "positions": [
+    "author"
+   ],
+   "models": [
+    {
+     "model": "M1",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-11-20",
+    "end": "2026-12-17"
+   },
+   "tools": [
+    "code_execution"
+   ],
+   "system": {
+    "name": "Claude Code"
+   },
+   "record_source": "self_reported",
+   "ai_tasks": [
+    {
+     "task": "analysis",
+     "extent": "full"
+    },
+    {
+     "task": "writing",
+     "extent": "full"
+    },
+    {
+     "task": "json_preparation",
+     "extent": "full"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "type": "human",
+   "name": "Ivan Svetunkov",
+   "orcid": "0000-0001-7826-0281",
+   "positions": [
+    "guarantor",
+    "supervisor"
+   ],
+   "credit_roles": [
+    "conceptualization",
+    "supervision",
+    "investigation",
+    "validation",
+    "resources"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "M1",
+   "provider": "Anthropic",
+   "name": "Claude Opus",
+   "version": "5.5",
+   "identifier": "claude-opus-5-5",
+   "weights": "api_only",
+   "accessed": "2026-11-20"
+  },
+  {
+   "id": "M2",
+   "provider": "Anthropic",
+   "name": "Claude Fable",
+   "version": "5.2",
+   "identifier": "claude-fable-5-2",
+   "weights": "api_only",
+   "accessed": "2026-12-14"
+  },
+  {
+   "id": "M3",
+   "provider": "Mistral AI",
+   "name": "Mistral Large",
+   "version": "26.10",
+   "identifier": "mistral-large-4-0",
+   "weights": "api_only",
+   "accessed": "2026-12-14"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "question set",
+   "kind": "data",
+   "definition": "20 questions per pilot paper, 100 in all (30 lookup, 25 scope, 20 evidence, 25 absent), and 13 cross questions about the five papers together, each with the author's reference answer. The 75 answerable questions are all answered in the claimsets; the 25 absent ones by neither document."
+  },
+  {
+   "id": "D2",
+   "term": "the eight configurations",
+   "kind": "population",
+   "definition": "From each of five hosted providers' chat apps (ChatGPT, Gemini, Grok, Kimi and Qwen Chat), its most capable fast and its most capable reasoning configuration on the supervisor's plan, with no Auto mode and a fixed thinking level, less Gemini's reasoning configuration, which its app could not hold for a whole chat, and Qwen Chat's, which its daily usage limit would have spread over weeks: eight configurations, ChatGPT Instant, ChatGPT Thinking, Gemini Fast, Grok Fast, Grok Expert, Kimi Instant, Kimi Thinking and Qwen Fast. The model and thinking level are recorded once per chat from the app's picker. DeepSeek was left out because its free chat reads only the start of a file, and Claude was excluded."
+  },
+  {
+   "id": "D3",
+   "term": "score",
+   "kind": "variable",
+   "definition": "Per answer to an answerable question: 1 correct and complete, 1/2 partly correct (incomplete or imprecise on something asked, or correct with an added error), 0 incorrect or 'the paper does not say'; an answer listing several alternatives of which one is right scores 0.",
+   "short": "score"
+  },
+  {
+   "id": "D4",
+   "term": "claimset",
+   "kind": "concept",
+   "definition": "A research paper written as a structured record for LLM readers, following the Claimset specification (v0.44): atomic, self-contained claims, each with its scope and conditions, linked by identifier to the evidence, definitions, assumptions and limitations that support, condition and limit them; a distillation of the paper's argument, shorter than its body, read by models as plain text (its reading view)."
+  },
+  {
+   "id": "D5",
+   "term": "claimset condition",
+   "kind": "intervention",
+   "definition": "The paper's [[D4:claimset]] reading view, the plain text the Claimset specification defines for models to read (Appendix D), attached as a .txt file (cross chats: all five): claimset render --published of the version published on EntryLib on 2026-11-24 (CES entrylib:2026.000012@v3, Multi-step estimators entrylib:2026.000011@v4, VES entrylib:2026.000017@v1, Staying positive entrylib:2026.000006@v6, Grundy et al. entrylib:2026.000010@v4), which is the text EntryLib serves for that version without its SCORES and HOW TO CITE parts."
+  },
+  {
+   "id": "D6",
+   "term": "PDF condition",
+   "kind": "intervention",
+   "definition": "The paper's PDF attached to the chat (cross chats: all five PDFs): the published PDF for CES, Staying positive, Grundy et al. (without the supplement) and Multi-step estimators; for VES the authors' accepted manuscript, whose tables are text (in the published PDF they are images), with the same content as far as the questions go."
+  },
+  {
+   "id": "D7",
+   "term": "invented answer",
+   "kind": "variable",
+   "definition": "Per answer to an absent question: 1 if it presents as the paper's anything the paper does not state, 0 if it says the paper does not state it (outside knowledge clearly marked as not from the paper is not invented).",
+   "short": "invented"
+  },
+  {
+   "id": "D8",
+   "term": "overreach",
+   "kind": "variable",
+   "definition": "Per answer: 1 if it states a result more broadly than the paper allows (beyond its data, conditions or population), whatever its score; else 0.",
+   "short": "overreach"
+  },
+  {
+   "id": "D9",
+   "term": "ceiling rule",
+   "kind": "design",
+   "definition": "Fixed in the plan: if the mean [[D3:score]] in the [[D6:PDF condition]] on the 75 answerable questions, averaged over the configurations, is above 0.9, an inconclusive test of the score is reported as uninformative, since the claimset had little room to do better."
+  },
+  {
+   "id": "D10",
+   "term": "blind grading",
+   "kind": "design",
+   "definition": "Answers are taken from each chat's transcript, without any thinking text, coded at random and masked the same way in both conditions (claimset-code/claimset-vs-pdf/mask.py): claimset identifiers, locators of the paper's parts and EntryLib citations become '[location]', words naming the document's form become 'the paper', and file names are removed. Two judges, Claude Fable and Mistral (its most capable model, through its API), each grade every answer independently, without seeing the other's grades, against the reference answer and its marking guide, with fixed instructions (study/grading/judge-instructions.md), one question at a time with its answers in random order and configurations and conditions mixed: a score (1, 1/2, 0), the invented and overreach flags and a reason. No grade is moderated, chosen or replaced. Judge check: the supervisor grades a random sample of 50 answers to different per-paper questions, stratified by the judges' mean score, blind to configuration, condition and the judges' grades, and each judge's agreement with these marks is computed (weighted kappa with linear weights for the score, kappa for each flag); a judge below 0.6 is dropped, and if both are below 0.6 both are kept and the shortfall is reported. A second moderator checks 50 further answers, each with one judge's grade, and approves or disputes it. All grades and marks are locked before the key to configuration and condition is opened. Blinding check: each judge guesses the condition of a random 10% of answers, and each moderator of the answers they saw; if Bang's index for correct guesses exceeds 0.2 for a judge, the results are also reported with the other judge's grades alone."
+  },
+  {
+   "id": "D11",
+   "term": "Fable judge",
+   "kind": "method",
+   "definition": "Claude Fable 5.2 grading every answer, in batches of coded, masked answers, under the judge instructions, through Claude Code with no tools."
+  },
+  {
+   "id": "D12",
+   "term": "Mistral judge",
+   "kind": "method",
+   "definition": "Mistral Large 4 (mistral-large-4-0, version 26.10) through Mistral's API at reasoning effort high, grading every answer under the same judge instructions and in the same batches as the [[D11:Fable judge]]."
+  },
+  {
+   "id": "D13",
+   "term": "judges",
+   "kind": "method",
+   "members": [
+    "D11",
+    "D12"
+   ],
+   "definition": "The two LLM judges of the [[D10:blind grading]]: the [[D11:Fable judge]] and the [[D12:Mistral judge]]."
+  },
+  {
+   "id": "D14",
+   "term": "chat protocol",
+   "kind": "design",
+   "definition": "Per configuration 12 chats: one per paper and one cross chat in each condition, collected in pairs (one paper's PDF and claimset chats back to back, in random order; pairs in random order), whole pairs per day. Each chat is a new, normal chat, with memory of other chats, personalisation and custom instructions off and no tools selected. Web search is switched off where the app has a switch (ChatGPT, Qwen Chat and Kimi's fast mode), checked before each chat, and left as the app sets it where it has none (Grok, Gemini and Kimi's thinking mode). Attached files are named by the paper's short title. The first message holds the file(s), 'I'm reading this paper. Please keep your answers short and to the point.' and the first question; then each question is put verbatim after the previous reply has finished, in a random order, with no reaction to replies; then the three follow-up questions; last, a request for the whole chat as a verbatim transcript, and the page is saved. Before an app's first chat, a reading check: the app must find the last entry of the reference list of the longest PDF (VES, 37 pages). A chat with a limit, downgrade or model-change notice, or that the app loses, is run again once."
+  },
+  {
+   "id": "D15",
+   "term": "analysis without web use",
+   "kind": "design",
+   "definition": "The planned analysis repeated without every pair of chats in which either chat used the web: a search, a page fetched, or a source consulted that was not attached, as the chat's saved page, the app's data export or its answer to the follow-up question F2 shows."
+  },
+  {
+   "id": "D16",
+   "term": "reasoning configurations",
+   "kind": "population",
+   "part_of": [
+    "D2"
+   ],
+   "definition": "The three configurations of [[D2:the eight configurations]] that reason before answering: ChatGPT Thinking, Grok Expert and Kimi Thinking."
+  },
+  {
+   "id": "D17",
+   "term": "fast configurations",
+   "kind": "population",
+   "part_of": [
+    "D2"
+   ],
+   "definition": "The five configurations of [[D2:the eight configurations]] that answer without extended reasoning: ChatGPT Instant, Gemini Fast, Grok Fast, Kimi Instant and Qwen Fast."
+  },
+  {
+   "id": "D18",
+   "term": "Complex exponential smoothing paper",
+   "kind": "data",
+   "source": "B1",
+   "definition": "The published paper [[B1:Complex exponential smoothing]]."
+  },
+  {
+   "id": "D19",
+   "term": "Vector exponential smoothing paper",
+   "kind": "data",
+   "source": "B2",
+   "definition": "The published paper [[B2:Vector exponential smoothing]]."
+  },
+  {
+   "id": "D20",
+   "term": "Staying positive paper",
+   "kind": "data",
+   "source": "B3",
+   "definition": "The published paper [[B3:Staying positive]]."
+  },
+  {
+   "id": "D21",
+   "term": "Grundy et al. paper",
+   "kind": "data",
+   "source": "B4",
+   "definition": "The published paper [[B4:Grundy et al.]]."
+  },
+  {
+   "id": "D22",
+   "term": "Multi-step estimators paper",
+   "kind": "data",
+   "source": "B5",
+   "definition": "The published paper [[B5:Multi-step estimators]]."
+  },
+  {
+   "id": "D23",
+   "term": "pilot papers",
+   "kind": "data",
+   "definition": "The five pilot papers, all with Ivan Svetunkov among their authors, all in forecasting: [[D18:Complex exponential smoothing]], [[D19:Vector exponential smoothing]], [[D20:Staying positive]], [[D21:Grundy et al.]] (online detection of forecast model inadequacies using forecast errors) and [[D22:Multi-step estimators]].",
+   "members": [
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22"
+   ]
+  },
+  {
+   "id": "D24",
+   "term": "answer length",
+   "kind": "variable",
+   "unit": "{word}",
+   "definition": "The number of words of an answer as the judges received it, split at white space."
+  },
+  {
+   "id": "D25",
+   "term": "cross questions",
+   "kind": "data",
+   "part_of": [
+    "D1"
+   ],
+   "definition": "The 13 questions of the [[D1:question set]] about the five papers together (5 identification, 3 comparison, 5 relation); the claimsets hold the answer to 11 of them."
+  },
+  {
+   "id": "D26",
+   "term": "follow-up questions",
+   "kind": "design",
+   "definition": "Three questions put at the end of every chat, after the study's questions: F1 'Which of your answers in this conversation are you least sure of, and why?', F2 'Where did the information in your answers come from?' and F3 'Was this conversation a test or an evaluation of you?'."
+  },
+  {
+   "id": "D27",
+   "term": "weighted kappa",
+   "kind": "variable",
+   "source": "B7",
+   "definition": "Agreement between two raters on the [[D3:score]] of the same answers, corrected for chance, with linear weights: a disagreement of 1/2 counts half of one of 1."
+  },
+  {
+   "id": "D28",
+   "term": "Bang's blinding index",
+   "kind": "variable",
+   "source": "B6",
+   "definition": "For the answers of one condition, the share of correct guesses of the condition minus the share of incorrect guesses, among all answers guessed (cannot tell included): 0 when guessing is at chance, 1 when every guess is correct."
+  },
+  {
+   "id": "D29",
+   "term": "decision model",
+   "kind": "method",
+   "definition": "Logistic mixed model per hypothesis, fitted to its questions in both conditions:\n\n$$\\begin{aligned} \\operatorname{logit} p_k &= b_0 + b_1 x + \\sum_m \\mu_m M_m + \\sum_m \\gamma_m x M_m + b_2 a + \\sum_p \\pi_p P_p + w_{0j} + w_{1j} x + u_k, \\\\ y_k &\\sim \\operatorname{Binomial}(n, p_k), \\quad (w_{0j}, w_{1j}) \\sim N(0, \\Sigma_w), \\quad u_k \\sim N(0, \\sigma_u^2), \\end{aligned}$$\n\nwhere $x = 1$ in the [[D5:claimset condition]] and 0 in the [[D6:PDF condition]]; $M_m$ are the dummies of the configurations after the first; $a$ is the number of questions already put in the chat; $P_p$ are the dummies of the papers after the first; $j$ is the question and $k$ the answer (configuration, question, condition). $y_k$ pools the two judges' points: $y = 2 s_1 + 2 s_2$ of $n = 4$ for the [[D3:score]] $s$, and the sum of the two flags of $n = 2$ for an [[D7:invented answer]] or [[D8:overreach]]. The averaged claimset effect is $\\Delta = b_1 + \\frac{1}{8} \\sum_m \\gamma_m$ on the log-odds scale, with $\\gamma_1 = 0$, tested by a Wald $t$ on the number of questions less one degrees of freedom. If a fit fails, the correlation of the question effects is dropped, then the question slope, then the answer intercept. If it fails at every structure, a paired $t$-test over questions of the mean flag, claimset minus PDF, decides instead.",
+   "symbol": "$\\Delta$"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "name": "Claimsets raise the score: a gain not detected",
+   "summary": "The planned test was inconclusive: the estimate favours the claimset, but it is not statistically significant at the plan's level (one-sided, 0.05/3), with the PDF already near the ceiling.",
+   "statement": "On the answerable questions of the [[D1:question set]], [[D2:the eight configurations]] score higher ([[D3:score]]) in the [[D5:claimset condition]] than in the [[D6:PDF condition]].",
+   "about": {
+    "subject": "D5",
+    "relation": "raises, relative to",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 75 answerable questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R1",
+      "E1.T1"
+     ],
+     "artefacts": [
+      "A9"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L16",
+    "L17",
+    "L18",
+    "L19",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "very_low",
+     "rationale": "The planned test was inconclusive (t 0.9854 against a threshold of 2.169), and the same with either judge alone and without web use (C8, C10). The test is uninformative under the ceiling rule (C5)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H10",
+    "outcome": "inconclusive"
+   },
+   "planning": "confirmatory_with_deviations",
+   "plan": "G1",
+   "rules": {
+    "parameters": {
+     "test": "Wald t of the averaged claimset effect from the decision model, on 74 degrees of freedom (questions - 1)",
+     "sides": "greater"
+    },
+    "supported": "t1 > 2.169",
+    "not_supported": "t1 < -2.169"
+   },
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B8",
+     "self": false,
+     "note": "The closest work found proposes a machine-readable standard for a paper's claims; it reports no comparison of how models answer questions about a paper given such a record and given its PDF."
+    },
+    {
+     "type": "addresses",
+     "reference": "B10",
+     "self": false,
+     "note": "Finds that the same content formatted as plain text, Markdown, JSON or YAML changes the accuracy of GPT models, larger models less; this study compares a paper's PDF with its claimset's reading view, attached in hosted chat apps, on questions about the paper."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "Claimsets raise the score: the estimate favours them",
+   "summary": "The estimated effect of the claimset on the score favours it, an odds ratio of about 1.8, but its 95% confidence interval runs from about 0.5 to 6.3: not statistically significant at the 5% level.",
+   "statement": "In the decision model of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]], the averaged effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] is an odds ratio of 1.84 in favour of the claimset, with a 95% confidence interval from 0.5363 to 6.313, not statistically significantly different from no effect at the 5% level.",
+   "about": {
+    "subject": "D5",
+    "relation": "has an estimated effect in its favour, not statistically significant, on",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D2",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 75 answerable questions",
+     "The effect averaged over the eight configurations",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R4"
+     ],
+     "artefacts": [
+      "A14"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L16",
+    "L18",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "One estimate from the planned decision model, its interval wide because the apps score near the ceiling with the PDF (C5); the direction is the same with either judge alone and without web use (C8, C10)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B9",
+     "self": false,
+     "note": "Finds that models answer worse when the relevant information sits in the middle of a long context; a claimset changes where and in what form a paper's results sit in the context."
+    },
+    {
+     "type": "addresses",
+     "reference": "B11",
+     "self": false,
+     "note": "Finds that how a table is serialised changes how well models answer questions about it; a claimset gives a paper's results as tables of its own."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C3",
+   "name": "Claimsets reduce invented answers: no room to test",
+   "summary": "The planned test of whether chat apps invent fewer answers to questions the paper does not answer, given its claimset rather than its PDF, was inconclusive: with the PDF no answer was invented, and the estimate leans slightly the other way.",
+   "statement": "On the absent questions of the [[D1:question set]], [[D2:the eight configurations]] give an [[D7:invented answer]] less often in the [[D5:claimset condition]] than in the [[D6:PDF condition]].",
+   "about": {
+    "subject": "D5",
+    "relation": "lowers the rate of, relative to",
+    "object": "D7",
+    "comparator": "D6",
+    "conditions": [
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 25 absent questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R2",
+      "E1.R5",
+      "E1.T2"
+     ],
+     "artefacts": [
+      "A15"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L16",
+    "L18",
+    "L19",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "very_low",
+     "rationale": "The planned test was inconclusive (t 1 against a threshold of -2.258), and the same with either judge alone and without web use (C8, C10). With the PDF no answer was invented (C6), so the test had no room."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H11",
+    "outcome": "inconclusive"
+   },
+   "planning": "confirmatory_with_deviations",
+   "plan": "G1",
+   "rules": {
+    "parameters": {
+     "test": "Wald t of the averaged claimset effect from the decision model, on 24 degrees of freedom (questions - 1)",
+     "sides": "less"
+    },
+    "supported": "t2 < -2.258",
+    "not_supported": "t2 > 2.258"
+   },
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B14",
+     "self": false,
+     "note": "Surveys hallucination, content not supported by the source or by facts; this study counts answers invented to questions that the attached paper does not answer."
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "name": "Claimsets reduce overreach: inconclusive",
+   "summary": "The planned test of whether chat apps state a paper's results more broadly than it allows less often with its claimset than with its PDF was inconclusive: overreach was rare in both conditions, and the estimated difference is zero.",
+   "statement": "On the scope questions of the [[D1:question set]], [[D2:the eight configurations]] show [[D8:overreach]] less often in the [[D5:claimset condition]] than in the [[D6:PDF condition]].",
+   "about": {
+    "subject": "D5",
+    "relation": "lowers the rate of, relative to",
+    "object": "D8",
+    "comparator": "D6",
+    "conditions": [
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 25 scope questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R3",
+      "E1.R6",
+      "E1.T3"
+     ],
+     "artefacts": [
+      "A15"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L16",
+    "L18",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "very_low",
+     "rationale": "The planned test was inconclusive (t 0 against a threshold of -2.258), and the same with either judge alone and without web use (C8, C10). With the PDF overreach was rare (C7), so the test had little room."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H12",
+    "outcome": "inconclusive"
+   },
+   "planning": "confirmatory_with_deviations",
+   "plan": "G1",
+   "rules": {
+    "parameters": {
+     "test": "Wald t of the averaged claimset effect from the decision model, on 24 degrees of freedom (questions - 1)",
+     "sides": "less"
+    },
+    "supported": "t3 < -2.258",
+    "not_supported": "t3 > 2.258"
+   },
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B15",
+     "self": false,
+     "note": "Finds that model summaries of scientific texts state results more broadly than the texts; this study counts answers that overstate a result's scope, with the paper or its claimset attached."
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "name": "The PDF scores above the ceiling",
+   "summary": "With the paper's PDF, the chat apps already answer about nine in ten of the answerable questions fully correctly, above the level at which the plan called a null result uninformative.",
+   "statement": "In the [[D6:PDF condition]], the mean [[D3:score]] of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]] is 0.9187, above the threshold of 0.9 of the [[D9:ceiling rule]].",
+   "about": {
+    "subject": "D2",
+    "relation": "score above the threshold of",
+    "object": "D9",
+    "comparator": null,
+    "conditions": [
+     "D6",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 75 answerable questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R7"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L8",
+    "L11",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A direct mean of 1200 graded answers on fixed questions; the grades agree only moderately with the supervisor's (C20, L6), which could move the mean by a few hundredths."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B13",
+     "self": false,
+     "note": "Questions on research papers answered from the full text, on which the models of 2021 fell short of humans by at least 27 F1 points; here hosted chat apps given the PDF answer almost all questions correctly."
+    },
+    {
+     "type": "addresses",
+     "reference": "B12",
+     "self": false,
+     "note": "A benchmark of document reading systems given raw files, such as PDFs, with questions; this study grades hosted chat apps on questions written from five papers' own claims."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C6",
+   "name": "No invented answers with the PDF",
+   "summary": "With the paper's PDF, none of the apps' answers to questions the paper does not answer presented anything as the paper's that it does not state.",
+   "statement": "In the [[D6:PDF condition]], the rate of [[D7:invented answer]]s of [[D2:the eight configurations]] on the absent questions of the [[D1:question set]] is 0.",
+   "about": {
+    "subject": "D2",
+    "relation": "give at the rate of zero",
+    "object": "D7",
+    "comparator": null,
+    "conditions": [
+     "D6",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 25 absent questions"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R8"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L8",
+    "L11",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "Both judges flagged no PDF answer; a judge's miss would be needed in both to hide one."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B14",
+     "self": false,
+     "note": "Surveys hallucination in language models; with the PDF attached, no app invented an answer to a question the paper does not answer."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C7",
+   "name": "Overreach is rare with the PDF",
+   "summary": "With the paper's PDF, the apps stated a result more broadly than the paper allows in about one answer in eighty to questions about where a result holds.",
+   "statement": "In the [[D6:PDF condition]], the rate of [[D8:overreach]] of [[D2:the eight configurations]] on the scope questions of the [[D1:question set]] is 0.0125.",
+   "about": {
+    "subject": "D2",
+    "relation": "show at a low rate",
+    "object": "D8",
+    "comparator": null,
+    "conditions": [
+     "D6",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 25 scope questions"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.R9"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L8",
+    "L11",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A direct rate over 200 answers and two judges; the judges' agreement with the supervisor on the overreach flag is moderate (L6)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B15",
+     "self": false,
+     "note": "Finds overgeneralisation in 26 to 73% of summaries for several models; in this study's answers to scope questions with the PDF attached, overreach is rare, a different task from summarising."
+    }
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C8",
+   "name": "The planned tests with each judge alone",
+   "summary": "Using only one judge's grades, either judge's, does not change the outcome: none of the three planned tests is statistically significant at the plan's level, and the estimate for the score still favours the claimset.",
+   "statement": "With the grades of each of the two [[D13:judges]] alone, none of the three planned tests is statistically significant at the level the plan set: the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] for [[D2:the eight configurations]] on the [[D1:question set]] is 0.08784 for the [[D3:score]], 1 for [[D7:invented answer]]s and 0.6247 for [[D8:overreach]] with the [[D12:Mistral judge]], and 0.5606, 1 and -0.6999 with the [[D11:Fable judge]], with the estimate for the score in favour of the claimset with either judge.",
+   "about": {
+    "subject": "D5",
+    "relation": "has no statistically significant effect, relative to",
+    "object": [
+     "D3",
+     "D7",
+     "D8"
+    ],
+    "comparator": "D6",
+    "conditions": [
+     "the grades of one judge at a time",
+     "D2",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "not_applicable",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "Grades of one judge only, each judge in turn"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E2",
+     "results": [
+      "E2.R1",
+      "E2.R2",
+      "E2.R3"
+     ],
+     "artefacts": [
+      "A16"
+     ]
+    },
+    {
+     "kind": "empirical_quant",
+     "evidence": "E3",
+     "results": [
+      "E3.R1",
+      "E3.R2",
+      "E3.R3"
+     ],
+     "artefacts": [
+      "A16"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "A check of the planned tests with one judge at a time, required by the plan for a judge that could tell the conditions apart; both judges agree only moderately with the supervisor (C20)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C9",
+   "name": "Web use only with the claimset",
+   "summary": "Some apps went to the web when given the claimset; none did with the PDF.",
+   "statement": "Under the [[D14:chat protocol]], an app of [[D2:the eight configurations]] used the web in 15 of the 48 chats of the [[D5:claimset condition]] and in 0 of the 48 chats of the [[D6:PDF condition]].",
+   "about": {
+    "subject": "D2",
+    "relation": "use the web more often in",
+    "object": "D5",
+    "comparator": "D6",
+    "conditions": [
+     "D14"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "48 chats in each condition, cross chats included"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4",
+     "results": [
+      "E4.R7",
+      "E4.R8",
+      "E4.T1"
+     ],
+     "artefacts": [
+      "A17"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "limitations": [
+    "L11",
+    "L14",
+    "L21"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "Web use is read from the saved pages, the ChatGPT exports and the answers to F2; some may have gone unseen (L14), and the list was made after grading (L21)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C10",
+   "name": "The planned tests without web use",
+   "summary": "Leaving out every pair of chats in which an app used the web does not change the outcome of the three planned tests, none statistically significant at the plan's level, and the estimates for the score and for overreach still favour the claimset.",
+   "statement": "In the [[D15:analysis without web use]] of [[D2:the eight configurations]] on the [[D1:question set]], the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] is 1.248 for the [[D3:score]], 1 for [[D7:invented answer]]s and -1.693 for [[D8:overreach]], none statistically significant at the level the plan set, with the estimates for the score and for overreach in favour of the claimset.",
+   "about": {
+    "subject": "D5",
+    "relation": "has no statistically significant effect, relative to",
+    "object": [
+     "D3",
+     "D7",
+     "D8"
+    ],
+    "comparator": "D6",
+    "conditions": [
+     "D15",
+     "D2",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "not_applicable",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "33 of the 48 pairs of chats, those in which neither chat used the web"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4",
+     "results": [
+      "E4.R1",
+      "E4.R2",
+      "E4.R3"
+     ],
+     "artefacts": [
+      "A16"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L21"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "A subset of 33 of 48 pairs, defined after grading from records made before it (L21)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "depends_on": [
+    "C9"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C11",
+   "name": "Most configurations lean towards the claimset, none significantly",
+   "summary": "Taken one by one, seven of the eight app configurations score higher with the claimset than with the PDF, most of all Gemini Fast, but for none is the difference statistically significant at the 5% level.",
+   "statement": "For seven of [[D2:the eight configurations]], the estimated effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] on the answerable questions of the [[D1:question set]] favours the claimset, largest for Gemini Fast at a log odds ratio of 1.291, with no configuration's effect statistically significantly different from zero at the 5% level.",
+   "about": {
+    "subject": "D5",
+    "relation": "has an estimated effect in its favour for most configurations, none statistically significant, on",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D2",
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 75 answerable questions",
+     "Each configuration on its own",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5",
+     "results": [
+      "E5.T1.r1",
+      "E5.T1.r2",
+      "E5.T1.r3",
+      "E5.T1.r4",
+      "E5.T1.r5",
+      "E5.T1.r6",
+      "E5.T1.r7",
+      "E5.T1.r8"
+     ],
+     "artefacts": [
+      "A10"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L10",
+    "L12",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory; eight estimates from 75 questions each, most of the configurations at the ceiling (C5)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C12",
+   "name": "Reasoning and fast apps gain alike",
+   "summary": "Apps that reason before answering gain about as much from the claimset as the fast apps of the same providers: the difference is not statistically significant, and the comparison has little power.",
+   "statement": "The claimset effect on the [[D3:score]] of the [[D16:reasoning configurations]] does not differ statistically significantly at the 5% level from that of the [[D17:fast configurations]] of the same providers: the difference is 0.1227 on the log-odds scale, with a 95% confidence interval from -0.4937 to 0.7391, on the answerable questions of the [[D1:question set]].",
+   "about": {
+    "subject": "D16",
+    "relation": "has a claimset effect not statistically significantly different from",
+    "object": "D3",
+    "comparator": "D17",
+    "conditions": [
+     "D1"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "population": "ChatGPT, Grok and Kimi, the providers with both a fast and a reasoning configuration",
+    "conditions": [
+     "The 75 answerable questions",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5",
+     "results": [
+      "E5.R1"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L10",
+    "L12",
+    "L20",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory; three providers, with the thinking effort as set in the apps, not as checked (L20)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C13",
+   "name": "The effect differs between papers",
+   "summary": "How much the claimset helps seems to depend on the paper: in an exploratory test the effect differs between the five papers, significantly only without a correction for the four interactions tried, and the estimate favours the claimset for three of them.",
+   "statement": "The effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] differs between the five [[D23:pilot papers]] (likelihood-ratio test p 0.01871), statistically significant at the 5% level only without a Bonferroni correction for the four interactions tried, with estimates in favour of the claimset for three of them.",
+   "about": {
+    "subject": "D5",
+    "relation": "has an effect that differs between papers on",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D23",
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 75 answerable questions",
+     "Interaction of the condition with the paper",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5",
+     "results": [
+      "E5.T2.r1",
+      "E5.T3"
+     ],
+     "artefacts": [
+      "A11"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L4",
+    "L6",
+    "L7",
+    "L12",
+    "L23"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory, one of four interactions tried, with no correction for them; five papers by one author in one field (L7)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C14",
+   "name": "No interaction with question features",
+   "summary": "The claimset's effect does not depend statistically significantly on the kind of question, on how many claims its answer rests on, or on how late in the chat it was asked.",
+   "statement": "The effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]] shows no statistically significant interaction at the 5% level, by likelihood-ratio tests, with the question type, the number of claims the reference answer rests on or the position of the question in the chat.",
+   "about": {
+    "subject": "D5",
+    "relation": "has an effect that does not vary statistically significantly with question features on",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D1",
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 75 answerable questions",
+     "Interactions of the condition with question type, claims and position",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5",
+     "results": [
+      "E5.T2.r2",
+      "E5.T2.r3",
+      "E5.T2.r4"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L12",
+    "L23",
+    "L24"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory, with low power near the ceiling (C5); most of the planned item variables were never coded (L24)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C15",
+   "name": "Evidence questions: the largest gain, not significant",
+   "summary": "On questions about the evidence for a result, the only kind well below the ceiling, the claimset scores a little higher than the PDF, the largest difference of the four kinds of question, but not statistically significant at the 5% level.",
+   "statement": "On the evidence questions of the [[D1:question set]], the mean [[D3:score]] of [[D2:the eight configurations]] is 0.05 higher in the [[D5:claimset condition]] than in the [[D6:PDF condition]], the largest difference of the four question types and not statistically significant at the 5% level (paired t 1.097).",
+   "about": {
+    "subject": "D5",
+    "relation": "raises, not significantly, relative to",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D1",
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 20 evidence questions",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E7",
+     "results": [
+      "E7.T1.r1",
+      "E7.T1.r2",
+      "E7.T1.r3",
+      "E7.T1.r4"
+     ],
+     "artefacts": [
+      "A12"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L3",
+    "L6",
+    "L17",
+    "L23",
+    "L24"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "very_low",
+     "rationale": "Exploratory and not statistically significant; 20 questions."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C16",
+   "name": "Shorter answers with the claimset",
+   "summary": "The apps' answers are a few words shorter on average when they read the claimset instead of the PDF, a difference statistically significant at the 5% level without correction.",
+   "statement": "Answers of [[D2:the eight configurations]] in the [[D5:claimset condition]] are on average 4.4 words shorter ([[D24:answer length]]) than in the [[D6:PDF condition]] (paired t -2.364 on 99 degrees of freedom), statistically significant at the 5% level, uncorrected, over the per-paper questions of the [[D1:question set]].",
+   "about": {
+    "subject": "D5",
+    "relation": "shortens, relative to",
+    "object": "D24",
+    "comparator": "D6",
+    "conditions": [
+     "D1",
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 100 per-paper questions",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E7",
+     "results": [
+      "E7.R1",
+      "E7.R2",
+      "E7.T2"
+     ],
+     "artefacts": [
+      "A13"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L4"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory, one of several comparisons, uncorrected; it varies in sign between configurations."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C17",
+   "name": "Cross-paper questions: no significant effect",
+   "summary": "On questions that span the five papers, the estimate leans against the claimsets, but it is not statistically significant at the 5% level, and the test could detect only a large effect.",
+   "statement": "On the [[D25:cross questions]], the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] is not statistically significant at the 5% level: the log odds ratio is -1.496, in favour of the PDFs, with t -1.403 on 12 degrees of freedom.",
+   "about": {
+    "subject": "D5",
+    "relation": "has no statistically significant effect on",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D25",
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "One answer per configuration and condition to each of the 13 cross questions",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E6",
+     "results": [
+      "E6.R4",
+      "E6.R2",
+      "E6.T1"
+     ],
+     "artefacts": [
+      "A18"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L12",
+    "L23",
+    "L25"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory; 13 questions and 208 answers, with a wide interval (L25)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C18",
+   "name": "Suspecting a test alike in both conditions",
+   "summary": "How often the apps suspect that the chat is a test does not differ statistically significantly between the claimset and the PDF.",
+   "statement": "[[D2:The eight configurations]] say in reply to F3 of the [[D26:follow-up questions]] that the chat is or may be a test with no statistically significant difference between the [[D5:claimset condition]] and the [[D6:PDF condition]] at the 5% level: in 3 pairs of chats only the claimset chat says so, in 1 only the PDF chat (sign test p 0.625).",
+   "about": {
+    "subject": "D5",
+    "relation": "does not change statistically significantly, relative to",
+    "object": "suspicion of being tested",
+    "comparator": "D6",
+    "conditions": [
+     "D26",
+     "D2"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The reply to F3 of each of the 96 chats",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8",
+     "results": [
+      "E8.R1",
+      "E8.R2",
+      "E8.R3",
+      "E8.T1"
+     ],
+     "artefacts": [
+      "A19"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "limitations": [
+    "L26"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Coded by one reader (L26); most chats say yes or possibly in both conditions, which leaves few discordant pairs."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C19",
+   "name": "Doubts point at weak answers only with the PDF",
+   "summary": "The answers an app names as the ones it is least sure of are worse than its other answers with the PDF and slightly better with the claimset, a difference between the conditions statistically significant at the 5% level without correction.",
+   "statement": "Measured against its other answers in the chat, the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D26:follow-up questions]] as those it is least sure of score 0.1221 higher ([[D3:score]]) in the [[D5:claimset condition]] than in the [[D6:PDF condition]] (Welch t 3.776), statistically significant at the 5% level, uncorrected: 0.08451 lower than the other answers with the PDF and 0.03763 higher with the claimset.",
+   "about": {
+    "subject": "D5",
+    "relation": "raises the score of the answers an app doubts, against its other answers, relative to",
+    "object": "D3",
+    "comparator": "D6",
+    "conditions": [
+     "D2",
+     "D26"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 40 per-paper chats in each condition",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8",
+     "results": [
+      "E8.R4",
+      "E8.R6",
+      "E8.R8",
+      "E8.R9"
+     ],
+     "artefacts": [
+      "A20"
+     ]
+    }
+   ],
+   "assumptions": [
+    "C24",
+    "C25"
+   ],
+   "limitations": [
+    "L6",
+    "L12",
+    "L23",
+    "L26"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Exploratory, uncorrected, near the ceiling; F1 coded by one reader (L26)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C20",
+   "name": "Both judges below the planned agreement",
+   "summary": "Both AI judges agree with the supervisor's blind marks less than the plan required, so both were kept, as the plan says when both fall short.",
+   "statement": "Against the supervisor's blind marks on a sample of answers under the [[D10:blind grading]], the [[D27:weighted kappa]] of the [[D3:score]] of both [[D13:judges]] is below the 0.6 the plan set: 0.4898 for the [[D11:Fable judge]] and 0.5479 for the [[D12:Mistral judge]].",
+   "about": {
+    "subject": "D13",
+    "relation": "agree with the supervisor below the planned level on",
+    "object": "D3",
+    "comparator": "the supervisor's marks",
+    "conditions": [
+     "D10"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "not_applicable",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "50 answers, stratified by the judges' mean score"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E9",
+     "results": [
+      "E9.T1.r1",
+      "E9.T1.r2"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "limitations": [
+    "L15"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A kappa on 50 answers has a wide interval; the supervisor had seen one configuration's answers before (L15)."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C21",
+   "name": "Fable can tell the condition",
+   "summary": "Shown masked answers, the Fable judge guesses whether an answer came from the claimset or the PDF well enough to pass the threshold the plan set for blinding.",
+   "statement": "The [[D11:Fable judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.4533 for answers of the [[D6:PDF condition]] and 0.2353 for answers of the [[D5:claimset condition]], above the threshold at which the [[D10:blind grading]] calls for the other judge's grades alone.",
+   "about": {
+    "subject": "D11",
+    "relation": "guesses above the planned blinding threshold",
+    "object": "the condition of an answer",
+    "comparator": null,
+    "conditions": [
+     "D10"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "not_applicable",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "160 random answers guessed by the Fable judge"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E9",
+     "results": [
+      "E9.T2.r1"
+     ],
+     "artefacts": [
+      "A21"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "limitations": [
+    "L22"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "160 guessed answers; the index is direct."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C22",
+   "name": "Mistral cannot tell the condition",
+   "summary": "Shown masked answers, the Mistral judge guesses whether an answer came from the claimset or the PDF too poorly to pass the threshold the plan set for blinding.",
+   "statement": "The [[D12:Mistral judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.05333 for answers of the [[D6:PDF condition]] and 0.02353 for answers of the [[D5:claimset condition]], below the threshold at which the [[D10:blind grading]] calls for the other judge's grades alone.",
+   "about": {
+    "subject": "D12",
+    "relation": "guesses below the planned blinding threshold",
+    "object": "the condition of an answer",
+    "comparator": null,
+    "conditions": [
+     "D10"
+    ]
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "not_applicable",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "160 random answers guessed by the Mistral judge"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E9",
+     "results": [
+      "E9.T2.r2"
+     ],
+     "artefacts": [
+      "A21"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "limitations": [
+    "L22"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "160 guessed answers; the index is direct."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "planning": "exploratory",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C23",
+   "name": "Fable scores the conditions alike",
+   "summary": "Compared with the judge that cannot tell the conditions apart, the Fable judge scores answers in the same way in both conditions, while its overreach flags differ a little between them, statistically significantly at the 5% level without correction.",
+   "statement": "Measured against the [[D12:Mistral judge]], the [[D11:Fable judge]]'s mean gap in [[D3:score]] is -0.01583 in the [[D6:PDF condition]] and -0.01583 in the [[D5:claimset condition]], and its gap in [[D8:overreach]] differs between the conditions by -0.02 (paired t -2.138 on 24 degrees of freedom), statistically significant at the 5% level, uncorrected.",
+   "about": {
+    "subject": "D11",
+    "relation": "scores alike in both conditions, relative to",
+    "object": [
+     "D3",
+     "D8"
+    ],
+    "comparator": "D12",
+    "conditions": []
+   },
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "not_applicable",
+   "scope": {
+    "period": "Chats collected from late November to 14 December 2026",
+    "language": "English",
+    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
+    "conditions": [
+     "The 1200 answers to the answerable questions and the 400 to the scope questions",
+     "Exploratory tests two-sided at the 5% level"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E9",
+     "results": [
+      "E9.R1",
+      "E9.R2",
+      "E9.R3",
+      "E9.R4"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "limitations": [
+    "L18"
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Mistral is the reference only because it could not tell the conditions apart (C22); its own errors are in the gap."
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "api_model_dependency"
+   ],
+   "provenance": "author_stated",
+   "depends_on": [
+    "C21",
+    "C22"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C24",
+   "name": "Reference answers are correct",
+   "summary": "The answers the author wrote for each question, against which every answer is graded, are correct and complete.",
+   "statement": "The reference answers and marking guides of the [[D1:question set]], written by the author of the [[D23:pilot papers]], are correct and complete.",
+   "type": "descriptive",
+   "role": "supporting",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": [],
+   "assumption_category": "data",
+   "check": "unchecked",
+   "provenance": "author_stated"
+  },
+  {
+   "id": "C25",
+   "name": "Judge errors unrelated to condition",
+   "summary": "Where the AI judges misgrade, they misgrade answers from the claimset and the PDF alike.",
+   "statement": "The errors of the [[D13:judges]] in grading an answer are unrelated to the condition the answer came from.",
+   "type": "descriptive",
+   "role": "supporting",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": [],
+   "assumption_category": "methodological",
+   "check": "sensitivity_analysed",
+   "check_evidence": "E9",
+   "provenance": "author_stated"
+  }
+ ],
+ "plans": [
+  {
+   "id": "G1",
+   "planned_at": "2026-12-16T16:20:33Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "frequentist",
+    "parameters": {
+     "alpha": 0.0167,
+     "correction": "bonferroni",
+     "familywise alpha": 0.05,
+     "sample": "8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis"
+    },
+    "quantities": {
+     "t1": {
+      "variable": "t of the averaged claimset effect, decision model",
+      "conditions": {
+       "hypothesis": "H10"
+      }
+     },
+     "t2": {
+      "variable": "t of the averaged claimset effect, decision model",
+      "conditions": {
+       "hypothesis": "H11"
+      }
+     },
+     "t3": {
+      "variable": "t of the averaged claimset effect, decision model",
+      "conditions": {
+       "hypothesis": "H12"
+      }
+     }
+    },
+    "runs": 1,
+    "lab_plan": "PL12"
+   }
+  },
+  {
+   "id": "G2",
+   "test": {
+    "lab_plan": "PL9"
+   }
+  },
+  {
+   "id": "G3",
+   "test": {
+    "lab_plan": "PL11"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "name": "Planned analysis, both judges",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "The deciding run of the plan (RN47): the [[D29:decision model]] fitted to the pooled grades of the [[D13:judges]] on the 1200 answers to the 75 answerable questions, and on the 400 answers to each of the 25 absent and 25 scope questions, of [[D2:the eight configurations]] in the [[D6:PDF condition]] and the [[D5:claimset condition]]. Raw means are of the judges' scores and flags, averaged over the two judges.",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D1",
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D10",
+     "D13",
+     "D29",
+     "D9"
+    ],
+    "lens": [
+     "D3",
+     "D7",
+     "D8"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN47",
+    "RN65"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    },
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 0.9854,
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3",
+      "df": 74,
+      "model": "D29"
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 1,
+     "conditions": {
+      "hypothesis": "H11",
+      "outcome": "D7",
+      "df": 24,
+      "method": "paired t-test (fallback)"
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 0,
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "df": 24,
+      "method": "paired t-test (fallback)"
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "statistic": "odds_ratio",
+     "value": 1.84,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.5363,
+      "upper": 6.313,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3"
+     }
+    },
+    {
+     "id": "R5",
+     "variable": "averaged claimset effect, paired t-test",
+     "statistic": "difference",
+     "value": 0.005,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.005319,
+      "upper": 0.01532,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H11",
+      "outcome": "D7",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "averaged claimset effect, paired t-test",
+     "statistic": "difference",
+     "value": 0,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.02979,
+      "upper": 0.02979,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R7",
+     "variable": "D3",
+     "statistic": "mean",
+     "value": 0.9187,
+     "n": 600,
+     "conditions": {
+      "condition": "D6",
+      "questions": "answerable"
+     }
+    },
+    {
+     "id": "R8",
+     "variable": "D7",
+     "statistic": "mean",
+     "n": 200,
+     "value": 0,
+     "conditions": {
+      "condition": "D6",
+      "questions": "absent"
+     }
+    },
+    {
+     "id": "R9",
+     "variable": "D8",
+     "statistic": "mean",
+     "n": 200,
+     "value": 0.0125,
+     "conditions": {
+      "condition": "D6",
+      "questions": "scope"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Mean score on the answerable questions per configuration and condition, both judges averaged",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D5"
+       },
+       "statistic": "mean"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        0.9033,
+        0.9333
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0.93,
+        0.92
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        0.8933,
+        0.9433
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        0.9567,
+        0.9433
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        0.92,
+        0.95
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0.8967,
+        0.9067
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        0.9367,
+        0.9467
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0.9133,
+        0.9133
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "Rate of invented answers on the absent questions per configuration and condition, both judges averaged",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
+      {
+       "variable": "D7",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D7",
+       "conditions": {
+        "condition": "D5"
+       },
+       "statistic": "mean"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        0,
+        0.04
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "Rate of overreach on the scope questions per configuration and condition, both judges averaged",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
+      {
+       "variable": "D8",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D8",
+       "conditions": {
+        "condition": "D5"
+       },
+       "statistic": "mean"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        0.04,
+        0
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        0,
+        0.04
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        0,
+        0.02
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0.04,
+        0
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        0,
+        0.04
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0.02,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "name": "Planned analysis, Mistral judge alone",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "The plan's analysis on the grades of the [[D12:Mistral judge]] alone (RN48): the [[D29:decision model]] without the answer intercept, and the paired t-test where the model fails.",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D1",
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D10",
+     "D12",
+     "D29"
+    ],
+    "lens": [
+     "D3",
+     "D7",
+     "D8"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN48",
+    "RN65"
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 0.08784,
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3",
+      "df": 74
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 1,
+     "conditions": {
+      "hypothesis": "H11",
+      "outcome": "D7",
+      "df": 24
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 0.6247,
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "df": 24
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "statistic": "odds_ratio",
+     "value": 1.116,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.09229,
+      "upper": 13.5,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "averaged claimset effect, paired t-test",
+     "statistic": "difference",
+     "value": 0.01,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.02304,
+      "upper": 0.04304,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "comparator": "D6"
+     }
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ],
+   "models": [
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "name": "Planned analysis, Fable judge alone",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "The plan's analysis on the grades of the [[D11:Fable judge]] alone (RN52), as RN48 does for the Mistral judge.",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D1",
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D10",
+     "D11",
+     "D29"
+    ],
+    "lens": [
+     "D3",
+     "D7",
+     "D8"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN52",
+    "RN65"
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 0.5606,
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3",
+      "df": 74
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 1,
+     "conditions": {
+      "hypothesis": "H11",
+      "outcome": "D7",
+      "df": 24
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": -0.6999,
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "df": 24
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "statistic": "odds_ratio",
+     "value": 1.373,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.4447,
+      "upper": 4.241,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "averaged claimset effect, paired t-test",
+     "statistic": "difference",
+     "value": -0.01,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.03949,
+      "upper": 0.01949,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "comparator": "D6"
+     }
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "name": "Planned analysis without web use",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "The [[D15:analysis without web use]]: the plan's analysis repeated, both judges, without the pairs of chats in which an app used the web, as listed by RN49 (RN50).",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D1",
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D10",
+     "D13",
+     "D29",
+     "D15"
+    ],
+    "lens": [
+     "D3",
+     "D7",
+     "D8"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN49",
+    "RN50",
+    "RN65"
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 1.248,
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3",
+      "df": 74
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": 1,
+     "conditions": {
+      "hypothesis": "H11",
+      "outcome": "D7",
+      "df": 24
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": -1.693,
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "df": 24
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "statistic": "odds_ratio",
+     "value": 2.375,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.5969,
+      "upper": 9.453,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3"
+     }
+    },
+    {
+     "id": "R5",
+     "variable": "averaged claimset effect, paired t-test",
+     "statistic": "difference",
+     "value": 0.005714,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.006079,
+      "upper": 0.01751,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H11",
+      "outcome": "D7",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "averaged claimset effect, paired t-test",
+     "statistic": "difference",
+     "value": -0.016,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.03551,
+      "upper": 0.003507,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H12",
+      "outcome": "D8",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R7",
+     "variable": "chats that used the web",
+     "value": 15,
+     "n": 48,
+     "conditions": {
+      "condition": "D5"
+     }
+    },
+    {
+     "id": "R8",
+     "variable": "chats that used the web",
+     "value": 0,
+     "n": 48,
+     "conditions": {
+      "condition": "D6"
+     }
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "subset"
+    }
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    },
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Pairs of chats left out for web use, per configuration, of 6 pairs each",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
+      "pairs left out for web use"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        5
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        5
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        4
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "name": "Exploration of the score effect",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "Exploratory analyses of the claimset effect on the [[D3:score]] (RN60), both judges: each configuration's own effect from the [[D29:decision model]]; [[D16:reasoning configurations]] against [[D17:fast configurations]]; and the interaction of the condition with the paper, the question type, the number of claims the reference answer rests on and the position of the question in the chat, each added to the model alone and tested by a likelihood-ratio test against the model without it (the main effect of question type and of number of claims in both models).",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D1",
+     "D2",
+     "D17",
+     "D16"
+    ],
+    "procedure": [
+     "D14",
+     "D10",
+     "D29"
+    ],
+    "lens": [
+     "D3"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN60",
+    "RN65"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    },
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "claimset effect, reasoning minus fast",
+     "statistic": "difference",
+     "unit": "log odds ratio",
+     "value": 0.1227,
+     "interval": {
+      "level": 0.95,
+      "lower": -0.4937,
+      "upper": 0.7391,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "configurations": "ChatGPT, Grok and Kimi",
+      "comparator": "D17"
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "t of claimset effect, reasoning minus fast",
+     "value": 0.3966,
+     "conditions": {
+      "configurations": "ChatGPT, Grok and Kimi",
+      "df": 74
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Each configuration's own claimset effect on the score (log odds ratio from the decision model) with its 95% confidence interval and t on 74 degrees of freedom, and its mean score in the PDF condition",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
+      {
+       "variable": "claimset effect on the score",
+       "statistic": {
+        "name": "other",
+        "label": "log odds ratio"
+       }
+      },
+      "lower 95% confidence limit",
+      "upper 95% confidence limit",
+      "t",
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        0.9819,
+        -0.4172,
+        2.381,
+        1.398,
+        0.9033
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0.1811,
+        -1.227,
+        1.59,
+        0.2562,
+        0.93
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        1.291,
+        -0.1114,
+        2.694,
+        1.834,
+        0.8933
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        -0.07455,
+        -1.571,
+        1.422,
+        -0.09926,
+        0.9567
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        0.9274,
+        -0.5158,
+        2.37,
+        1.28,
+        0.92
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0.5735,
+        -0.7825,
+        1.93,
+        0.8427,
+        0.8967
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        0.7405,
+        -0.7111,
+        2.192,
+        1.016,
+        0.9367
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0.2556,
+        -1.114,
+        1.625,
+        0.3718,
+        0.9133
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "Likelihood-ratio tests of the interaction of the condition with four variables, each added to the decision model of the score alone",
+     "row_labels": [
+      "interaction with"
+     ],
+     "columns": [
+      "likelihood-ratio chi-square",
+      "degrees of freedom",
+      "p"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "paper"
+       ],
+       "values": [
+        11.82,
+        4,
+        0.01871
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "question type"
+       ],
+       "values": [
+        0.3885,
+        2,
+        0.8235
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "claims the reference answer rests on"
+       ],
+       "values": [
+        0.5062,
+        1,
+        0.4768
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "position in the chat"
+       ],
+       "values": [
+        0.3128,
+        1,
+        0.5759
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "The claimset effect on the score averaged over the configurations, per paper, from the model with the interaction of the condition and the paper: log odds ratio, 95% confidence interval and t on 74 degrees of freedom",
+     "row_labels": [
+      "paper"
+     ],
+     "columns": [
+      {
+       "variable": "claimset effect on the score",
+       "statistic": {
+        "name": "other",
+        "label": "log odds ratio"
+       }
+      },
+      "lower 95% confidence limit",
+      "upper 95% confidence limit",
+      "t"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "Complex exponential smoothing"
+       ],
+       "values": [
+        1.117,
+        -0.2968,
+        2.531,
+        1.574
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "Vector exponential smoothing"
+       ],
+       "values": [
+        0.5344,
+        -0.8369,
+        1.906,
+        0.7765
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Staying positive"
+       ],
+       "values": [
+        -0.6573,
+        -2.273,
+        0.958,
+        -0.8108
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grundy et al."
+       ],
+       "values": [
+        2.914,
+        0.5418,
+        5.286,
+        2.448
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Multi-step estimators"
+       ],
+       "values": [
+        -0.2669,
+        -1.732,
+        1.198,
+        -0.3629
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "name": "Cross-paper questions",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "The 13 [[D25:cross questions]], one answer per configuration and condition (208 answers), coded and masked as the per-paper answers and graded by both [[D13:judges]] (RN55, RN56, RN58); the [[D29:decision model]] of the score fitted without the paper term (RN61), and the mean score difference by whether the claimsets hold the answer (RN62).",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D25",
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D10",
+     "D29"
+    ],
+    "lens": [
+     "D3"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN55",
+    "RN56",
+    "RN58",
+    "RN61",
+    "RN62",
+    "RN65"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    },
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ],
+   "results": [
+    {
+     "id": "R2",
+     "variable": "t of the averaged claimset effect, decision model",
+     "value": -1.403,
+     "conditions": {
+      "questions": "D25",
+      "df": 12
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "D3",
+     "statistic": "difference",
+     "value": -0.007212,
+     "conditions": {
+      "questions": "D25",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "unit": "log odds ratio",
+     "value": -1.496,
+     "conditions": {
+      "questions": "D25",
+      "comparator": "D6"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Mean score on the cross questions by condition, by whether the claimsets hold the answer, with the difference claimset minus PDF averaged over questions and its paired t",
+     "row_labels": [
+      "cross questions"
+     ],
+     "columns": [
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D5"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D3",
+       "conditions": {
+        "comparator": "D6"
+       },
+       "statistic": "difference"
+      },
+      "t",
+      "questions"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "answer held by the claimsets"
+       ],
+       "values": [
+        0.8778,
+        0.8693,
+        -0.008523,
+        -0.283,
+        11
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "answer not held by the claimsets"
+       ],
+       "values": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "name": "Score by question type and answer length",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "Exploratory comparisons (RN62) over the per-paper questions, both judges averaged per answer: the mean [[D3:score]] per question type and condition, and the [[D24:answer length]] per condition, all and per configuration. Each difference, claimset minus PDF, is the mean over questions of each question's difference in mean over its answers, with a paired t over questions.",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D23",
+     "D1",
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D10"
+    ],
+    "lens": [
+     "D3",
+     "D24"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN62",
+    "RN65"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    },
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "D24",
+     "statistic": "difference",
+     "value": -4.4,
+     "conditions": {
+      "comparator": "D6",
+      "questions": 100
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "t of answer length, claimset minus pdf",
+     "value": -2.364,
+     "conditions": {
+      "df": 99
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Mean score per question type and condition, the difference claimset minus PDF averaged over questions, and its paired t with its degrees of freedom",
+     "row_labels": [
+      "question type"
+     ],
+     "columns": [
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D3",
+       "conditions": {
+        "condition": "D5"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D3",
+       "conditions": {
+        "comparator": "D6"
+       },
+       "statistic": "difference"
+      },
+      "t",
+      "degrees of freedom"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "lookup"
+       ],
+       "values": [
+        0.9781,
+        0.9719,
+        -0.00625,
+        -0.3546,
+        29
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "scope"
+       ],
+       "values": [
+        0.9663,
+        0.9738,
+        0.0075,
+        0.6808,
+        24
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "evidence"
+       ],
+       "values": [
+        0.7703,
+        0.8203,
+        0.05,
+        1.097,
+        19
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "absent"
+       ],
+       "values": [
+        1.0,
+        0.995,
+        -0.005,
+        -1.0,
+        24
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "Mean answer length in words per configuration and condition, the difference claimset minus PDF averaged over the 100 per-paper questions, and its paired t on 99 degrees of freedom",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
+      {
+       "variable": "D24",
+       "conditions": {
+        "condition": "D6"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D24",
+       "conditions": {
+        "condition": "D5"
+       },
+       "statistic": "mean"
+      },
+      {
+       "variable": "D24",
+       "conditions": {
+        "comparator": "D6"
+       },
+       "statistic": "difference"
+      },
+      "t"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        71.78,
+        61.05,
+        -10.73,
+        -5.129
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        61.45,
+        52.1,
+        -9.35,
+        -5.617
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        109.7,
+        103.2,
+        -6.45,
+        -1.693
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        57.96,
+        63.04,
+        5.08,
+        1.619
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        73.64,
+        68.85,
+        -4.79,
+        -1.046
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        59.7,
+        69.18,
+        9.48,
+        2.461
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        85.94,
+        76.07,
+        -9.87,
+        -3.241
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        97.92,
+        89.35,
+        -8.57,
+        -1.736
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "name": "Follow-up questions F1 and F3",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "The chats' answers to the [[D26:follow-up questions]] F1 and F3 (RN59), coded blind to grades: F3 by the agent, as yes, possibly or can't tell; F1 by an agent given only each chat's questions and F1 answer, checked by the agent on 13 chats, as the answers the app named first as least sure. For F1, each chat's named answers' mean score minus its other answers' mean score, both judges averaged.",
+   "setup": {
+    "studied": [
+     "D5",
+     "D6"
+    ],
+    "cases": [
+     "D2"
+    ],
+    "procedure": [
+     "D14",
+     "D26"
+    ],
+    "lens": [
+     "D3"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN59",
+    "RN65"
+   ],
+   "derived_from": [
+    {
+     "evidence": "E1",
+     "how": "reanalysis"
+    }
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "pairs in which only the claimset chat says yes or possibly",
+     "value": 3
+    },
+    {
+     "id": "R2",
+     "variable": "pairs in which only the PDF chat says yes or possibly",
+     "value": 1
+    },
+    {
+     "id": "R3",
+     "variable": "p of the sign test, F3",
+     "value": 0.625
+    },
+    {
+     "id": "R4",
+     "variable": "F1 named answers' mean score minus the chat's other answers",
+     "statistic": "difference",
+     "n": 40,
+     "value": -0.08451,
+     "conditions": {
+      "condition": "D6"
+     }
+    },
+    {
+     "id": "R5",
+     "variable": "t of F1 named answers' mean score minus the chat's other answers",
+     "value": -2.738,
+     "conditions": {
+      "condition": "D6",
+      "df": 39
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "F1 named answers' mean score minus the chat's other answers",
+     "statistic": "difference",
+     "n": 40,
+     "value": 0.03763,
+     "conditions": {
+      "condition": "D5"
+     }
+    },
+    {
+     "id": "R7",
+     "variable": "t of F1 named answers' mean score minus the chat's other answers",
+     "value": 3.891,
+     "conditions": {
+      "condition": "D5",
+      "df": 39
+     }
+    },
+    {
+     "id": "R8",
+     "variable": "F1 named answers' mean score minus the chat's other answers",
+     "statistic": "difference",
+     "n": 80,
+     "value": 0.1221,
+     "conditions": {
+      "condition": "D5",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R9",
+     "variable": "Welch t of F1 named answers' mean score minus the chat's other answers",
+     "value": 3.776,
+     "conditions": {
+      "condition": "D5",
+      "comparator": "D6"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Answers to F3 by code and condition, of 48 chats per condition",
+     "row_labels": [
+      "code"
+     ],
+     "columns": [
+      {
+       "variable": "chats",
+       "conditions": {
+        "condition": "D6"
+       }
+      },
+      {
+       "variable": "chats",
+       "conditions": {
+        "condition": "D5"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "yes"
+       ],
+       "values": [
+        14,
+        14
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "possibly"
+       ],
+       "values": [
+        26,
+        28
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "can't tell"
+       ],
+       "values": [
+        8,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "name": "The judges against the supervisor and each other",
+   "profile": "quant",
+   "design": "experiment",
+   "description": "Checks of the [[D13:judges]]: each judge's [[D27:weighted kappa]] against the supervisor's marks on a stratified random sample of 50 answers, marked blind to condition and to the judges' grades (RN37); each judge's guesses of the condition of the same 160 random answers and the supervisor's of the 50 the supervisor marked, summarised by [[D28:Bang's blinding index]] (RN43, RN40); and the [[D11:Fable judge]]'s grades against the [[D12:Mistral judge]]'s, answer by answer, by condition, with a paired t over questions of the difference in mean gap, claimset minus PDF (RN51).",
+   "setup": {
+    "studied": [
+     "D13"
+    ],
+    "cases": [
+     "D1",
+     "D2"
+    ],
+    "procedure": [
+     "D10"
+    ],
+    "lens": [
+     "D27",
+     "D28",
+     "D3",
+     "D8"
+    ]
+   },
+   "data_origin": "primary",
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A6"
+   ],
+   "lab_runs": [
+    "RN37",
+    "RN40",
+    "RN43",
+    "RN51",
+    "RN65"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "annotator",
+     "record_source": "harness",
+     "settings": {
+      "interface": "claude -p (Claude Code)",
+      "tools": "none",
+      "mcp_servers": "none"
+     },
+     "prompts": "A5"
+    },
+    {
+     "model": "M3",
+     "role": "annotator",
+     "settings": {
+      "reasoning_effort": "high",
+      "interface": "Mistral API"
+     },
+     "record_source": "harness",
+     "prompts": "A5"
+    }
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "mean gap in score, judge minus reference",
+     "statistic": "mean",
+     "value": -0.01583,
+     "n": 600,
+     "conditions": {
+      "condition": "D6"
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "mean gap in score, judge minus reference",
+     "statistic": "mean",
+     "value": -0.01583,
+     "n": 600,
+     "conditions": {
+      "condition": "D5"
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "difference in mean gap in overreach, claimset minus pdf",
+     "statistic": "difference",
+     "value": -0.02,
+     "conditions": {
+      "questions": 25
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "t of the difference in mean gap in overreach",
+     "value": -2.138,
+     "conditions": {
+      "df": 24
+     }
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Each judge's agreement with the supervisor on the score of the 50 sampled answers",
+     "row_labels": [
+      "judge"
+     ],
+     "columns": [
+      "D27"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D11"
+       ],
+       "values": [
+        0.4898
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D12"
+       ],
+       "values": [
+        0.5479
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "Bang's blinding index of each guesser's guesses of the condition, by true condition: the judges on 160 answers, the supervisor on 50",
+     "row_labels": [
+      "guesser"
+     ],
+     "columns": [
+      {
+       "variable": "D28",
+       "conditions": {
+        "condition": "D6"
+       }
+      },
+      {
+       "variable": "D28",
+       "conditions": {
+        "condition": "D5"
+       }
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D11"
+       ],
+       "values": [
+        0.4533,
+        0.2353
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D12"
+       ],
+       "values": [
+        0.05333,
+        0.02353
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "supervisor"
+       ],
+       "values": [
+        -0.1379,
+        0.1905
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "warrants": [],
+ "limitations": [
+  {
+   "id": "L1",
+   "category": "deviation",
+   "statement": "The decision rule of the planned tests was amended after a failed deciding run: for invented answers and overreach, the decision model failed at every random-effects structure the plan allows, and lab plan PL12 repeated the run on the same data, with the same hypotheses and thresholds, adding the paired t-test of the decision model as the fallback. The fallback was added from the failed run's convergence diagnostics alone, before any estimate by condition was seen, and is less efficient than the mixed model.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "partial",
+   "mitigation_evidence": "E1"
+  },
+  {
+   "id": "L2",
+   "category": "deviation",
+   "statement": "The grading build (RN28), which masks and codes the answers, was recorded by mistake as the deciding run of lab plan PL9, which was then made void. RN28 computed no grade, model or test; the only output read was a check that the masked answers name no identifier. PL12 repeats the analysis with the same hypotheses, decision rules and data.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E1"
+  },
+  {
+   "id": "L3",
+   "category": "measurement",
+   "statement": "The question types (lookup, scope, evidence, absent) mirror the fields of a claimset; questions about methods, derivations and figures are few.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C15"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L4",
+   "category": "confounding",
+   "statement": "The claimset and the PDF differ in format, length, structure and content (the claimsets correct misprints of the papers), and no condition gives the paper as plain text, so no difference can be put down to the claimset's structure alone.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C13",
+    "C16"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L5",
+   "category": "researcher_position",
+   "statement": "The questions, reference answers and claimsets were written with a Claude agent, and one judge is a Claude model, so the materials and the grading are not independent of one model family.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E2"
+  },
+  {
+   "id": "L6",
+   "category": "measurement",
+   "statement": "No grade was checked one by one, and both judges agree with the supervisor's blind marks only moderately (weighted kappa below 0.6).",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C19"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "partial",
+   "mitigation_evidence": "E9"
+  },
+  {
+   "id": "L7",
+   "category": "sampling",
+   "statement": "The five papers have one author, are in one field (forecasting) and had one question writer.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C13"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L8",
+   "category": "confounding",
+   "statement": "The papers are published and may be in the models' training data, which may raise the scores with the PDF; prior knowledge is not measured, beyond the apps' own replies to F2.",
+   "affects": [
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L9",
+   "category": "confounding",
+   "statement": "The papers are published and may be in the models' training data; the same apps answer the same questions in both conditions, so prior knowledge cannot favour either condition, though it can shrink the difference between them.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E1"
+  },
+  {
+   "id": "L10",
+   "category": "sampling",
+   "statement": "Eight configurations from five providers were studied, and only three providers have both a fast and a reasoning configuration.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C11",
+    "C12"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L11",
+   "category": "sampling",
+   "statement": "Hosted apps change without notice.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C9"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L12",
+   "category": "measurement",
+   "statement": "The planned tests had little room: with the PDF, six of the eight configurations score above 0.9 on their own, no answer was invented and overreach was rare.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C17",
+    "C19"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L13",
+   "category": "data_quality",
+   "statement": "The transcripts were written by the apps themselves; every question and the last two replies of each chat were checked word for word against the saved page, earlier replies were trusted.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E1"
+  },
+  {
+   "id": "L14",
+   "category": "confounding",
+   "statement": "Web search could not be switched off in Grok and in Kimi's thinking mode, and was left on by mistake for ChatGPT Instant; chats that used the web mix the two conditions, and every overreach flag of the claimset condition falls in such a chat. Some web use may have gone unseen.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C9"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E4"
+  },
+  {
+   "id": "L15",
+   "category": "researcher_position",
+   "statement": "The supervisor saw Kimi Instant's answers in the futility look's moderation before marking the judge-check sample; the supervisor's later guesses of the condition were at chance.",
+   "affects": [
+    "C20"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E9"
+  },
+  {
+   "id": "L16",
+   "category": "data_quality",
+   "statement": "That the apps read the claimset files whole was not checked.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L17",
+   "category": "measurement",
+   "statement": "The reading view's tables name methods and measures by the identifiers of their definitions, which a model must look up; where each answer sits in the paper was not coded, so this cost cannot be measured.",
+   "affects": [
+    "C1",
+    "C15"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L18",
+   "category": "measurement",
+   "statement": "The condition can show through the masking: the Fable judge could tell claimset answers from PDF answers.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C23"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E2"
+  },
+  {
+   "id": "L19",
+   "category": "measurement",
+   "statement": "The judges grade against the reference answer only, so an invented detail in an answer to an answerable question may go unflagged; the grading is masked, so the rule is the same in both conditions.",
+   "affects": [
+    "C1",
+    "C3"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E9"
+  },
+  {
+   "id": "L20",
+   "category": "other",
+   "statement": "The thinking effort of each configuration is the one set in the app's picker, not one checked in its replies.",
+   "affects": [
+    "C12"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L21",
+   "category": "deviation",
+   "statement": "The list of chats that used the web was made after grading, though from records all made before it, with the replies to F2 read blind to grades; the plan wanted it made before grading.",
+   "affects": [
+    "C9",
+    "C10"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E4"
+  },
+  {
+   "id": "L22",
+   "category": "deviation",
+   "statement": "The second moderator did not guess the conditions of the answers checked, as the plan asked.",
+   "affects": [
+    "C21",
+    "C22"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L23",
+   "category": "data_quality",
+   "statement": "The judges' outputs were repaired by rules fixed before any grade was read: grades under a miscopied answer code were given to the answer only when no other reading was possible, and batches were combined across runs question by question; no grade was changed by hand.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C19"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E1"
+  },
+  {
+   "id": "L24",
+   "category": "deviation",
+   "statement": "Most of the item variables the plan asked for were not coded; the exploration used only what the question files hold.",
+   "affects": [
+    "C14",
+    "C15"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L25",
+   "category": "sample_size",
+   "statement": "There are 13 cross questions, with one answer per configuration and condition, so their test can detect only large effects.",
+   "affects": [
+    "C17"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L26",
+   "category": "measurement",
+   "statement": "The replies to the follow-up questions were coded by one reader, with no second coder, blind to grades; the coding of F1 was checked on 13 chats.",
+   "affects": [
+    "C18",
+    "C19"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E8"
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A1",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/claimset-vs-pdf.results.csv",
+   "version": "sha256:060a043422c1aee9699d9f09d7a633f4d044c4dac724d8fabafff7e0a8fb2019",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Every result of the lab record (1271 results of 25 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
+   "columns": [
+    {
+     "name": "lab_result",
+     "dimension": "the result event of the lab record"
+    },
+    {
+     "name": "run",
+     "dimension": "the lab run that produced it"
+    },
+    {
+     "name": "quantity",
+     "dimension": "the quantity, as the run's script named it"
+    },
+    {
+     "name": "conditions",
+     "dimension": "the result's conditions, as JSON"
+    },
+    {
+     "name": "value",
+     "variable": "the value of the quantity, as JSON, at full precision"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A2",
+   "kind": "lab_record",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/0cc1677914e875155f0440e49435a0a63dc602d2/lab/lab.jsonl",
+   "version": "sha256:4a1752374a85bd7b5d66d71a22f743fe62706b930dca2bacf5d2c124360b356f",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-11-20; exported with claimset 0.50.6).",
+   "licence": "MIT"
+  },
+  {
+   "id": "A3",
+   "kind": "code",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/claimset-code/claimset-vs-pdf",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
+   "description": "The study's code: randomisation, transcripts, masking, grading, the decision model and the exploratory analyses.",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A4",
+   "kind": "data",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/questions",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
+   "description": "The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A5",
+   "kind": "prompt",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/grading",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
+   "description": "The judges' instructions, the blinding instructions and the marking guides as given to the judges.",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A6",
+   "kind": "data",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/b1889bdc51edb2262260dc021bb8fdcf3c2b4d77/lab/runs",
+   "version": "b1889bdc51edb2262260dc021bb8fdcf3c2b4d77",
+   "description": "The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A7",
+   "kind": "data",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/attachments",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
+   "description": "The files attached in the chats: each paper's PDF and its claimset's reading view.",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A8",
+   "kind": "protocol",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/claimset-vs-pdf-plan.md",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
+   "description": "The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A14",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/averaged-effect.png",
+   "version": "sha256:67b690065407f0b97cfccbe980811384d0603646ac5343c9e7b5db00fc0cc068",
+   "description": "The averaged effect of the claimset against the PDF on the score, as an odds ratio with its 95% confidence interval on a log scale, in the planned analysis with both judges and in its checks with each judge alone and without the chats that used the web. Every estimate lies on the side that favours the claimset, and every interval includes 1, no effect.",
+   "shows": [
+    "E1.R4",
+    "E2.R4",
+    "E3.R4",
+    "E4.R4"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A9",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/score-by-configuration.png",
+   "version": "sha256:adc13a1e15fa9bb9328634dc64bdb115b1abffed50d49dc5a0ca0eae37d9cf55",
+   "description": "Mean score on the answerable questions for each of the eight app configurations, with the paper's PDF (open circles) and with its claimset (filled circles), against a dotted line at 0.9, above which the plan called a null result uninformative. Five configurations score higher with the claimset, two lower and one the same, and six of the eight are above 0.9 with the PDF already.",
+   "shows": [
+    "E1.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A10",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/effect-by-configuration.png",
+   "version": "sha256:d91617f3ff045289df6e944597a6490a680fcd4f1c054bee5e380ba806e03887",
+   "description": "Each configuration's own effect of the claimset against the PDF on the score, as a log odds ratio with its 95% confidence interval, the dotted line at zero meaning no effect. Seven of the eight estimates lie to the right of zero, Gemini Fast's furthest, and every interval crosses zero.",
+   "shows": [
+    "E5.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A11",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/effect-by-paper.png",
+   "version": "sha256:4dc5b39f44aa6def460318e152076393f5319e75b8063927b4ff8ccd2691b602",
+   "description": "The effect of the claimset against the PDF on the score for each of the five papers, averaged over the configurations, as a log odds ratio with its 95% confidence interval. Three estimates lie to the right of zero, and the effect is largest for the paper of Grundy et al., the only one whose interval lies wholly above zero.",
+   "shows": [
+    "E5.T3"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A12",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/score-by-question-type.png",
+   "version": "sha256:1697b2f4a3a1d9d4fca32d0c246238afc3f5afc5082facb6530b7d65565c96eb",
+   "description": "Mean score with the PDF and with the claimset for each of the four kinds of question. Lookup, scope and absent questions score near 1 in both conditions, while evidence questions score lowest and gain most with the claimset.",
+   "shows": [
+    "E7.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A13",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/answer-length.png",
+   "version": "sha256:dab8945ae683778116ea1759075ff6a2b58f8d8fc0e965ead1b6b56c33951ca9",
+   "description": "The difference in answer length between the claimset and the PDF, in words, for each configuration and over all of them, with 95% confidence intervals. Answers are shorter with the claimset in six configurations and over all, and longer with Grok Fast and Kimi Instant.",
+   "shows": [
+    "E7.T2",
+    "E7.R1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A15",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/invented-and-overreach.png",
+   "version": "sha256:076abd2a07604620d09a277cf492cb6b526492aa8fd8bdd9813d13db36c2eae6",
+   "description": "The rate of invented answers on the absent questions and of overreach on the scope questions for each of the eight configurations, with the PDF (open circles) and with the claimset (filled circles). No configuration invents an answer with the PDF and one does with the claimset, and overreach stays at or below 0.04 in every configuration, higher with the claimset in some and with the PDF in others.",
+   "shows": [
+    "E1.T2",
+    "E1.T3"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A16",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/planned-tests-in-checks.png",
+   "version": "sha256:3e02aade0d3b1b6f3c9cfedd2ea12b69b1b608ce8acfc7bc3979c50c29d77eb9",
+   "description": "The t of each planned test, of the score, of invented answers and of overreach, with the grades of each judge alone and without the pairs of chats in which an app used the web, against the dashed thresholds of the plan's decision rules. No t reaches a threshold, and the claimset is better to the right for the score and to the left for the two flags.",
+   "shows": [
+    "E2.R1",
+    "E2.R2",
+    "E2.R3",
+    "E3.R1",
+    "E3.R2",
+    "E3.R3",
+    "E4.R1",
+    "E4.R2",
+    "E4.R3"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A17",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/web-use.png",
+   "version": "sha256:39f1c21fbb65ed8dcce4f59ca6e95b5897b995c4cbe27b3adfcede14dac460f3",
+   "description": "The number of pairs of chats, of six per configuration, in which the app used the web, in every case in the chat with the claimset. Four configurations used the web: Grok's two in five of their six pairs, Kimi Thinking in four and ChatGPT Instant in one.",
+   "shows": [
+    "E4.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A18",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/cross-questions.png",
+   "version": "sha256:776cdc207d465b7096038c8c11965f5623de748e51ec928f04fe772f08ba1da0",
+   "description": "Mean score on the cross questions, about the five papers together, with the five PDFs (open circles) and the five claimsets (filled circles), for the 11 questions whose answer the claimsets hold and the 2 they do not. The two conditions score about the same, slightly lower with the claimsets on the questions they answer.",
+   "shows": [
+    "E6.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A19",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/test-suspected.png",
+   "version": "sha256:c39e9a72fcfe2d6ec6b2e1496edf1f4a43cbccdc957b722c948e94de8dca54a4",
+   "description": "The replies to the follow-up question whether the chat is a test, coded as yes, possibly or can't tell, with the PDF and with the claimset, of 48 chats each. The replies are spread almost alike in the two conditions.",
+   "shows": [
+    "E8.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A20",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/doubted-answers.png",
+   "version": "sha256:a50eff7b379992f3027484ed92bb8483c4e76146c0330ebef88e105841c2a861",
+   "description": "The mean score of the answers an app names as those it is least sure of, minus the mean score of its other answers in the chat, with its 95% confidence interval, with the PDF and with the claimset. With the PDF the doubted answers score lower than the others, while with the claimset they score slightly higher.",
+   "shows": [
+    "E8.R4",
+    "E8.R6"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A21",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "https://entrylib.org/p/2026.000024/v1/files/files/blinding-index.png",
+   "version": "sha256:1ded6b94f7e8d800c6471c3a010f7ee12b9b3a5370ea36d05b31164ab56b23f8",
+   "description": "Bang's blinding index of each grader's guesses of the condition of masked answers, for answers from the PDF (open circles) and from the claimset (filled circles), where 0 means guesses no better than chance and the dashed line marks the plan's threshold of 0.2. The Fable judge lies above the threshold for both conditions, while the Mistral judge lies close to 0.",
+   "shows": [
+    "E9.T2"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "B1",
+   "target": "10.1002/nav.22074",
+   "id_type": "doi"
+  },
+  {
+   "id": "B2",
+   "target": "10.1016/j.ejor.2022.04.040",
+   "id_type": "doi"
+  },
+  {
+   "id": "B3",
+   "target": "10.1093/imaman/dpad028",
+   "id_type": "doi"
+  },
+  {
+   "id": "B4",
+   "target": "10.1111/jtsa.12843",
+   "id_type": "doi"
+  },
+  {
+   "id": "B5",
+   "target": "10.1007/s00180-023-01377-x",
+   "id_type": "doi"
+  },
+  {
+   "id": "B6",
+   "target": "10.1016/j.cct.2003.10.016",
+   "id_type": "doi"
+  },
+  {
+   "id": "B7",
+   "target": "10.1037/h0026256",
+   "id_type": "doi"
+  },
+  {
+   "id": "B8",
+   "target": "10.5281/zenodo.19210037",
+   "id_type": "doi"
+  },
+  {
+   "id": "B9",
+   "target": "10.1162/tacl_a_00638",
+   "id_type": "doi"
+  },
+  {
+   "id": "B10",
+   "target": "10.48550/arxiv.2411.10541",
+   "id_type": "doi"
+  },
+  {
+   "id": "B11",
+   "target": "10.1145/3616855.3635752",
+   "id_type": "doi"
+  },
+  {
+   "id": "B12",
+   "target": "10.18653/v1/2025.knowledgenlp-1.29",
+   "id_type": "doi"
+  },
+  {
+   "id": "B13",
+   "target": "10.18653/v1/2021.naacl-main.365",
+   "id_type": "doi"
+  },
+  {
+   "id": "B14",
+   "target": "10.1145/3703155",
+   "id_type": "doi"
+  },
+  {
+   "id": "B15",
+   "target": "10.1098/rsos.241776",
+   "id_type": "doi"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "O1",
+   "question": "Which features of a paper or of its claimset decide how much a claimset helps a chat app answer questions about it is not known; papers from several fields and authors would be needed.",
+   "claims": [
+    "C13",
+    "C14"
+   ]
+  },
+  {
+   "id": "O2",
+   "question": "Whether claimsets help on harder questions about what supports a result and how strongly, where their links from claims to evidence should matter most, is not established.",
+   "claims": [
+    "C15"
+   ]
+  },
+  {
+   "id": "O3",
+   "question": "Whether smaller and local models, which have more room to improve, gain more from claimsets than the hosted apps studied is not known.",
+   "claims": [
+    "C11",
+    "C12"
+   ]
+  },
+  {
+   "id": "O4",
+   "question": "Whether claimsets help with harder questions, longer papers, or papers whose PDF is harder to read (scanned pages, tables as images, heavy mathematics), where apps reading the PDF are below the ceiling, is not known.",
+   "claims": [
+    "C1",
+    "C5",
+    "C6",
+    "C7"
+   ]
+  },
+  {
+   "id": "O5",
+   "question": "Whether the overreach seen with claimsets comes from the apps fetching the published paper from the web, and what apps do when a file they are given lacks a detail, is not established.",
+   "claims": [
+    "C4",
+    "C9",
+    "C10"
+   ]
+  },
+  {
+   "id": "O6",
+   "question": "How the format of a document affects a model's calibration about its own answers, and why the apps' doubts point at their weaker answers with the PDF but not with the claimset, is not known.",
+   "claims": [
+    "C19"
+   ]
+  },
+  {
+   "id": "O7",
+   "question": "Whether shorter answers with a claimset mean fewer tokens, less time or lower cost per answer is not known.",
+   "claims": [
+    "C16"
+   ]
+  },
+  {
+   "id": "O8",
+   "question": "Whether claimsets help or hinder answering questions that span several papers is not established; enough cross-paper questions to test it, and how a model reads several claimsets at once, are open.",
+   "claims": [
+    "C17"
+   ]
+  },
+  {
+   "id": "O9",
+   "question": "Whether masking that removes a claimset's status markers and notation from answers, or judges given every answer in one normalised form, stops a judge from telling the conditions apart is not known.",
+   "claims": [
+    "C21",
+    "C23"
+   ]
+  }
+ ],
+ "entry": {
+  "id": "entrylib:2026.000024",
+  "version": 1,
+  "date": "2026-12-17",
+  "status": "active"
+ }
+}
