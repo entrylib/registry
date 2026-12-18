@@ -1,0 +1,535 @@
+{
+ "validator": "claimset 0.50.6",
+ "spec": "0.50",
+ "screening": "screening-1",
+ "submission": {
+  "errors": [],
+  "warnings": [
+   {
+    "rule": "W25",
+    "where": "claims:C4",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C5",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C6",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C7",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C8",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C9",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C10",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C11",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C12",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C13",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C15",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C16",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C17",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C18",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C19",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C20",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C21",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C22",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C23",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C24",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C25",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C26",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C27",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C28",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C29",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C31",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C32",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C33",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C34",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C35",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C4",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C5",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C6",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C7",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C8",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C9",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C10",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C11",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C12",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C13",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C16",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C17",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C18",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C19",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C20",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C21",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C22",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C23",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C24",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C25",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C26",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C27",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C28",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C29",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C31",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C32",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C33",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C34",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C35",
+    "message": "no about: record the claim's atom (subject, relation, object, comparator, conditions) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W45",
+    "where": "study.summary",
+    "message": "255 words: keep the summary to 250 words or fewer; a reader outside the field reads it whole, and the claims carry the detail"
+   },
+   {
+    "rule": "W1",
+    "where": "models:M2.identifier",
+    "message": "recommended field missing"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C1.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C2.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C3.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C4.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C6.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C8.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C9.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C10.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C11.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C13.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C14.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C15.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C16.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C17.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C18.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C19.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C20.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "W22",
+    "where": "claims:C20.statement",
+    "message": "may hold more than one claim (contrast 'but'): if one part could be true and another false, split it into claims, each self-contained; a comparison that states where a method is better and where it is not stays one claim"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C21.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C22.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C23.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C24.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C25.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C26.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C27.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C28.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C29.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C30.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C31.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C31.statement",
+    "message": "cited result E29.R1 = 414 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C32.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C32.statement",
+    "message": "cited result E30.R1 = 414 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C33.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C33.statement",
+    "message": "cited result E31.R1 = 414 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C34.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C34.statement",
+    "message": "cited result E32.R1 = 414 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "S1",
+    "where": "claims:C35.statement",
+    "message": "statement may contain more than one sentence or assertion"
+   },
+   {
+    "rule": "W12",
+    "where": "claims:C35.statement",
+    "message": "cited result E33.R1 = 414 does not appear in the statement at the stated precision; check the number, or cite only the results the statement reports"
+   },
+   {
+    "rule": "W18",
+    "where": "evidence:E30",
+    "message": "same code and the same results as E29: one evidence object, cited by every claim it supports (and one plan for several hypotheses)"
+   },
+   {
+    "rule": "W18",
+    "where": "evidence:E31",
+    "message": "same code and the same results as E29: one evidence object, cited by every claim it supports (and one plan for several hypotheses)"
+   },
+   {
+    "rule": "W18",
+    "where": "evidence:E32",
+    "message": "same code and the same results as E29: one evidence object, cited by every claim it supports (and one plan for several hypotheses)"
+   },
+   {
+    "rule": "W18",
+    "where": "evidence:E33",
+    "message": "same code and the same results as E29: one evidence object, cited by every claim it supports (and one plan for several hypotheses)"
+   },
+   {
+    "rule": "W1",
+    "where": "contributors:P1.ai_tasks",
+    "message": "recommended field missing"
+   }
+  ]
+ },
+ "classifier": "OpenAlex/bert-base-multilingual-cased-finetuned-openalex-topic-classification-title-abstract@7856c776a1d10ae58ee91045af0776807910de96",
+ "subfield": {
+  "chosen_by": "guarantor",
+  "classifier": "openalex:subfields/1803"
+ }
+}
