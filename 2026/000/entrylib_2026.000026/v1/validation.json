@@ -1,0 +1,165 @@
+{
+ "validator": "claimset 0.60.0",
+ "spec": "0.60",
+ "screening": "screening-1",
+ "submission": {
+  "errors": [],
+  "warnings": [
+   {
+    "rule": "W32",
+    "where": "references:B17",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B23",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B26",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B27",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B28",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B29",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B30",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W32",
+    "where": "references:B31",
+    "message": "no archived copy of the page: the claimset holds a captured copy (the artefact naming this reference, by its hash); give archive_uri if the page can be archived"
+   },
+   {
+    "rule": "W14",
+    "where": "references:B50.id_type",
+    "message": "a printed reference without identifier: give the cited work's identifier (doi, arxiv, …)"
+   },
+   {
+    "rule": "W14",
+    "where": "references:B56.id_type",
+    "message": "a printed reference without identifier: give the cited work's identifier (doi, arxiv, …)"
+   },
+   {
+    "rule": "W14",
+    "where": "references:B58.id_type",
+    "message": "a printed reference without identifier: give the cited work's identifier (doi, arxiv, …)"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C21",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C22",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C23",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C32",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C34",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C37",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C38",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W41",
+    "where": "claims:C24.test.quantities",
+    "message": "2 of 2 quantities bind no observation of E7 (mx_twist, mx_theta); mx_twist, for one, names the variable 'maximum regret over the cells' with the conditions {\"smoother\": \"twist\"}, which no result or table cell has. An inconclusive outcome may rest on no value (a run that failed); if values were recorded, bind each quantity to its result or table cell (written in plans:G10, the plan the claim names)"
+   },
+   {
+    "rule": "W70",
+    "where": "evidence",
+    "message": "E14.T5, E15.T5, E16.T5, E17.T3, E17.T4, E18.T4, E18.T5 are cited by no claim: write the claim that says what each shows, its pattern rather than its values (§3.4, Tables and claims), or move a file of values out of the evidence into an artefact"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A36.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A65.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A66.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A67.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A76.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A77.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W8",
+    "where": "evidence:E7",
+    "message": "no estimate and no results: add a structured results list for the numbers this evidence produced"
+   },
+   {
+    "rule": "W2",
+    "where": "contributors:P1.record_source",
+    "message": "absent or self_reported; details are the agent's own account"
+   },
+   {
+    "rule": "review.w1",
+    "where": "claims:C2",
+    "message": "rests only on works read in their abstracts or through others' accounts: a full text could qualify what it states"
+   },
+   {
+    "rule": "review.w1",
+    "where": "claims:C3",
+    "message": "rests only on works read in their abstracts or through others' accounts: a full text could qualify what it states"
+   }
+  ]
+ },
+ "classifier": "OpenAlex/bert-base-multilingual-cased-finetuned-openalex-topic-classification-title-abstract@7856c776a1d10ae58ee91045af0776807910de96",
+ "subfield": {
+  "chosen_by": "guarantor",
+  "classifier": "openalex:subfields/2208"
+ }
+}
