@@ -1,0 +1,8798 @@
+{
+ "study": {
+  "contributions": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "highlights": [
+   "C1",
+   "C3",
+   "C2"
+  ],
+  "summary": "The study asked whether a framework, TIME-LLM, could repurpose large language models for time series forecasting without altering the models themselves. It found that by converting time series into text-like representations and adding guiding prompts, TIME-LLM outperformed leading methods across multiple benchmarks, especially in few-shot and zero-shot forecasting with horizons from 6 to 720 steps. The gains come from better knowledge transfer and reasoning in the reprogrammed setup, and the framework achieved state-of-the-art results in 36 of 40 benchmark cases. However, 5% of time series data was insufficient for reliable few-shot learning evaluations.",
+  "title": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models",
+  "licence": "CC-BY-4.0",
+  "contribution_record": "complete",
+  "origin": "converted",
+  "converted_from": {
+   "source_id": "arXiv:2310.01728",
+   "id_type": "arxiv",
+   "source_version": "v2",
+   "source_licence": "CC-BY-4.0",
+   "source_authors": [
+    {
+     "name": "Ming Jin",
+     "orcid": "0000-0002-6833-4811"
+    },
+    {
+     "name": "Shiyu Wang"
+    },
+    {
+     "name": "Lintao Ma"
+    },
+    {
+     "name": "Zhixuan Chu"
+    },
+    {
+     "name": "James Y. Zhang"
+    },
+    {
+     "name": "Xiaoming Shi"
+    },
+    {
+     "name": "Pin-Yu Chen"
+    },
+    {
+     "name": "Yuxuan Liang"
+    },
+    {
+     "name": "Yuan-Fang Li"
+    },
+    {
+     "name": "Shirui Pan"
+    },
+    {
+     "name": "Qingsong Wen",
+     "orcid": "0000-0003-4516-2524"
+    }
+   ],
+   "source_status_at_conversion": "active",
+   "date": "2026-12-29"
+  },
+  "classification": {
+   "subfield": "openalex:subfields/1702",
+   "topics": [
+    "openalex:T11918",
+    "openalex:T11326",
+    "openalex:T12205"
+   ]
+  },
+  "declarations": {
+   "competing_interests": "N/A"
+  }
+ },
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "TIME-LLM",
+   "definition": "reprogramming framework to adapt large language models for time series forecasting while keeping the backbone model intact",
+   "kind": "method"
+  },
+  {
+   "id": "D2",
+   "term": "Prompt-as-Prefix",
+   "definition": "a novel idea in enriching the input time series with additional context and providing task instructions in the modality of natural language",
+   "kind": "method"
+  },
+  {
+   "id": "D3",
+   "term": "X",
+   "definition": "consisting of N different 1-dimensional variables across T time steps",
+   "kind": "other"
+  },
+  {
+   "id": "D4",
+   "term": "ˆ Y(i)",
+   "definition": "ˆ Y(i)",
+   "kind": "other"
+  },
+  {
+   "id": "D5",
+   "term": "RevIN",
+   "definition": "RevIN",
+   "kind": "method",
+   "source": "B5"
+  },
+  {
+   "id": "D6",
+   "term": "patch embedder",
+   "definition": "patch embedder",
+   "kind": "other"
+  },
+  {
+   "id": "D7",
+   "term": "Patch Reprogramming",
+   "definition": "reprogram patch embeddings into the source data representation space",
+   "kind": "method"
+  },
+  {
+   "id": "D8",
+   "term": "Patch-as-Prefix",
+   "definition": "a language model is prompted to predict subsequent values in a time series, articulated in natural language",
+   "kind": "other"
+  },
+  {
+   "id": "D9",
+   "term": "ETTh1",
+   "definition": "ETTh1",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D10",
+   "term": "ETTh2",
+   "definition": "ETTh2",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D11",
+   "term": "ETTm1",
+   "definition": "ETTm1",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D12",
+   "term": "ETTm2",
+   "definition": "ETTm2",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D13",
+   "term": "Weather",
+   "definition": "Weather",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D14",
+   "term": "ECL",
+   "definition": "ECL",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D15",
+   "term": "Traffic",
+   "definition": "Traffic",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D16",
+   "term": "ILI",
+   "definition": "ILI",
+   "kind": "data",
+   "source": "B16"
+  },
+  {
+   "id": "D17",
+   "term": "MSE",
+   "definition": "MSE",
+   "kind": "variable"
+  },
+  {
+   "id": "D18",
+   "term": "MAE",
+   "definition": "MAE",
+   "kind": "variable"
+  },
+  {
+   "id": "D19",
+   "term": "GPT4TS",
+   "definition": "GPT4TS",
+   "kind": "method",
+   "source": "B8"
+  },
+  {
+   "id": "D20",
+   "term": "PatchTST",
+   "definition": "PatchTST",
+   "kind": "method"
+  },
+  {
+   "id": "D21",
+   "term": "M4 benchmark",
+   "definition": "M4 benchmark",
+   "kind": "data",
+   "source": "B17"
+  },
+  {
+   "id": "D22",
+   "term": "M4",
+   "definition": "M4",
+   "kind": "data"
+  },
+  {
+   "id": "D23",
+   "term": "SMAPE",
+   "definition": "SMAPE",
+   "kind": "variable"
+  },
+  {
+   "id": "D24",
+   "term": "MASE",
+   "definition": "MASE",
+   "kind": "variable"
+  },
+  {
+   "id": "D25",
+   "term": "MSAE",
+   "definition": "MSAE",
+   "kind": "variable"
+  },
+  {
+   "id": "D26",
+   "term": "overall weighted average",
+   "definition": "overall weighted average",
+   "kind": "other"
+  },
+  {
+   "id": "D27",
+   "term": "OWA",
+   "definition": "OWA",
+   "kind": "other"
+  },
+  {
+   "id": "D28",
+   "term": "forecasting horizons",
+   "definition": "forecasting horizons",
+   "kind": "other"
+  },
+  {
+   "id": "D29",
+   "term": "H",
+   "definition": "H",
+   "kind": "other"
+  },
+  {
+   "id": "D30",
+   "term": "LLMs",
+   "definition": "LLMs",
+   "kind": "method"
+  },
+  {
+   "id": "D31",
+   "term": "long-term forecasting protocol",
+   "definition": "long-term forecasting protocol",
+   "kind": "design"
+  },
+  {
+   "id": "D32",
+   "term": "ETT datasets",
+   "definition": "ETT datasets",
+   "kind": "data"
+  },
+  {
+   "id": "D33",
+   "term": "LLMTime",
+   "definition": "LLMTime",
+   "kind": "method"
+  },
+  {
+   "id": "D34",
+   "term": "Llama-7B",
+   "definition": "Llama-7B",
+   "kind": "method"
+  },
+  {
+   "id": "D35",
+   "term": "1/4 capacity variant",
+   "definition": "inclusive of the first 8 Transformer layers",
+   "kind": "method"
+  },
+  {
+   "id": "D36",
+   "term": "GPT-2",
+   "definition": "GPT-2",
+   "kind": "method"
+  },
+  {
+   "id": "D37",
+   "term": "representation alignment",
+   "definition": "representation alignment",
+   "kind": "other"
+  },
+  {
+   "id": "D38",
+   "term": "ETTh1-96",
+   "definition": "ETTh1-96",
+   "kind": "data"
+  },
+  {
+   "id": "D39",
+   "term": "ETTh1-192",
+   "definition": "ETTh1-192",
+   "kind": "data"
+  },
+  {
+   "id": "D40",
+   "term": "ETTm1-96",
+   "definition": "ETTm1-96",
+   "kind": "data"
+  },
+  {
+   "id": "D41",
+   "term": "ETThm1-192",
+   "definition": "ETThm1-192",
+   "kind": "data"
+  },
+  {
+   "id": "D42",
+   "term": "ETTh1-336",
+   "definition": "ETTh1-336",
+   "kind": "data"
+  },
+  {
+   "id": "D43",
+   "term": "ETTh1-512",
+   "definition": "ETTh1-512",
+   "kind": "data"
+  },
+  {
+   "id": "D44",
+   "term": "reprogramming network",
+   "definition": "reprogramming network",
+   "kind": "method"
+  },
+  {
+   "id": "D45",
+   "term": "Time-LLM framework",
+   "definition": "Time-LLM framework",
+   "kind": "method"
+  },
+  {
+   "id": "D46",
+   "term": "matrix W",
+   "definition": "matrix W",
+   "kind": "concept"
+  },
+  {
+   "id": "D47",
+   "term": "Electricity",
+   "definition": "Electricity",
+   "kind": "other",
+   "source": "B18"
+  },
+  {
+   "id": "D48",
+   "term": "quarterly dataset",
+   "definition": "quarterly dataset",
+   "kind": "data",
+   "source": "B17"
+  },
+  {
+   "id": "D49",
+   "term": "Weather dataset",
+   "definition": "from 21 meteorological stations located in Germany, with a sampling rate of 10 minutes",
+   "kind": "data"
+  },
+  {
+   "id": "D50",
+   "term": "Traffic dataset",
+   "definition": "includes data on the occupancy rates of the freeway system, recorded from 862 sensors across the State of California, with a sampling rate of 1 hour",
+   "kind": "data"
+  },
+  {
+   "id": "D51",
+   "term": "M3-Quarterly dataset",
+   "definition": "comprises 756 quarterly sampled time series in the M3 benchmark",
+   "kind": "data"
+  },
+  {
+   "id": "D52",
+   "term": "M3",
+   "definition": "M3",
+   "kind": "other"
+  },
+  {
+   "id": "D53",
+   "term": "mean square error",
+   "definition": "mean square error",
+   "kind": "variable"
+  },
+  {
+   "id": "D54",
+   "term": "symmetric mean absolute percentage error",
+   "definition": "symmetric mean absolute percentage error",
+   "kind": "variable",
+   "source": "B14"
+  },
+  {
+   "id": "D55",
+   "term": "mean absolute scaled error",
+   "definition": "mean absolute scaled error",
+   "kind": "variable"
+  },
+  {
+   "id": "D56",
+   "term": "MAPE",
+   "definition": "MAPE",
+   "kind": "variable"
+  },
+  {
+   "id": "D57",
+   "term": "Adam optimizer",
+   "definition": "Adam optimizer",
+   "kind": "method",
+   "source": "B19"
+  },
+  {
+   "id": "D58",
+   "term": "input length",
+   "definition": "signifies the number of time steps present in the original input time series data",
+   "kind": "concept"
+  },
+  {
+   "id": "D59",
+   "term": "Patch dimensions dm",
+   "definition": "represent the hidden dimensions of the embedded time series patches prior to reprogramming",
+   "kind": "concept"
+  },
+  {
+   "id": "D60",
+   "term": "heads K",
+   "definition": "correlate to the multi-head cross-attention utilized for patch reprogramming",
+   "kind": "concept"
+  },
+  {
+   "id": "D61",
+   "term": "LTF",
+   "definition": "long-term and short-term forecasting",
+   "kind": "other"
+  },
+  {
+   "id": "D62",
+   "term": "STF",
+   "definition": "STF",
+   "kind": "other"
+  },
+  {
+   "id": "D63",
+   "term": "LR",
+   "definition": "initial learning rate",
+   "kind": "other"
+  },
+  {
+   "id": "D64",
+   "term": "AutoARIMA",
+   "definition": "statistical methods",
+   "kind": "method",
+   "source": "B20"
+  },
+  {
+   "id": "D65",
+   "term": "AutoTheta",
+   "definition": "statistical methods",
+   "kind": "method",
+   "source": "B20"
+  },
+  {
+   "id": "D66",
+   "term": "N-HiTS",
+   "definition": "time series models",
+   "kind": "method",
+   "source": "B20"
+  },
+  {
+   "id": "D67",
+   "term": "N-BEATS",
+   "definition": "time series models",
+   "kind": "method"
+  },
+  {
+   "id": "D68",
+   "term": "MRAE",
+   "definition": "MRAE",
+   "kind": "variable"
+  },
+  {
+   "id": "D69",
+   "term": "few-shot forecasting tasks",
+   "definition": "few-shot forecasting tasks",
+   "kind": "setting"
+  },
+  {
+   "id": "D70",
+   "term": "zero-shot forecasting",
+   "definition": "zero-shot forecasting",
+   "kind": "setting"
+  },
+  {
+   "id": "D71",
+   "term": "zero-shot time series forecasting",
+   "definition": "zero-shot time series forecasting",
+   "kind": "setting"
+  },
+  {
+   "id": "D72",
+   "term": "reprogramming framework",
+   "definition": "reprogramming framework",
+   "kind": "other"
+  },
+  {
+   "id": "D73",
+   "term": "reprogramming",
+   "definition": "reprogramming",
+   "kind": "method"
+  },
+  {
+   "id": "D74",
+   "term": "fine-tuning",
+   "definition": "fine-tuning",
+   "kind": "method"
+  },
+  {
+   "id": "D75",
+   "term": "QLoRA",
+   "definition": "QLoRA",
+   "kind": "method"
+  },
+  {
+   "id": "D76",
+   "term": "model fine-tuning",
+   "definition": "model fine-tuning",
+   "kind": "method",
+   "source": "B10"
+  },
+  {
+   "id": "D77",
+   "term": "QLoRA variant",
+   "definition": "QLoRA variant",
+   "kind": "method"
+  },
+  {
+   "id": "D78",
+   "term": "model reprogramming",
+   "definition": "model reprogramming",
+   "kind": "method"
+  },
+  {
+   "id": "D79",
+   "term": "GPU memory",
+   "definition": "GPU memory",
+   "kind": "variable"
+  },
+  {
+   "id": "D80",
+   "term": "running time",
+   "definition": "running time",
+   "kind": "variable"
+  },
+  {
+   "id": "D81",
+   "term": "parameter-efficient fine-tuning",
+   "definition": "parameter-efficient fine-tuning",
+   "kind": "other"
+  },
+  {
+   "id": "D82",
+   "term": "M4 datasets",
+   "definition": "M4 datasets",
+   "kind": "data"
+  },
+  {
+   "id": "D83",
+   "term": "Autoformer",
+   "definition": "Autoformer",
+   "kind": "method",
+   "source": "B8"
+  },
+  {
+   "id": "D84",
+   "term": "ETTh1 dataset",
+   "definition": "ETTh1 dataset",
+   "kind": "data"
+  },
+  {
+   "id": "D85",
+   "term": "Long-term forecasting cases",
+   "definition": "Long-term forecasting cases",
+   "kind": "setting"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "[[D1:TIME-LLM]] is a [[D72:reprogramming framework]] to repurpose [[D30:LLMs]] for general time series forecasting with the backbone language models kept intact.",
+   "source_spans": [
+    "p1.4",
+    "p2.3"
+   ],
+   "type": "methodological",
+   "role": "principal",
+   "novelty": "extension",
+   "relations": [
+    {
+     "type": "extends",
+     "reference": "B13"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "a reprogramming framework to repurpose LLMs for general time series forecasting with the backbone language models kept intact",
+    "object": null,
+    "comparator": null
+   },
+   "scope": {
+    "conditions": [
+     "population: time series",
+     "data type: time series data",
+     "backbone language models kept intact"
+    ]
+   },
+   "support": [
+    {
+     "kind": "cited",
+     "reference": "B1"
+    },
+    {
+     "kind": "cited",
+     "reference": "B7"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C2",
+   "statement": "[[D1:TIME-LLM]] outperforms state-of-the-art forecasting methods by large margins across multiple benchmarks and settings, especially in [[D69:few-shot forecasting tasks]] and [[D71:zero-shot time series forecasting]].",
+   "source_spans": [
+    "p6.4",
+    "p1.4",
+    "p2.6"
+   ],
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "contradicts",
+     "reference": "B13"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "consistently outperforms state-of-the-art forecasting methods by large margins",
+    "object": null,
+    "comparator": "state-of-the-art forecasting methods"
+   },
+   "depends_on": [
+    "C10",
+    "C4",
+    "C14",
+    "C12",
+    "C11",
+    "C5",
+    "C13"
+   ],
+   "assumptions": [
+    "C65"
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "scope": {
+    "conditions": [
+     "few-shot and zero-shot scenarios",
+     "population: time series benchmarks",
+     "data type: time series data",
+     "D69",
+     "D71",
+     "long-term forecasting",
+     "short-term forecasting",
+     "forecasting horizons in [6, 48] or [24, 36, 48, 60, 96, 192, 336, 720]"
+    ]
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "statement": "[[D1:TIME-LLM]] encompasses [[D73:reprogramming]] the input time series into text prototype representations that are more natural for the LLM, and augmenting the input context with declarative prompts to guide the LLM's reasoning.",
+   "source_spans": [
+    "p2.5"
+   ],
+   "type": "methodological",
+   "role": "principal",
+   "novelty": "extension",
+   "relations": [
+    {
+     "type": "extends",
+     "reference": "B6"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "which encompasses reprogramming the input time series into text prototype representations that are more natural for the LLM, and augmenting the input context with declarative prompts (e.g., domain expert knowledge and task instructions) to guide LLM reasoning",
+    "object": null,
+    "comparator": null
+   },
+   "depends_on": [
+    "C15",
+    "C7",
+    "C14",
+    "C8",
+    "C6",
+    "C10",
+    "C9"
+   ],
+   "scope": {
+    "conditions": [
+     "population: time series",
+     "data type: time series data",
+     "frozen large language models",
+     "reprogramming input time series into text prototypes",
+     "augmenting input context with declarative prompts"
+    ]
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ]
+  },
+  {
+   "id": "C4",
+   "statement": "[[D1:TIME-LLM]] remarkably excels over all baseline methods in [[D69:few-shot forecasting tasks]].",
+   "source_spans": [
+    "p7.24"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "remarkably excels over all baseline methods, and we attribute this to the successful knowledge activation in our reprogrammed LLM",
+    "object": "few-shot learning",
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C5",
+   "statement": "In 10% [[D69:few-shot forecasting tasks]], [[D1:TIME-LLM]] realizes a 5% [[D17:MSE]] reduction compared to [[D19:GPT4TS]] without [[D74:fine-tuning]].",
+   "source_spans": [
+    "p7.25"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B10"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "methodology",
+    "relation": "5% MSE reduction",
+    "object": [
+     "D17"
+    ],
+    "comparator": "D19"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4"
+    },
+    {
+     "kind": "cited",
+     "reference": "B3"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "scope": {
+    "conditions": [
+     "10% few-shot learning"
+    ]
+   }
+  },
+  {
+   "id": "C6",
+   "statement": "[[D1:TIME-LLM]] manifests a striking average improvement of over 20% compared with [[D20:PatchTST]], [[D19:GPT4TS]], and [[D45:Time-LLM framework]].",
+   "source_spans": [
+    "p8.13"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "contradicts",
+     "reference": "B8"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B11"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "a striking average improvement of over 20%",
+    "object": null,
+    "comparator": "PatchTST, DLinear, and TimesNet"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C7",
+   "statement": "Ablating [[D7:Patch Reprogramming]] or [[D2:Prompt-as-Prefix]] hurts knowledge transfer in [[D73:reprogramming]] the [[D1:TIME-LLM]] for effective time series forecasting.",
+   "source_spans": [
+    "p8.30"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D7",
+    "relation": "hurts knowledge transfer in reprogramming the LLM for effective time series forecasting",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E6"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C8",
+   "statement": "Acquiring more text prototypes enhances the performance of [[D1:TIME-LLM]] compared with acquiring fewer text prototypes.",
+   "source_spans": [
+    "p17.2"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C9",
+   "statement": "The input time length $T$ exhibits a direct relation with forecasting accuracy of [[D1:TIME-LLM]], particularly evident when predicting extended [[D28:forecasting horizons]].",
+   "source_spans": [
+    "p17.2"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "input length",
+    "relation": "exhibits a direct relation with forecasting accuracy, particularly evident when predicting extended horizons",
+    "object": "forecasting accuracy",
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory",
+   "scope": {
+    "conditions": [
+     "D28"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "statement": "[[D1:TIME-LLM]] attains state-of-the-art performance in 36 out of 40 instances across eight time series benchmarks.",
+   "source_spans": [
+    "p17.6"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "attains SOTA performance in 36 out of 40 instances across eight time series benchmarks",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory",
+   "scope": {
+    "conditions": [
+     "eight time series benchmarks"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "statement": "[[D1:TIME-LLM]] secures state-of-the-art performance across all cases.",
+   "source_spans": [
+    "p17.6"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "secures SOTA performance",
+    "object": null,
+    "comparator": "second-best results"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C12",
+   "statement": "[[D1:TIME-LLM]] secures SOTA performance in 32 out of 35 cases within the scope of 10% [[D69:few-shot learning]], spanning seven different time series benchmarks.",
+   "source_spans": [
+    "p18.18"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "secures SOTA performance in 32 out of 35 cases",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E12"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory",
+   "scope": {
+    "conditions": [
+     "10% few-shot learning"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "statement": "[[D1:TIME-LLM]] achieves SOTA results in 21 out of 32 cases in the context of 5% [[D69:few-shot learning]] scenarios.",
+   "source_spans": [
+    "p18.18"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "Our approach",
+    "relation": "achieving SOTA results in 21 out of 32 cases",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E12"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory",
+   "scope": {
+    "conditions": [
+     "5% few-shot scenarios"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "statement": "[[D1:TIME-LLM]] surpasses the six most competitive time series models in [[D70:zero-shot forecasting]].",
+   "source_spans": [
+    "p19.31"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "remarkably surpasses the six most competitive time series models in zero-shot adaptation",
+    "object": null,
+    "comparator": "time series models"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C15",
+   "statement": "The [[D72:reprogramming framework]] of [[D1:TIME-LLM]] is better at activating knowledge transfer and reasoning capabilities than prior reprogramming approaches when performing time series tasks.",
+   "source_spans": [
+    "p20.6"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D72",
+    "relation": "being better at activating the LLM’s knowledge transfer and reasoning capabilities in a resource-efficient manner when performing time series tasks",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C16",
+   "statement": "[[D1:TIME-LLM]] is a powerful time series learner that outperforms state-of-the-art, specialized forecasting models.",
+   "source_spans": [
+    "p1.4"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "outperforms",
+    "object": null,
+    "comparator": "state-of-the-art, specialized forecasting models"
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C17",
+   "statement": "Large language models can act as effective [[D69:few-shot forecasting tasks]] and [[D71:zero-shot time series forecasting]] learners when adopted through [[D78:model reprogramming]], outperforming specialized forecasting models.",
+   "source_spans": [
+    "p2.3"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "extension",
+   "relations": [
+    {
+     "type": "extends",
+     "reference": "B2"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "LLMs",
+    "relation": "can act as effective few-shot and zero-shot time series learners when adopted through this reprogramming approach, outperforming specialized forecasting models",
+    "object": null,
+    "comparator": "specialized forecasting models"
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ]
+  },
+  {
+   "id": "C18",
+   "statement": "The [[D45:Time-LLM framework]] encompasses three main components: (1) input transformation, (2) a pre-trained and frozen LLM, and (3) output projection.",
+   "source_spans": [
+    "p3.11",
+    "p4.14"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "Our method",
+    "relation": "encompasses three main components: (1) input transformation, (2) a pre-trained and frozen LLM, and (3) output projection",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C19",
+   "statement": "The [[D1:TIME-LLM]] framework augments time series reasoning ability by prompting it together with reprogrammed patches to generate output representations, which are projected to the final forecasts $[[D4:\\hat{Y}^{(i)}]] \\in \\mathbb{R}^{1 \\times H}$.",
+   "source_spans": [
+    "p4.13"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "LLM’s time series reasoning ability",
+    "relation": "by prompting it together with reprogrammed patches to generate output representations, which are projected to the final forecasts ˆ Y(i) ∈ R1×H",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C20",
+   "statement": "The [[D1:TIME-LLM]] framework is directly optimized and becomes readily available with only a small set of time series and a few training epochs, maintaining high efficiency and imposing fewer resource constraints compared to building large domain-specific models from scratch or fine-tuning them.",
+   "source_spans": [
+    "p4.14"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "is directly optimized and becomes readily available with only a small set of time series and a few training epochs, maintaining high efficiency and imposing fewer resource constraints compared to building large domain-specific models from scratch or fine-tuning them",
+    "object": null,
+    "comparator": "large domain-specific models"
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "limitations": [
+    "L1"
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C21",
+   "statement": "Each input channel $[[D3:X^{(i)}]]$ is individually normalized to have zero mean and unit standard deviation via reversible instance normalization ([[D5:RevIN]]) to mitigate the time series distribution shift.",
+   "source_spans": [
+    "p4.15"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D3",
+    "relation": "is first individually normalized to have zero mean and unit standard deviation via reversible instance normalization (RevIN) in mitigating the time series distribution shift (Kim et al., 2021)",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "cited",
+     "reference": "B5"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C22",
+   "statement": "Time series cannot be directly edited nor described losslessly in natural language.",
+   "source_spans": [
+    "p5.12"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "time series",
+    "relation": "can neither be directly edited nor described losslessly in natural language, posing significant challenges to directly bootstrap the LLM for understanding time series without resource-intensive fine-tuning",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C23",
+   "statement": "Directly bootstrapping [[D1:TIME-LLM]] for understanding time series without [[D74:fine-tuning]] poses significant challenges.",
+   "source_spans": [
+    "p5.12"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B3"
+    },
+    {
+     "type": "addresses",
+     "reference": "B10"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ]
+  },
+  {
+   "id": "C24",
+   "statement": "An operation exists to reprogram time series patches in each attention head.",
+   "source_spans": [
+    "p5.20"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "operation",
+    "relation": "to reprogram time series patches in each attention head defined as",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C25",
+   "statement": "[[D2:Prompt-as-Prefix]] significantly enhances [[D30:LLMs]]' adaptability to downstream tasks.",
+   "source_spans": [
+    "p5.25"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "it",
+    "relation": "enhances",
+    "object": "LLM’s adaptability",
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "cited",
+     "reference": "B1"
+    },
+    {
+     "kind": "cited",
+     "reference": "B7"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C26",
+   "statement": "[[D2:Prompt-as-Prefix]] complements [[D7:Patch Reprogramming]].",
+   "source_spans": [
+    "p5.25"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C27",
+   "statement": "In [[D8:Patch-as-Prefix]], a language model is prompted to predict subsequent values in a time series, articulated in natural language.",
+   "source_spans": [
+    "p6.1"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D8",
+    "relation": "is prompted to predict subsequent values in a time series, articulated in natural language",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C28",
+   "statement": "[[D1:TIME-LLM]] consistently outperforms the majority of baseline models in most cases.",
+   "source_spans": [
+    "p18.14",
+    "p6.8"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "consistently outperforms the majority of baseline models in most cases",
+    "object": null,
+    "comparator": "GPT4TS"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E11"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C29",
+   "statement": "When compared with [[D20:PatchTST]], [[D1:TIME-LLM]] realizes an average [[D17:MSE]] reduction of $1.4\\%$ by reprogramming the smallest [[D34:Llama-7B]].",
+   "source_spans": [
+    "p6.8"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "contradicts",
+     "reference": "B11"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "realizes an average MSE reduction of 1.4%",
+    "object": [
+     "D17"
+    ],
+    "comparator": "D20"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E2"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C30",
+   "statement": "[[D1:TIME-LLM]] surpasses all baselines, outperforming [[D19:GPT4TS]] by 8.7%.",
+   "source_spans": [
+    "p7.21"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B8"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "outperforming GPT4TS by 8.7%",
+    "object": null,
+    "comparator": "D19"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E3"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C31",
+   "statement": "[[D1:TIME-LLM]] remains competitive even when compared with the SOTA model, [[D66:N-HiTS]], with respect to [[D24:MASE]] and [[D27:OWA]].",
+   "source_spans": [
+    "p7.21"
+   ],
+   "type": "interpretive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B9"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B15"
+    }
+   ],
+   "verification": "unchecked",
+   "about": {
+    "subject": "D1",
+    "relation": "remains competitive even when compared with the SOTA model, N-HiTS (Challu et al., 2023b) , w.r.t. MASE and OWA",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E3"
+    },
+    {
+     "kind": "argument",
+     "warrant": "W1"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C32",
+   "statement": "[[D1:TIME-LLM]] and [[D19:GPT4TS]] consistently surpass other competitive baselines.",
+   "source_spans": [
+    "p7.24"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B8"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "consistently surpass other competitive baselines",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E4"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C33",
+   "statement": "The zero-shot learning capabilities of the [[D78:model reprogramming]] [[D30:LLMs]] are evaluated within the framework of cross-domain adaptation.",
+   "source_spans": [
+    "p8.16"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D78",
+    "relation": "within the framework of cross-domain adaptation",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5"
+    },
+    {
+     "kind": "cited",
+     "reference": "B1"
+    },
+    {
+     "kind": "cited",
+     "reference": "B2"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C34",
+   "statement": "[[D1:TIME-LLM]] consistently outperforms the most competitive baselines by a large margin, over $14.2\\%$ w.r.t. the second-best in [[D17:MSE]] reduction.",
+   "source_spans": [
+    "p8.28"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B9"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "consistently outperforms",
+    "object": "MSE reduction",
+    "comparator": "most competitive baselines"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C35",
+   "statement": "[[D1:TIME-LLM]] shows a substantial improvement exceeding $75\\%$ compared with [[D33:LLMTime]].",
+   "source_spans": [
+    "p8.28"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "extension",
+   "relations": [
+    {
+     "type": "extends",
+     "reference": "B13"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "shows a substantial improvement exceeding 75%",
+    "object": null,
+    "comparator": "D33"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E5"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C36",
+   "statement": "[[D34:Llama-7B]] in its full capacity manifestly outperforms its [[D35:1/4 capacity variant]] by $14.5\\%$.",
+   "source_spans": [
+    "p8.29"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D34",
+    "relation": "outperforms",
+    "object": null,
+    "comparator": "D35"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E6"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C37",
+   "statement": "In [[D1:TIME-LLM]], the act of prompting stands as a pivotal element in harnessing the [[D1:TIME-LLM]]’s capacity for understanding the inputs and tasks.",
+   "source_spans": [
+    "p8.30"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "the act of prompting stands as a pivotal element in harnessing the LLM’s capacity for understanding the inputs and tasks",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C38",
+   "statement": "The [[D44:reprogramming network]] itself is lightweight in activating the [[D1:TIME-LLM]]’s ability for time series forecasting (i.e., fewer than 6.6 million trainable parameters; only around 0.2% of the total parameters in [[D34:Llama-7B]]).",
+   "source_spans": [
+    "p9.28"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C39",
+   "statement": "The overall efficiency of [[D1:TIME-LLM]] is capped by the leveraged backbones.",
+   "source_spans": [
+    "p9.28"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C40",
+   "statement": "The adapted [[D1:TIME-LLM]] can outperform specialized expert models.",
+   "source_spans": [
+    "p9.30"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "LLMs",
+    "relation": "outperform specialized expert models",
+    "object": null,
+    "comparator": "specialized expert models"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C41",
+   "statement": "The adapted [[D1:TIME-LLM]] indicate their potential as effective time series machines.",
+   "source_spans": [
+    "p9.30"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E8"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C42",
+   "statement": "[[D1:TIME-LLM]] shows promise in adapting frozen large language models for time series forecasting by [[D73:reprogramming]] time series data into text prototypes more natural for [[D1:TIME-LLM]] than [[D7:Patch Reprogramming]].",
+   "source_spans": [
+    "p9.30"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "extension",
+   "relations": [
+    {
+     "type": "extends",
+     "reference": "B6"
+    }
+   ],
+   "planning": "exploratory",
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ]
+  },
+  {
+   "id": "C43",
+   "statement": "[[D1:TIME-LLM]] shows promise in adapting frozen large language models for time series forecasting by providing natural language guidance via [[D2:Prompt-as-Prefix]] to augment reasoning.",
+   "source_spans": [
+    "p9.30"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C44",
+   "statement": "[[D1:TIME-LLM]] provides additional technical details in three aspects: (1) the learning of text prototypes, (2) the calculation of trends and lags in time series for use in prompts, and (3) the implementation of the output projection.",
+   "source_spans": [
+    "p15.2"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "in three aspects: (1) the learning of text prototypes, (2) the calculation of trends and lags in time series for use in prompts, and (3) the implementation of the output projection",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C45",
+   "statement": "There is a positive correlation between the number of Transformer layers in the backbone LLM and the performance of [[D1:TIME-LLM]].",
+   "source_spans": [
+    "p17.2"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "affirming that the scaling law is preserved post-LLM reprogramming.; (2) Generally, acquiring more text prototypes enhances performance",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C46",
+   "statement": "A limited number of prototypes $V'$ might induce noise when aggregating language cues, obstructing the efficient learning of highly representative prototypes essential for characterizing the input time series patches.",
+   "source_spans": [
+    "p17.2"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C47",
+   "statement": "Increasing the number of attention heads during the reprogramming of input patches is advantageous for [[D1:TIME-LLM]].",
+   "source_spans": [
+    "p17.2"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "heads K",
+    "relation": "during the reprogramming of input patches proves to be advantageous",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C48",
+   "statement": "A hyperparameter sensitivity analysis is conducted for [[D1:TIME-LLM]], focusing on the number of backbone model layers, the number of text prototypes $V'$, the time series input length $T$, and the number of patch reprogramming cross-attention heads $K$.",
+   "source_spans": [
+    "p17.2"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "namely, the number of backbone model layers, the number of text prototypes V ′, the time series input length T, and the number of patch reprogramming cross-attention heads K",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "unstated"
+    }
+   ],
+   "verifiability": "unverifiable",
+   "verifiability_flags": [
+    "unstated_support"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C49",
+   "statement": "[[D1:TIME-LLM]] surpasses the second-best results by margins of over 22% in [[D17:MSE]] and 16% in [[D18:MAE]].",
+   "source_spans": [
+    "p17.6"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C50",
+   "statement": "[[D1:TIME-LLM]] exhibits comparable or superior performance compared to [[D66:N-HiTS]] and [[D20:PatchTST]] without any parameter updates on the backbone large language model.",
+   "source_spans": [
+    "p18.14"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B9"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "exhibits comparable or superior performances without any parameter updates on the backbone LLM",
+    "object": null,
+    "comparator": "D66"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E11"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C51",
+   "statement": "[[D1:TIME-LLM]] attains on-par performance compared to TimesNet and [[D20:PatchTST]] on the [[D51:M3-Quarterly dataset]].",
+   "source_spans": [
+    "p18.15"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B11"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "attains on-par performance",
+    "object": null,
+    "comparator": "D20"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E11"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "scope": {
+    "conditions": [
+     "D51"
+    ]
+   }
+  },
+  {
+   "id": "C52",
+   "statement": "[[D1:TIME-LLM]] outperforms [[D19:GPT4TS]] by reductions of over 23% in [[D23:SMAPE]], 35% in [[D68:MRAE]], and 26% in [[D56:MAPE]] on the [[D51:M3-Quarterly dataset]].",
+   "source_spans": [
+    "p18.15"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E11"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C53",
+   "statement": "[[D1:TIME-LLM]] achieves over 23.5% and 12.4% reductions in [[D17:MSE]] and [[D18:MAE]], respectively, across all baselines on average.",
+   "source_spans": [
+    "p19.31"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "over 23.5% and 12.4% MSE and MAE reductions",
+    "object": [
+     "D17",
+     "D18"
+    ],
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C54",
+   "statement": "[[D1:TIME-LLM]]'s improvements are consistently significant on typical cross-domain scenarios, with over 20.8% and 11.3% average reductions in [[D17:MSE]] and [[D18:MAE]], respectively.",
+   "source_spans": [
+    "p19.31"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "improvements are consistently significant",
+    "object": [
+     "D17",
+     "D18"
+    ],
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory",
+   "scope": {
+    "conditions": [
+     "typical cross-domain scenarios"
+    ]
+   }
+  },
+  {
+   "id": "C55",
+   "statement": "[[D1:TIME-LLM]] exhibits superior performance gains compared to [[D33:LLMTime]], which employs a similarly sized backbone [[D34:Llama-7B]].",
+   "source_spans": [
+    "p19.31"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "contradicts",
+     "reference": "B13"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "exhibits superior performance gains in comparison to LLMTime (Gruver et al., 2023), which employs a similarly sized backbone LLM (7B) and is the latest effort in leveraging LLMs for",
+    "object": null,
+    "comparator": "D33"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C56",
+   "statement": "[[D7:Patch Reprogramming]] achieves a clear performance gain of 19% in average compared to the [[D77:QLoRA variant]].",
+   "source_spans": [
+    "p20.7"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "approach",
+    "relation": "clear performance gain",
+    "object": "performance",
+    "comparator": "D77"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "planning": "exploratory"
+  },
+  {
+   "id": "C57",
+   "statement": "The performance of [[D76:model fine-tuning]] is compared under [[D73:reprogramming]] and [[D74:fine-tuning]] protocols.",
+   "source_spans": [
+    "p20.7"
+   ],
+   "type": "methodological",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "contradicts",
+     "reference": "B10"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "model",
+    "relation": "performance under reprogramming and fine-tuning (with QLoRA Dettmers et al. (2023)) protocols",
+    "object": null,
+    "comparator": null
+   },
+   "support": [
+    {
+     "kind": "cited",
+     "reference": "B2"
+    },
+    {
+     "kind": "cited",
+     "reference": "B3"
+    },
+    {
+     "kind": "cited",
+     "reference": "B4"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C58",
+   "statement": "[[D78:model reprogramming]] results in better efficiency compared to [[D81:parameter-efficient fine-tuning]] with [[D75:QLoRA]] on long-range.",
+   "source_spans": [
+    "p20.10"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B2"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B10"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D78",
+    "relation": "better efficiency",
+    "object": "efficiency",
+    "comparator": "D81"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C59",
+   "statement": "Method with that of the second-best method, N-HiTS (Challu et al., 2023a), employing varying M4 datasets for the comparison [[D66:N-HiTS]].",
+   "source_spans": [
+    "p21.13"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B9"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B15"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "method",
+    "relation": "with that of the second-best method, N-HiTS (Challu et al., 2023a), employing varying M4 datasets for the comparison",
+    "object": null,
+    "comparator": "D66"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    },
+    {
+     "kind": "cited",
+     "reference": "B14"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C60",
+   "statement": "The forecasting results of [[D1:TIME-LLM]] demonstrate superior performance compared with state-of-the-art and representative methods in various scenarios.",
+   "source_spans": [
+    "p21.14"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "contradicts",
+     "reference": "B8"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B11"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B12"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "superior performance",
+    "object": "forecasting results",
+    "comparator": "state-of-the-art and representative methods"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "scope": {
+    "conditions": [
+     "various scenarios"
+    ]
+   }
+  },
+  {
+   "id": "C61",
+   "statement": "[[D1:TIME-LLM]] showcases forecasting accuracy that is notably superior compared to [[D19:GPT4TS]], [[D20:PatchTST]], and [[D83:Autoformer]].",
+   "source_spans": [
+    "p21.15"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "refutation",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B11"
+    },
+    {
+     "type": "supports",
+     "reference": "B12"
+    },
+    {
+     "type": "contradicts",
+     "reference": "B8"
+    }
+   ],
+   "planning": "exploratory",
+   "about": {
+    "subject": "D1",
+    "relation": "is notably superior",
+    "object": "forecasting accuracy",
+    "comparator": "D19"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ]
+  },
+  {
+   "id": "C62",
+   "statement": "[[D1:TIME-LLM]] exhibits remarkable superiority in forecasting with limited data compared to [[D19:GPT4TS]].",
+   "source_spans": [
+    "p22.25"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "relations": [
+    {
+     "type": "supports",
+     "reference": "B8"
+    }
+   ],
+   "planning": "exploratory",
+   "novelty": "no_prior_found",
+   "about": {
+    "subject": "D1",
+    "relation": "remarkable superiority",
+    "object": null,
+    "comparator": "D19"
+   },
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E15"
+    }
+   ],
+   "verifiability": "open",
+   "verifiability_flags": [
+    "availability_not_stated"
+   ],
+   "scope": {
+    "conditions": [
+     "limited data"
+    ]
+   }
+  },
+  {
+   "id": "C63",
+   "statement": "The backbone uses pre-trained word embeddings $E \\in \\mathbb{R}^{V \\times D}$, where $V$ is the vocabulary size.",
+   "source_spans": [
+    "p5.14"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C64",
+   "statement": "The [[D45:Time-LLM framework]] discards the prefixal part and obtains the output representations after packing and feedforwarding the prompt and [[D6:patch embeddings]] through the frozen LLM.",
+   "source_spans": [
+    "p6.3"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C65",
+   "statement": "The default backbone is [[D34:Llama-7B]].",
+   "source_spans": [
+    "p6.4"
+   ],
+   "type": "descriptive",
+   "role": "supporting",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C66",
+   "statement": "The input time series length $T$ is set to $512$.",
+   "source_spans": [
+    "p6.7"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C67",
+   "statement": "The prediction horizons $H$ are in the set $\\{96, 192, 336, 720\\}$.",
+   "source_spans": [
+    "p6.7"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C68",
+   "statement": "The [[D21:M4 benchmark]] contains a collection of marketing data in different sampling frequencies.",
+   "source_spans": [
+    "p6.10"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C69",
+   "statement": "All results are averaged from four different [[D28:forecasting horizons]]: $H \\in \\{24, 36, 48, 60\\}$ for [[D16:ILI]] and $\\{96, 192, 336, 720\\}$ for the others.",
+   "source_spans": [
+    "p7.1"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C70",
+   "statement": "The [[D28:forecasting horizons]] are in $[6, 48]$ and the three rows provided are weighted averaged from all [[D82:M4 datasets]] under different sampling intervals.",
+   "source_spans": [
+    "p7.14"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C71",
+   "statement": "We adhere to the setups in (Zhou et al., 2023a) for fair comparisons, and we evaluate on scenarios with limited training data (i.e., $\\leq$ first 10% training time steps).",
+   "source_spans": [
+    "p7.23"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  },
+  {
+   "id": "C72",
+   "statement": "The quantity of text prototypes $V'$ is held constant at 100 for short-term forecasting tasks and at 1000 for long-term forecasting tasks.",
+   "source_spans": [
+    "p16.8"
+   ],
+   "type": "descriptive",
+   "role": "secondary",
+   "assumption_category": "methodological",
+   "check": "unchecked",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "verifiability": "not_applicable",
+   "verifiability_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "profile": "quant",
+   "description": "We compared our approach against a broad collection of up-to-date models, including a recent study that fine-tunes language model for time series analysis",
+   "source_spans": [
+    "p6.4"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D34",
+     "D1",
+     "D45",
+     "D78"
+    ],
+    "procedure": [
+     "D31"
+    ],
+    "lens": [
+     "D28"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ]
+  },
+  {
+   "id": "E2",
+   "profile": "quant",
+   "description": "We evaluate on ETTh1, ETTh2, ETTm1, ETTm2, Weather, Electricity (ECL), Traffic, and ILI, which have been extensively adopted for benchmarking long-term forecasting models (Wu et al., 2023).",
+   "source_spans": [
+    "p6.7"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "cases": [
+     "D9",
+     "D10",
+     "D11",
+     "D12",
+     "D13",
+     "D14",
+     "D15",
+     "D16"
+    ],
+    "procedure": [
+     "D31"
+    ],
+    "lens": [
+     "D17",
+     "D18"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ]
+  },
+  {
+   "id": "E3",
+   "profile": "quant",
+   "description": "We choose the M4 benchmark (Makridakis et al., 2018) as the testbed, which contains a collection of marketing data in different sampling frequencies.",
+   "source_spans": [
+    "p6.10",
+    "p7.20",
+    "p7.21"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D1"
+    ],
+    "cases": [
+     "D21"
+    ],
+    "lens": [
+     "D23",
+     "D24",
+     "D25",
+     "D53",
+     "D54",
+     "D55"
+    ]
+   },
+   "artefacts": [
+    "A1",
+    "A2"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D17, D18 by D84, D29",
+     "row_labels": [
+      "D84",
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows_file": "A2",
+     "n_rows": 16
+    },
+    {
+     "id": "T2",
+     "description": "D17, D18; D1: D1",
+     "conditions": {
+      "D1": "D1"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.408,
+        0.423
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "D17, D18; D19: D19",
+     "conditions": {
+      "D19": "D19"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.465,
+        0.455
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T4",
+     "description": "D17, D18 by D31; D20: D20",
+     "conditions": {
+      "D20": "D20"
+     },
+     "row_labels": [
+      "D31"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "short"
+       ],
+       "values": [
+        0.422,
+        0.437
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "long"
+       ],
+       "values": [
+        0.413,
+        0.43
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T5",
+     "description": "D17, D18 by D31; D83: D83",
+     "conditions": {
+      "D83": "D83"
+     },
+     "row_labels": [
+      "D31"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "short"
+       ],
+       "values": [
+        0.458,
+        0.45
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "long"
+       ],
+       "values": [
+        0.44,
+        0.46
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "longer"
+       ],
+       "values": [
+        0.496,
+        0.487
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "longest"
+       ],
+       "values": [
+        0.57,
+        0.537
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T6",
+     "description": "D17, D18 by D85; D1: D1",
+     "conditions": {
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.225,
+        0.257
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.158,
+        0.252
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.388,
+        0.264
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        1.435,
+        0.801
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T7",
+     "description": "D17, D18 by D85; D19: D19",
+     "conditions": {
+      "D19": "D19"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.237,
+        0.27
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.167,
+        0.263
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.414,
+        0.294
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        1.925,
+        0.903
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T8",
+     "description": "D17, D18 by D85; D20: D20",
+     "conditions": {
+      "D20": "D20"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.248,
+        0.3
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.166,
+        0.263
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.433,
+        0.295
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        2.169,
+        1.041
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T9",
+     "description": "D17, D18 by D85; D83: D83",
+     "conditions": {
+      "D83": "D83"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.225,
+        0.264
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.161,
+        0.252
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.39,
+        0.263
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        1.443,
+        0.797
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T10",
+     "description": "D17, D18 by D85; D10: D10",
+     "conditions": {
+      "D10": "D10"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.259,
+        0.287
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.192,
+        0.295
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.62,
+        0.336
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        2.139,
+        0.931
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T11",
+     "description": "D17, D18 by D85; D80: D80",
+     "conditions": {
+      "D80": "D80"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.309,
+        0.36
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.214,
+        0.327
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.61,
+        0.376
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        2.847,
+        1.144
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T12",
+     "description": "D17, D18 by D85; D84: D84",
+     "conditions": {
+      "D84": "D84"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.338,
+        0.382
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.227,
+        0.338
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.628,
+        0.379
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        3.006,
+        1.161
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T13",
+     "description": "D17, D18 by D85; D49: D49",
+     "conditions": {
+      "D49": "D49"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.288,
+        0.314
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.193,
+        0.296
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        2.077,
+        0.914
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T14",
+     "description": "D17, D18 by D85; D9: D9",
+     "conditions": {
+      "D9": "D9"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.271,
+        0.334
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.208,
+        0.323
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.621,
+        0.396
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        2.497,
+        1.004
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T15",
+     "description": "D17, D18 by D85; D11: D11",
+     "conditions": {
+      "D11": "D11"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.261,
+        0.312
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.229,
+        0.329
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.622,
+        0.392
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        7.382,
+        2.003
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T16",
+     "description": "D17, D18 by D85; D12: D12",
+     "conditions": {
+      "D12": "D12"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.634,
+        0.548
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.311,
+        0.397
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D15"
+       ],
+       "values": [
+        0.764,
+        0.416
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D16"
+       ],
+       "values": [
+        5.137,
+        1.544
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T17",
+     "description": "D17, D18 by D85; D15: D15",
+     "conditions": {
+      "D15": "D15"
+     },
+     "row_labels": [
+      "D85"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13"
+       ],
+       "values": [
+        0.803,
+        0.656
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D14"
+       ],
+       "values": [
+        0.338,
+        0.422
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T18",
+     "description": "D17, D18; D85: D15, D50: D50",
+     "conditions": {
+      "D85": "D15",
+      "D50": "D50"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.624,
+        0.34
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T19",
+     "description": "D17, D18 by D29; D84: D38, D1: D1",
+     "conditions": {
+      "D84": "D38",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.334,
+        0.387
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.368,
+        0.405
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.371,
+        0.411
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        512
+       ],
+       "values": [
+        0.387,
+        0.421
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T20",
+     "description": "D17, D18 by D29; D49: D13, D1: D1",
+     "conditions": {
+      "D49": "D13",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.158,
+        0.206
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.206,
+        0.251
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.261,
+        0.309
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.34,
+        0.371
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T21",
+     "description": "D17, D18 by D29; D50: D15, D1: D1",
+     "conditions": {
+      "D50": "D15",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.387,
+        0.274
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.426,
+        0.296
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.443,
+        0.318
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.507,
+        0.357
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T22",
+     "description": "D17, D18 by D29; D12: D12, D1: D1",
+     "conditions": {
+      "D12": "D12",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.1,
+        0.203
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.153,
+        0.248
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.197,
+        0.29
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.282,
+        0.336
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T23",
+     "description": "D17, D18 by D29; D11: D11, D1: D1",
+     "conditions": {
+      "D11": "D11",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.162,
+        0.253
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.22,
+        0.299
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.276,
+        0.342
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.379,
+        0.419
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T24",
+     "description": "D17, D18 by D29; D10: D10, D1: D1",
+     "conditions": {
+      "D10": "D10",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.065,
+        0.167
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.118,
+        0.22
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.154,
+        0.257
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.248,
+        0.323
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T25",
+     "description": "D17, D18 by D29; D9: D9, D1: D1",
+     "conditions": {
+      "D9": "D9",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.376,
+        0.397
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.416,
+        0.437
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.437,
+        0.465
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.486,
+        0.498
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T26",
+     "description": "D17, D18 by D29; D16: D16, D1: D1",
+     "conditions": {
+      "D16": "D16",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        24
+       ],
+       "values": [
+        2.069,
+        0.946
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        36
+       ],
+       "values": [
+        2.241,
+        1.016
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        48
+       ],
+       "values": [
+        2.014,
+        0.922
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        60
+       ],
+       "values": [
+        2.13,
+        0.963
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T27",
+     "description": "D17, D18 by D29; D14: D14, D1: D1",
+     "conditions": {
+      "D14": "D14",
+      "D1": "D1"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.182,
+        0.271
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.187,
+        0.274
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.199,
+        0.287
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.235,
+        0.317
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T28",
+     "description": "D80; comparator: D19",
+     "conditions": {
+      "comparator": "D19"
+     },
+     "row_labels": [],
+     "columns": [
+      "D80"
+     ],
+     "units": [
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8.7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "profile": "quant",
+   "description": "In this section, we assess whether our reprogrammed LLM retains this ability in forecasting tasks.",
+   "source_spans": [
+    "p7.23"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D1"
+    ],
+    "cases": [
+     "D85"
+    ],
+    "procedure": [
+     "D31"
+    ]
+   },
+   "artefacts": [
+    "A1",
+    "A3",
+    "A4"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D17, D18; D1: D1, D9: D9",
+     "conditions": {
+      "D1": "D1",
+      "D9": "D9"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.556,
+        0.522
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "D17, D18; D19: D19, D9: D9",
+     "conditions": {
+      "D19": "D19",
+      "D9": "D9"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.59,
+        0.525
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "D17, D18; D20: D20, D9: D9",
+     "conditions": {
+      "D20": "D20",
+      "D9": "D9"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.691,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T4",
+     "description": "D17, D18; D1: D1, D10: D10",
+     "conditions": {
+      "D1": "D1",
+      "D10": "D10"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.37,
+        0.394
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T5",
+     "description": "D17, D18; D19: D19, D10: D10",
+     "conditions": {
+      "D19": "D19",
+      "D10": "D10"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.397,
+        0.421
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T6",
+     "description": "D17, D18; D20: D20, D10: D10",
+     "conditions": {
+      "D20": "D20",
+      "D10": "D10"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.605,
+        0.538
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T7",
+     "description": "D17, D18; D1: D1, D11: D11",
+     "conditions": {
+      "D1": "D1",
+      "D11": "D11"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.404,
+        0.427
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T8",
+     "description": "D17, D18; D19: D19, D11: D11",
+     "conditions": {
+      "D19": "D19",
+      "D11": "D11"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.464,
+        0.441
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T9",
+     "description": "D17, D18; D20: D20, D11: D11",
+     "conditions": {
+      "D20": "D20",
+      "D11": "D11"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.411,
+        0.429
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T10",
+     "description": "D17, D18; D1: D1, D12: D12",
+     "conditions": {
+      "D1": "D1",
+      "D12": "D12"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.277,
+        0.323
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T11",
+     "description": "D17, D18; D19: D19, D12: D12",
+     "conditions": {
+      "D19": "D19",
+      "D12": "D12"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.293,
+        0.335
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T12",
+     "description": "D17, D18; D20: D20, D12: D12",
+     "conditions": {
+      "D20": "D20",
+      "D12": "D12"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.316,
+        0.368
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T13",
+     "description": "D17, D18 by D29; D1: D1, D13: D13",
+     "conditions": {
+      "D1": "D1",
+      "D13": "D13"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.234,
+        0.273
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.234,
+        0.273
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.234,
+        0.273
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.234,
+        0.273
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T14",
+     "description": "D17, D18 by D29; D19: D19, D13: D13",
+     "conditions": {
+      "D19": "D19",
+      "D13": "D13"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.238,
+        0.275
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.238,
+        0.275
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.238,
+        0.275
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.238,
+        0.275
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T15",
+     "description": "D17, D18 by D13, D29; D20: D20",
+     "conditions": {
+      "D20": "D20"
+     },
+     "row_labels": [
+      "D13",
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D13",
+        96
+       ],
+       "values": [
+        0.241,
+        0.283
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D13",
+        192
+       ],
+       "values": [
+        0.241,
+        0.283
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D13",
+        336
+       ],
+       "values": [
+        0.241,
+        0.283
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D13",
+        720
+       ],
+       "values": [
+        0.241,
+        0.283
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "D14",
+        96
+       ],
+       "values": [
+        0.175,
+        0.27
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "D14",
+        192
+       ],
+       "values": [
+        0.176,
+        0.269
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "D14",
+        336
+       ],
+       "values": [
+        0.18,
+        0.28
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "D14",
+        720
+       ],
+       "values": [
+        0.18,
+        0.273
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "D13",
+        "96"
+       ],
+       "values": [
+        0.263,
+        0.308
+       ]
+      },
+      {
+       "id": "r10",
+       "label": [
+        "D13",
+        "192"
+       ],
+       "values": [
+        0.269,
+        0.303
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T16",
+     "description": "D17, D18 by D29; D20: D20, D15: D15",
+     "conditions": {
+      "D20": "D20",
+      "D15": "D15"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.429,
+        0.306
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.44,
+        0.31
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.447,
+        0.313
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.43,
+        0.305
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "96"
+       ],
+       "values": [
+        0.45,
+        0.317
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "192"
+       ],
+       "values": [
+        0.418,
+        0.296
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T17",
+     "description": "D17, D18 by D29; D83: D83, D13: D13",
+     "conditions": {
+      "D83": "D83",
+      "D13": "D13"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.279,
+        0.301
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.279,
+        0.301
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.279,
+        0.301
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.279,
+        0.301
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T18",
+     "description": "D17, D18 by D29; D83: D83, D14: D14",
+     "conditions": {
+      "D83": "D83",
+      "D14": "D14"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.323,
+        0.392
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.346,
+        0.427
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.323,
+        0.392
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.323,
+        0.392
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T19",
+     "description": "D17, D18 by D29; D83: D83, D15: D15",
+     "conditions": {
+      "D83": "D83",
+      "D15": "D15"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.951,
+        0.535
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.663,
+        0.425
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.749,
+        0.446
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        1.453,
+        0.815
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T20",
+     "description": "D17, D18 by D29; D80: D80, D13: D13",
+     "conditions": {
+      "D80": "D80",
+      "D13": "D13"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.284,
+        0.324
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.284,
+        0.324
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.284,
+        0.324
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.284,
+        0.324
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T21",
+     "description": "D17, D18 by D29; D80: D80, D14: D14",
+     "conditions": {
+      "D80": "D80",
+      "D14": "D14"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.3,
+        0.342
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.318,
+        0.323
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.318,
+        0.36
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.289,
+        0.322
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T22",
+     "description": "D17, D18 by D29; D80: D80, D15: D15",
+     "conditions": {
+      "D80": "D80",
+      "D15": "D15"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.318,
+        0.36
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.66,
+        0.617
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        1.248,
+        0.684
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        1.914,
+        0.936
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T23",
+     "description": "D17, D18 by D29; D1: D1, D14: D14",
+     "conditions": {
+      "D1": "D1",
+      "D14": "D14"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.175,
+        0.27
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.176,
+        0.269
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.18,
+        0.28
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.18,
+        0.273
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T24",
+     "description": "D17, D18 by D29; D1: D1, D15: D15",
+     "conditions": {
+      "D1": "D1",
+      "D15": "D15"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        96
+       ],
+       "values": [
+        0.429,
+        0.306
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        192
+       ],
+       "values": [
+        0.44,
+        0.31
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        336
+       ],
+       "values": [
+        0.447,
+        0.313
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        720
+       ],
+       "values": [
+        0.43,
+        0.305
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T25",
+     "description": "D17, D18 by data, method",
+     "row_labels": [
+      "data",
+      "method"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows_file": "A3",
+     "n_rows": 32
+    },
+    {
+     "id": "T26",
+     "description": "D17, D18 by data, method, horizon",
+     "row_labels": [
+      "data",
+      "method",
+      "horizon"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows_file": "A4",
+     "n_rows": 16
+    },
+    {
+     "id": "T27",
+     "description": "D17, D18; D1: D1, D13: D13",
+     "conditions": {
+      "D1": "D1",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.26,
+        0.309
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T28",
+     "description": "D17, D18; D19: D19, D13: D13",
+     "conditions": {
+      "D19": "D19",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.263,
+        0.301
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T29",
+     "description": "D17, D18; D83: D83, D13: D13",
+     "conditions": {
+      "D83": "D83",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.298,
+        0.318
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T30",
+     "description": "D17, D18; D80: D80, D13: D13",
+     "conditions": {
+      "D80": "D80",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.309,
+        0.353
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T31",
+     "description": "D17, D18; D84: D84, D13: D13",
+     "conditions": {
+      "D84": "D84",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.31,
+        0.353
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T32",
+     "description": "D17, D18; D50: D50, D13: D13",
+     "conditions": {
+      "D50": "D50",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.327,
+        0.328
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T33",
+     "description": "D17, D18; D1: D1, D14: D14",
+     "conditions": {
+      "D1": "D1",
+      "D14": "D14"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.179,
+        0.268
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T34",
+     "description": "D17, D18; D19: D19, D14: D14",
+     "conditions": {
+      "D19": "D19",
+      "D14": "D14"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.178,
+        0.273
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T35",
+     "description": "D17, D18 by D29; D20: D20, D14: D14",
+     "conditions": {
+      "D20": "D20",
+      "D14": "D14"
+     },
+     "row_labels": [
+      "D29"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "96"
+       ],
+       "values": [
+        0.176,
+        0.275
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "192"
+       ],
+       "values": [
+        0.181,
+        0.277
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T36",
+     "description": "D17, D18; D83: D83, D14: D14",
+     "conditions": {
+      "D83": "D83",
+      "D14": "D14"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.402,
+        0.453
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T37",
+     "description": "D17, D18; D80: D80, D14: D14",
+     "conditions": {
+      "D80": "D80",
+      "D14": "D14"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.266,
+        0.353
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T38",
+     "description": "D17, D18; D84: D84, D14: D14",
+     "conditions": {
+      "D84": "D84",
+      "D14": "D14"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.346,
+        0.404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T39",
+     "description": "D17, D18; D50: D50, D14: D14",
+     "conditions": {
+      "D50": "D50",
+      "D14": "D14"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.627,
+        0.603
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T40",
+     "description": "D17, D18; D1: D1, D15: D15",
+     "conditions": {
+      "D1": "D1",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.423,
+        0.298
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T41",
+     "description": "D17, D18; D19: D19, D15: D15",
+     "conditions": {
+      "D19": "D19",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.434,
+        0.305
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T42",
+     "description": "D17, D18; D83: D83, D15: D15",
+     "conditions": {
+      "D83": "D83",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.867,
+        0.493
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T43",
+     "description": "D17, D18; D80: D80, D15: D15",
+     "conditions": {
+      "D80": "D80",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.676,
+        0.423
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T44",
+     "description": "D17, D18; D84: D84, D15: D15",
+     "conditions": {
+      "D84": "D84",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        0.833,
+        0.502
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T45",
+     "description": "D17, D18; D50: D50, D15: D15",
+     "conditions": {
+      "D50": "D50",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        1.526,
+        0.839
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T46",
+     "description": "D80 by comparator; framework: D1",
+     "conditions": {
+      "framework": "D1"
+     },
+     "row_labels": [
+      "comparator"
+     ],
+     "columns": [
+      "D80"
+     ],
+     "units": [
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D20"
+       ],
+       "values": [
+        20
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D19"
+       ],
+       "values": [
+        20
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D45"
+       ],
+       "values": [
+        20
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D26"
+       ],
+       "values": [
+        20
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "profile": "quant",
+   "description": "In this section, we evaluate the zero-shot learning capabilities of the reprogrammed LLM within the framework of cross-domain adaptation.",
+   "source_spans": [
+    "p8.16"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D78"
+    ],
+    "cases": [
+     "D71"
+    ],
+    "procedure": [
+     "D31"
+    ],
+    "lens": [
+     "D28"
+    ]
+   },
+   "artefacts": [
+    "A1",
+    "A5"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D17, D18 by D1, D9, D10",
+     "row_labels": [
+      "D1",
+      "D9",
+      "D10"
+     ],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "rows_file": "A5",
+     "n_rows": 28
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "profile": "quant",
+   "description": "We compare two representative backbones with varying capacities (A.1-4 in Tab. 6).",
+   "source_spans": [
+    "p8.29",
+    "p8.30",
+    "p9.1",
+    "p9.13"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D34",
+     "D36"
+    ],
+    "cases": [
+     "D9",
+     "D11"
+    ]
+   },
+   "artefacts": [
+    "A1",
+    "A6"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D17 by D9, D28; D85: True",
+     "conditions": {
+      "D85": true
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.362
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.398
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "D17 by D11, D28; D85: True",
+     "conditions": {
+      "D85": true
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.272
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.31
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "D17 by D9, D28; D69: True",
+     "conditions": {
+      "D69": true
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.448
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.484
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T4",
+     "description": "D17 by D11, D28; D69: True",
+     "conditions": {
+      "D69": true
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.346
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.373
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T5",
+     "description": "D17 by D9, D28; D85: True, D34: D34",
+     "conditions": {
+      "D85": true,
+      "D34": "D34"
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.389
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.412
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T6",
+     "description": "D17 by D11, D28; D85: True, D34: D34",
+     "conditions": {
+      "D85": true,
+      "D34": "D34"
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.297
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.329
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T7",
+     "description": "D17 by D9, D28; D69: True, D34: D34",
+     "conditions": {
+      "D69": true,
+      "D34": "D34"
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.567
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.632
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T8",
+     "description": "D17 by D11, D28; D69: True, D34: D34",
+     "conditions": {
+      "D69": true,
+      "D34": "D34"
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.451
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.49
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T9",
+     "description": "D17 by D9, D28, D77; D85: True, D36: D36",
+     "conditions": {
+      "D85": true,
+      "D36": "D36"
+     },
+     "row_labels": [
+      "D9",
+      "D28",
+      "D77"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96",
+        "A.3"
+       ],
+       "values": [
+        0.385
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192",
+        "A.3"
+       ],
+       "values": [
+        0.419
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D38",
+        "96",
+        "A.4"
+       ],
+       "values": [
+        0.394
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D39",
+        "192",
+        "A.4"
+       ],
+       "values": [
+        0.427
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T10",
+     "description": "D17 by D11, D28, D77; D85: True, D36: D36",
+     "conditions": {
+      "D85": true,
+      "D36": "D36"
+     },
+     "row_labels": [
+      "D11",
+      "D28",
+      "D77"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96",
+        "A.3"
+       ],
+       "values": [
+        0.306
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192",
+        "A.3"
+       ],
+       "values": [
+        0.332
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D40",
+        "96",
+        "A.4"
+       ],
+       "values": [
+        0.311
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D41",
+        "192",
+        "A.4"
+       ],
+       "values": [
+        0.342
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T11",
+     "description": "D17 by D9, D28, D77; D69: True, D36: D36",
+     "conditions": {
+      "D69": true,
+      "D36": "D36"
+     },
+     "row_labels": [
+      "D9",
+      "D28",
+      "D77"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96",
+        "A.3"
+       ],
+       "values": [
+        0.548
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192",
+        "A.3"
+       ],
+       "values": [
+        0.617
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D38",
+        "96",
+        "A.4"
+       ],
+       "values": [
+        0.571
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D39",
+        "192",
+        "A.4"
+       ],
+       "values": [
+        0.64
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T12",
+     "description": "D17 by D11, D28, D77; D69: True, D36: D36",
+     "conditions": {
+      "D69": true,
+      "D36": "D36"
+     },
+     "row_labels": [
+      "D11",
+      "D28",
+      "D77"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96",
+        "A.3"
+       ],
+       "values": [
+        0.447
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192",
+        "A.3"
+       ],
+       "values": [
+        0.509
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D40",
+        "96",
+        "A.4"
+       ],
+       "values": [
+        0.468
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D41",
+        "192",
+        "A.4"
+       ],
+       "values": [
+        0.512
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T13",
+     "description": "D17 by D9, D28; D85: True, D7: B.1",
+     "conditions": {
+      "D85": true,
+      "D7": "B.1"
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.41
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.412
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T14",
+     "description": "D17 by D11, D28; D85: True, D7: B.1",
+     "conditions": {
+      "D85": true,
+      "D7": "B.1"
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.31
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.342
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T15",
+     "description": "D17 by D9, D28; D69: True, D7: B.1",
+     "conditions": {
+      "D69": true,
+      "D7": "B.1"
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.498
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.57
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T16",
+     "description": "D17 by D11, D28; D69: True, D7: B.1",
+     "conditions": {
+      "D69": true,
+      "D7": "B.1"
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.445
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.487
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T17",
+     "description": "D17 by D9, D28; D85: True, D2: B.2",
+     "conditions": {
+      "D85": true,
+      "D2": "B.2"
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.398
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.423
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T18",
+     "description": "D17 by D11, D28; D85: True, D2: B.2",
+     "conditions": {
+      "D85": true,
+      "D2": "B.2"
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.298
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.339
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T19",
+     "description": "D17 by D9, D28; D69: True, D2: B.2",
+     "conditions": {
+      "D69": true,
+      "D2": "B.2"
+     },
+     "row_labels": [
+      "D9",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96"
+       ],
+       "values": [
+        0.521
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192"
+       ],
+       "values": [
+        0.617
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T20",
+     "description": "D17 by D11, D28; D69: True, D2: B.2",
+     "conditions": {
+      "D69": true,
+      "D2": "B.2"
+     },
+     "row_labels": [
+      "D11",
+      "D28"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96"
+       ],
+       "values": [
+        0.432
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192"
+       ],
+       "values": [
+        0.481
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T21",
+     "description": "D17 by D9, D28, D84; D85: True",
+     "conditions": {
+      "D85": true
+     },
+     "row_labels": [
+      "D9",
+      "D28",
+      "D84"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96",
+        "C.1"
+       ],
+       "values": [
+        0.402
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192",
+        "C.1"
+       ],
+       "values": [
+        0.417
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D38",
+        "96",
+        "C.2"
+       ],
+       "values": [
+        0.388
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D39",
+        "192",
+        "C.2"
+       ],
+       "values": [
+        0.42
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "D38",
+        "96",
+        "C.3"
+       ],
+       "values": [
+        0.391
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "D39",
+        "192",
+        "C.3"
+       ],
+       "values": [
+        0.419
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T22",
+     "description": "D17 by D11, D28, D84; D85: True",
+     "conditions": {
+      "D85": true
+     },
+     "row_labels": [
+      "D11",
+      "D28",
+      "D84"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96",
+        "C.1"
+       ],
+       "values": [
+        0.298
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192",
+        "C.1"
+       ],
+       "values": [
+        0.331
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D40",
+        "96",
+        "C.2"
+       ],
+       "values": [
+        0.285
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D41",
+        "192",
+        "C.2"
+       ],
+       "values": [
+        0.327
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "D40",
+        "96",
+        "C.3"
+       ],
+       "values": [
+        0.279
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "D41",
+        "192",
+        "C.3"
+       ],
+       "values": [
+        0.347
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T23",
+     "description": "D17 by D9, D28, D84; D69: True",
+     "conditions": {
+      "D69": true
+     },
+     "row_labels": [
+      "D9",
+      "D28",
+      "D84"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D38",
+        "96",
+        "C.1"
+       ],
+       "values": [
+        0.491
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D39",
+        "192",
+        "C.1"
+       ],
+       "values": [
+        0.538
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D38",
+        "96",
+        "C.2"
+       ],
+       "values": [
+        0.476
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D39",
+        "192",
+        "C.2"
+       ],
+       "values": [
+        0.529
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "D38",
+        "96",
+        "C.3"
+       ],
+       "values": [
+        0.483
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "D39",
+        "192",
+        "C.3"
+       ],
+       "values": [
+        0.547
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T24",
+     "description": "D17 by D11, D28, D84; D69: True",
+     "conditions": {
+      "D69": true
+     },
+     "row_labels": [
+      "D11",
+      "D28",
+      "D84"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D40",
+        "96",
+        "C.1"
+       ],
+       "values": [
+        0.392
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D41",
+        "192",
+        "C.1"
+       ],
+       "values": [
+        0.447
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D40",
+        "96",
+        "C.2"
+       ],
+       "values": [
+        0.387
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D41",
+        "192",
+        "C.2"
+       ],
+       "values": [
+        0.439
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "D40",
+        "96",
+        "C.3"
+       ],
+       "values": [
+        0.421
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "D41",
+        "192",
+        "C.3"
+       ],
+       "values": [
+        0.461
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T25",
+     "description": "D80, D79, D81 by D28, D1; D9: D9",
+     "conditions": {
+      "D9": "D9"
+     },
+     "row_labels": [
+      "D28",
+      "D1"
+     ],
+     "columns": [
+      "D80",
+      "D79"
+     ],
+     "units": [
+      "s/iter",
+      "M"
+     ],
+     "rows_file": "A6",
+     "n_rows": 12
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "profile": "qual",
+   "description": "We provide a case study on ETTh1 of reprogramming 48 time series patches with 100 text prototypes in Fig. 5.",
+   "source_spans": [
+    "p9.20"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D7"
+    ],
+    "cases": [
+     "D9"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ]
+  },
+  {
+   "id": "E8",
+   "profile": "quant",
+   "description": "Tab. 7 provides an overall efficiency analysis of TIME-LLM with and without the backbone LLM",
+   "source_spans": [
+    "p9.28"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D1"
+    ],
+    "lens": [
+     "D80"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ]
+  },
+  {
+   "id": "E9",
+   "profile": "quant",
+   "description": "We evaluate the long-term forecasting performance on the well-established eight different benchmarks, including four ETT datasets (Zhou et al., 2021) (i.e., ETTh1, ETTh2, ETTm1, and ETTm2), Weather, Electricity, Traffic, and ILI from (Wu et al., 2023)",
+   "source_spans": [
+    "p15.4"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D31"
+    ],
+    "cases": [
+     "D32",
+     "D15",
+     "D13",
+     "D47",
+     "D16"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D60, D58, D17; D61: D61, D9: D9",
+     "conditions": {
+      "D61": "D61",
+      "D9": "D9"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "D60, D58, D17; D61: D61, D10: D10",
+     "conditions": {
+      "D61": "D61",
+      "D10": "D10"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "D60, D58, D17; D61: D61, D11: D11",
+     "conditions": {
+      "D61": "D61",
+      "D11": "D11"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T4",
+     "description": "D60, D58, D17; D61: D61, D12: D12",
+     "conditions": {
+      "D61": "D61",
+      "D12": "D12"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T5",
+     "description": "D60, D58, D17; D61: D61, D13: D13",
+     "conditions": {
+      "D61": "D61",
+      "D13": "D13"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T6",
+     "description": "D60, D58, D17; D61: D61, D47: D47",
+     "conditions": {
+      "D61": "D61",
+      "D47": "D47"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T7",
+     "description": "D60, D58, D17; D61: D61, D15: D15",
+     "conditions": {
+      "D61": "D61",
+      "D15": "D15"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        512,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T8",
+     "description": "D60, D58, D17; D61: D61, D16: D16",
+     "conditions": {
+      "D61": "D61",
+      "D16": "D16"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D17"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        96,
+        "MSE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T9",
+     "description": "D60, D58, D23; D62: D62, D52: D52",
+     "conditions": {
+      "D62": "D62",
+      "D52": "D52"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D23"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        2,
+        "SMAPE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T10",
+     "description": "D60, D58, D23; D62: D62, D22: D22",
+     "conditions": {
+      "D62": "D62",
+      "D22": "D22"
+     },
+     "row_labels": [],
+     "columns": [
+      "D60",
+      "D58",
+      "D23"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        8,
+        2,
+        "SMAPE"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "profile": "quant",
+   "description": "We conduct a hyperparameter sensitivity analysis focusing on the four important hyperparameters within TIME-LLM: namely, the number of backbone model layers, the number of text prototypes V ′, the time series input length T, and the number of patch reprogramming cross-attention heads K.",
+   "source_spans": [
+    "p17.2"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D1"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D80 by summary; method: D1",
+     "conditions": {
+      "method": "D1"
+     },
+     "row_labels": [
+      "summary"
+     ],
+     "columns": [
+      "D80",
+      {
+       "variable": "D80",
+       "field": "n"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "instances attained SOTA"
+       ],
+       "values": [
+        36,
+        40
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "instances across benchmarks"
+       ],
+       "values": [
+        40,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "D17, D18; comparator: second-best",
+     "conditions": {
+      "comparator": "second-best"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "units": [
+      "%",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        22,
+        16
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "profile": "quant",
+   "description": "Our complete results on short-term forecasting are presented in Tab. 12.",
+   "source_spans": [
+    "p18.14",
+    "p18.15"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D66",
+     "D19",
+     "D20",
+     "D1"
+    ],
+    "cases": [
+     "D48",
+     "D51"
+    ],
+    "lens": [
+     "D68",
+     "D56",
+     "D23"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D23, D68, D56; dataset: D51, comparator: D19",
+     "conditions": {
+      "dataset": "D51",
+      "comparator": "D19"
+     },
+     "row_labels": [],
+     "columns": [
+      "D23",
+      "D68",
+      "D56"
+     ],
+     "units": [
+      "%",
+      "%",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        23,
+        35,
+        26
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "profile": "quant",
+   "description": "Our full results in few-shot forecasting tasks are detailed in Tab. 14 and Tab. 15.",
+   "source_spans": [
+    "p18.18",
+    "p19.1"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D1"
+    ],
+    "context": [
+     "D69"
+    ]
+   },
+   "artefacts": [
+    "A1",
+    "A7",
+    "A8",
+    "A9"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D24, D23; D1: D1, D28: 6-48",
+     "conditions": {
+      "D1": "D1",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.005,
+        10.11
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "D24, D23; D19: D19, D28: 6-48",
+     "conditions": {
+      "D19": "D19",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.565,
+        10.597
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "D24, D23; D66: D66, D28: 6-48",
+     "conditions": {
+      "D66": "D66",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.056,
+        10.185
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T4",
+     "description": "D24, D23; D67: D67, D28: 6-48",
+     "conditions": {
+      "D67": "D67",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.036,
+        10.564
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T5",
+     "description": "D24, D23; D20: D20, D28: 6-48",
+     "conditions": {
+      "D20": "D20",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.019,
+        10.38
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T6",
+     "description": "D24, D23; D83: D83, D28: 6-48",
+     "conditions": {
+      "D83": "D83",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.036,
+        11.1
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T7",
+     "description": "D24, D23; D26: D26, D28: 6-48",
+     "conditions": {
+      "D26": "D26",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.078,
+        10.958
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T8",
+     "description": "D24, D23; D85: D85, D28: 6-48",
+     "conditions": {
+      "D85": "D85",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.134,
+        11.338
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T9",
+     "description": "D24, D23; D82: D82, D28: 6-48",
+     "conditions": {
+      "D82": "D82",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.418,
+        11.36
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T10",
+     "description": "D24, D23; D32: D32, D28: 6-48",
+     "conditions": {
+      "D32": "D32",
+      "D28": "6-48"
+     },
+     "row_labels": [],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      "1",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        3.8,
+        13.313
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T11",
+     "description": "D24, D23 by dataset, model; summary: mean",
+     "conditions": {
+      "summary": "mean"
+     },
+     "row_labels": [
+      "dataset",
+      "model"
+     ],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "units": [
+      null,
+      "%"
+     ],
+     "rows_file": "A7",
+     "n_rows": 28
+    },
+    {
+     "id": "T12",
+     "description": "D24, D23 by dataset, summary",
+     "row_labels": [
+      "dataset",
+      "summary"
+     ],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "rows_file": "A8",
+     "n_rows": 28
+    },
+    {
+     "id": "T13",
+     "description": "D24, D23 by dataset, setting; summary: mean",
+     "conditions": {
+      "summary": "mean"
+     },
+     "row_labels": [
+      "dataset",
+      "setting"
+     ],
+     "columns": [
+      "D24",
+      "D23"
+     ],
+     "rows_file": "A9",
+     "n_rows": 28
+    },
+    {
+     "id": "T14",
+     "description": "D80; setting: D69, scope: 10% few-shot learning, benchmarks: seven different time series benchmarks, cases: total cases",
+     "conditions": {
+      "setting": "D69",
+      "scope": "10% few-shot learning",
+      "benchmarks": "seven different time series benchmarks",
+      "cases": "total cases"
+     },
+     "row_labels": [],
+     "columns": [
+      "D80"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        35
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "profile": "quant",
+   "description": "The full results of zero-shot forecasting are summarized in Tab. 16.",
+   "source_spans": [
+    "p19.31",
+    "p20.7",
+    "p20.9",
+    "p21.13",
+    "p21.14",
+    "p21.15"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D30"
+    ],
+    "cases": [
+     "D32"
+    ],
+    "lens": [
+     "D18",
+     "D17"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D23, D68, D56 by method",
+     "row_labels": [
+      "method"
+     ],
+     "columns": [
+      "D23",
+      "D68",
+      "D56"
+     ],
+     "units": [
+      "%",
+      "1",
+      "1"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "D1"
+       ],
+       "values": [
+        11.171,
+        3.282,
+        0.151
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "D19"
+       ],
+       "values": [
+        14.453,
+        5.035,
+        0.203
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "D20"
+       ],
+       "values": [
+        10.41,
+        3.31,
+        0.14
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "D66"
+       ],
+       "values": [
+        12.616,
+        4.271,
+        0.168
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "D67"
+       ],
+       "values": [
+        18.64,
+        4.612,
+        0.247
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "D68"
+       ],
+       "values": [
+        15.028,
+        2.793,
+        0.196
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "D69"
+       ],
+       "values": [
+        12.927,
+        3.653,
+        0.174
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "D17, D18; comparator: baseline",
+     "conditions": {
+      "comparator": "baseline"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "units": [
+      "%",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        23.5,
+        12.4
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "D17, D18; method: D1, scenario: cross-domain",
+     "conditions": {
+      "method": "D1",
+      "scenario": "cross-domain"
+     },
+     "row_labels": [],
+     "columns": [
+      "D17",
+      "D18"
+     ],
+     "units": [
+      "%",
+      "%"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        20.8,
+        11.3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "profile": "qual",
+   "description": "We also offer visual comparisons of the forecasting results in both few-shot and zero-shot scenarios, as depicted in Fig. 9 and Fig. 10.",
+   "source_spans": [
+    "p21.16"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D70",
+     "D69"
+    ],
+    "cases": [
+     "D85"
+    ],
+    "procedure": [
+     "D31"
+    ]
+   },
+   "artefacts": [
+    "A1"
+   ]
+  },
+  {
+   "id": "E15",
+   "profile": "quant",
+   "description": "Table 17: Full ablations on ETTh1 and ETTm1 in predicting 96 and 192 steps ahead (MSE reported).",
+   "source_spans": [
+    "p22.12",
+    "p23.1",
+    "p23.19",
+    "p24.2",
+    "p24.4",
+    "p24.6",
+    "p24.8"
+   ],
+   "availability": {
+    "level": "not_stated"
+   },
+   "setup": {
+    "studied": [
+     "D66"
+    ],
+    "cases": [
+     "D9",
+     "D11"
+    ],
+    "procedure": [
+     "D31"
+    ],
+    "lens": [
+     "D17"
+    ]
+   },
+   "artefacts": [
+    "A1",
+    "A10",
+    "A11",
+    "A12"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "D17 by D85, D31, D34, D73, D69",
+     "row_labels": [
+      "D85",
+      "D31",
+      "D34",
+      "D73",
+      "D69"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows_file": "A10",
+     "n_rows": 32
+    },
+    {
+     "id": "T2",
+     "description": "D17 by D85, D31, D34, D73, D69, D77",
+     "row_labels": [
+      "D85",
+      "D31",
+      "D34",
+      "D73",
+      "D69",
+      "D77"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows_file": "A11",
+     "n_rows": 24
+    },
+    {
+     "id": "T3",
+     "description": "D17 by D85, D31, D69, D74; D34: D34, D73: D78",
+     "conditions": {
+      "D34": "D34",
+      "D73": "D78"
+     },
+     "row_labels": [
+      "D85",
+      "D31",
+      "D69",
+      "D74"
+     ],
+     "columns": [
+      "D17"
+     ],
+     "rows_file": "A12",
+     "n_rows": 24
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id_type": "reference",
+   "target": "Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Language models are few-shot learners. Advances in Neural Information Processing Systems, 33: 1877–1901, 2020.",
+   "id": "B1"
+  },
+  {
+   "id_type": "arxiv",
+   "target": "2202.10629",
+   "id": "B2"
+  },
+  {
+   "id_type": "arxiv",
+   "target": "2302.13971",
+   "id": "B3"
+  },
+  {
+   "id_type": "reference",
+   "target": "Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, et al. Language models are unsupervised multitask learners. OpenAI blog, 1 (8): 9, 2019.",
+   "id": "B4"
+  },
+  {
+   "id_type": "reference",
+   "target": "Taesung Kim, Jinhee Kim, Yunwon Tae, Cheonbok Park, Jang-Ho Choi, and Jaegul Choo. Reversible instance normalization for accurate time-series forecasting against distribution shift. In International Conference on Learning Representations, 2021.",
+   "id": "B5"
+  },
+  {
+   "id_type": "reference",
+   "target": "Chao-Han Huck Yang, Yun-Yun Tsai, and Pin-Yu Chen. Voice2series: Reprogramming acoustic models for time series classification. In International Conference on Machine Learning, pp.\\ 11808–11819. PMLR, 2021.",
+   "id": "B6"
+  },
+  {
+   "id_type": "arxiv",
+   "target": "2306.13549",
+   "id": "B7"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.52202/075280-1877",
+   "id": "B8"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.1609/aaai.v37i6.25854",
+   "id": "B9"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.52202/075280-0441",
+   "id": "B10"
+  },
+  {
+   "id_type": "reference",
+   "target": "Yuqi Nie, Nam H Nguyen, Phanwadee Sinthong, and Jayant Kalagnanam. A time series is worth 64 words: Long-term forecasting with transformers. In International Conference on Learning Representations, 2023.",
+   "id": "B11"
+  },
+  {
+   "id_type": "reference",
+   "target": "Haixu Wu, Jiehui Xu, Jianmin Wang, and Mingsheng Long. Autoformer: Decomposition transformers with auto-correlation for long-term series forecasting. Advances in Neural Information Processing Systems, 34: 22419–22430, 2021.",
+   "id": "B12"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.52202/075280-0861",
+   "id": "B13"
+  },
+  {
+   "id_type": "reference",
+   "target": "Boris N Oreshkin, Dmitri Carpov, Nicolas Chapados, and Yoshua Bengio. N-beats: Neural basis expansion analysis for interpretable time series forecasting. In International Conference on Learning Representations, 2020.",
+   "id": "B14"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.1609/aaai.v37i6.25854",
+   "id": "B15"
+  },
+  {
+   "id_type": "reference",
+   "target": "Haixu Wu, Tengge Hu, Yong Liu, Hang Zhou, Jianmin Wang, and Mingsheng Long. Timesnet: Temporal 2d-variation modeling for general time series analysis. In International Conference on Learning Representations, 2023.",
+   "id": "B16"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.1016/j.ijforecast.2018.06.001",
+   "id": "B17"
+  },
+  {
+   "id_type": "doi",
+   "target": "10.1609/aaai.v35i12.17325",
+   "id": "B18"
+  },
+  {
+   "id_type": "reference",
+   "target": "Diederik P. Kingma and Jimmy Ba. Adam: A method for stochastic optimization. International Conference on Learning Representations, 2015.",
+   "id": "B19"
+  },
+  {
+   "id_type": "reference",
+   "target": "Julien Herzen, Francesco Lassig, Samuele Giuliano Piazzetta, Thomas Neuer, Leo Tafti, Guillaume Raille, Tomas Van Pottelbergh, Marek Pasieka, Andrzej Skrodzki, Nicolas Huguenin, et al. Darts: User-friendly modern machine learning for time series. The Journal of Machine Learning Research, 23 (1): 5442–5447, 2022.",
+   "id": "B20"
+  }
+ ],
+ "warrants": [
+  {
+   "id": "W1",
+   "reasoning": "inductive",
+   "premises": [],
+   "text": "TIME-LLM remains competitive even when compared with the SOTA model, N-HiTS (Challu et al., 2023b) , w.r.t."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A1",
+   "kind": "code",
+   "uri": "https://github.com/KimMeen/Time-LLM",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A2",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E3.T1.csv",
+   "version": "sha256:81e49aae5fa0a34016213cc4bb840b9cc86f92ff7f177c71802699b348063b0a",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 16 rows of table E3.T1: D17, D18 by D84, D29",
+   "columns": [
+    {
+     "name": "D84",
+     "dimension": "D84"
+    },
+    {
+     "name": "D29",
+     "dimension": "D29"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    },
+    {
+     "name": "D18",
+     "variable": "D18"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A3",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E4.T25.csv",
+   "version": "sha256:78c012a1352260c2ab5bf05e75a34cef11e3561d238cde3bf0e0f012dc530581",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 32 rows of table E4.T25: D17, D18 by data, method",
+   "columns": [
+    {
+     "name": "data",
+     "dimension": "data"
+    },
+    {
+     "name": "method",
+     "dimension": "method"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    },
+    {
+     "name": "D18",
+     "variable": "D18"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A4",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E4.T26.csv",
+   "version": "sha256:5a7643480609da037c9cb3fbb22dc46c9420d51f763009e0d604a416a003158c",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 16 rows of table E4.T26: D17, D18 by data, method, horizon",
+   "columns": [
+    {
+     "name": "data",
+     "dimension": "data"
+    },
+    {
+     "name": "method",
+     "dimension": "method"
+    },
+    {
+     "name": "horizon",
+     "dimension": "horizon"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    },
+    {
+     "name": "D18",
+     "variable": "D18"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A5",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E5.T1.csv",
+   "version": "sha256:1f10079a7fa9b1aa7f33305b2372017693f3236b638aec38917d90c403d90087",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 28 rows of table E5.T1: D17, D18 by D1, D9, D10",
+   "columns": [
+    {
+     "name": "D1",
+     "dimension": "D1"
+    },
+    {
+     "name": "D9",
+     "dimension": "D9"
+    },
+    {
+     "name": "D10",
+     "dimension": "D10"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    },
+    {
+     "name": "D18",
+     "variable": "D18"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A6",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E6.T25.csv",
+   "version": "sha256:4a50098349bd04e99a0af197abd584a5767b6bd638acdc113df12172a4d39a86",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 12 rows of table E6.T25: D80, D79, D81 by D28, D1; D9: D9",
+   "columns": [
+    {
+     "name": "D28",
+     "dimension": "D28"
+    },
+    {
+     "name": "D1",
+     "dimension": "D1"
+    },
+    {
+     "name": "D80",
+     "variable": "D80"
+    },
+    {
+     "name": "D79",
+     "variable": "D79"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A7",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E12.T11.csv",
+   "version": "sha256:3d5efe03a2aeab06ff6dd175c640cd612c836ecd587354cfc9942f82a137c03c",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 28 rows of table E12.T11: D24, D23 by dataset, model; summary: mean",
+   "columns": [
+    {
+     "name": "dataset",
+     "dimension": "dataset"
+    },
+    {
+     "name": "model",
+     "dimension": "model"
+    },
+    {
+     "name": "D24",
+     "variable": "D24"
+    },
+    {
+     "name": "D23",
+     "variable": "D23"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A8",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E12.T12.csv",
+   "version": "sha256:212c2fc291dd78b86aeb88cb2b9925b1680a86615b1a889d855e09ff83117e5e",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 28 rows of table E12.T12: D24, D23 by dataset, summary",
+   "columns": [
+    {
+     "name": "dataset",
+     "dimension": "dataset"
+    },
+    {
+     "name": "summary",
+     "dimension": "summary"
+    },
+    {
+     "name": "D24",
+     "variable": "D24"
+    },
+    {
+     "name": "D23",
+     "variable": "D23"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A9",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E12.T13.csv",
+   "version": "sha256:bd47b65f1d59cdb47e9c9252b1e94ee7dbc30e1fd07ccea22afccea39860ca10",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 28 rows of table E12.T13: D24, D23 by dataset, setting; summary: mean",
+   "columns": [
+    {
+     "name": "dataset",
+     "dimension": "dataset"
+    },
+    {
+     "name": "setting",
+     "dimension": "setting"
+    },
+    {
+     "name": "D24",
+     "variable": "D24"
+    },
+    {
+     "name": "D23",
+     "variable": "D23"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A10",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E15.T1.csv",
+   "version": "sha256:0f6605d5af82a43f84d89d3d4337fd71c01cc46f9673d3800300073b4098c63a",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 32 rows of table E15.T1: D17 by D85, D31, D34, D73, D69",
+   "columns": [
+    {
+     "name": "D85",
+     "dimension": "D85"
+    },
+    {
+     "name": "D31",
+     "dimension": "D31"
+    },
+    {
+     "name": "D34",
+     "dimension": "D34"
+    },
+    {
+     "name": "D73",
+     "dimension": "D73"
+    },
+    {
+     "name": "D69",
+     "dimension": "D69"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A11",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E15.T2.csv",
+   "version": "sha256:55ab660422a57629f0f190862efcd597f839c0bb4fb9de6c7c8411374e9ef85c",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 24 rows of table E15.T2: D17 by D85, D31, D34, D73, D69, D77",
+   "columns": [
+    {
+     "name": "D85",
+     "dimension": "D85"
+    },
+    {
+     "name": "D31",
+     "dimension": "D31"
+    },
+    {
+     "name": "D34",
+     "dimension": "D34"
+    },
+    {
+     "name": "D73",
+     "dimension": "D73"
+    },
+    {
+     "name": "D69",
+     "dimension": "D69"
+    },
+    {
+     "name": "D77",
+     "dimension": "D77"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A12",
+   "kind": "data",
+   "uri": "https://entrylib.org/p/2026.000027/v1/files/claimset.E15.T3.csv",
+   "version": "sha256:9ffdc4a0a30f253efde7bb533557f4ac71df0e310bf00b6e929f768174e5dca7",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 24 rows of table E15.T3: D17 by D85, D31, D69, D74; D34: D34, D73: D78",
+   "columns": [
+    {
+     "name": "D85",
+     "dimension": "D85"
+    },
+    {
+     "name": "D31",
+     "dimension": "D31"
+    },
+    {
+     "name": "D69",
+     "dimension": "D69"
+    },
+    {
+     "name": "D74",
+     "dimension": "D74"
+    },
+    {
+     "name": "D17",
+     "variable": "D17"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "category": "sample_size",
+   "statement": "5% time series is not sufficient to constitute a training set for few-shot learning evaluations.",
+   "affects": [
+    "C17",
+    "C2",
+    "C20",
+    "C4",
+    "C5",
+    "C12",
+    "C13",
+    "C14"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none",
+   "source_spans": [
+    "p21.1"
+   ],
+   "provenance": "extracted"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "O1",
+   "question": "Whether unlocking the knowledge within LLMs to activate their ability for general time series forecasting in a way that is accurate, data-efficient, and task-agnostic is possible remains unestablished.",
+   "source_spans": [
+    "p2.2"
+   ]
+  },
+  {
+   "id": "O2",
+   "question": "Whether optimal reprogramming representations, enriching LLMs with explicit time series knowledge through continued pre-training, or building multimodal models with joint reasoning across time series, natural language, and other modalities improves forecasting performance is not established.",
+   "source_spans": [
+    "p9.30"
+   ],
+   "claims": [
+    "C1",
+    "C3",
+    "C2"
+   ]
+  },
+  {
+   "id": "O3",
+   "question": "Whether developing broadly capable forecasting models that are accurate, data-efficient, and task-agnostic across diverse time series data is possible remains unestablished.",
+   "source_spans": [
+    "p14.3"
+   ]
+  }
+ ],
+ "schema_version": "0.60",
+ "contributors": [
+  {
+   "id": "P1",
+   "type": "agent",
+   "name": "Claimset converter",
+   "positions": [
+    "converter"
+   ],
+   "models": [
+    {
+     "model": "M1",
+     "role": "subagent"
+    },
+    {
+     "model": "M2",
+     "role": "subagent"
+    },
+    {
+     "model": "M3",
+     "role": "subagent"
+    }
+   ],
+   "system": {
+    "name": "claimset-convert",
+    "version": "0.11.0.dev0"
+   },
+   "ai_tasks": [
+    {
+     "task": "json_preparation",
+     "extent": "full"
+    }
+   ],
+   "tools": [
+    "none"
+   ],
+   "record_source": "harness",
+   "credit_roles": [
+    "data_curation"
+   ]
+  },
+  {
+   "type": "organisation",
+   "name": "EntryLib",
+   "id": "P2",
+   "positions": [
+    "conversion_guarantor"
+   ],
+   "credit_roles": [
+    "validation"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "M1",
+   "provider": "landmark",
+   "name": "landmark-1",
+   "version": "landmark-1",
+   "identifier": "landmark-1",
+   "weights": "api_only",
+   "accessed": "2026-12-29"
+  },
+  {
+   "id": "M2",
+   "provider": "Mistral AI",
+   "name": "mistral-small-latest",
+   "version": "mistral-small-latest",
+   "identifier": "mistral-small-latest",
+   "weights": "api_only",
+   "accessed": "2026-12-29"
+  },
+  {
+   "id": "M3",
+   "provider": "Mistral AI",
+   "name": "mistral-medium-latest",
+   "version": "mistral-medium-latest",
+   "identifier": "mistral-medium-latest",
+   "weights": "api_only",
+   "accessed": "2026-12-29"
+  }
+ ],
+ "entry": {
+  "id": "entrylib:2026.000027",
+  "version": 1,
+  "date": "2026-12-29",
+  "status": "active"
+ }
+}
