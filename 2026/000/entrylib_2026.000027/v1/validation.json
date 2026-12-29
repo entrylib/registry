@@ -1,0 +1,555 @@
+{
+ "validator": "claimset 0.60.0",
+ "spec": "0.60",
+ "screening": "screening-1",
+ "submission": {
+  "errors": [],
+  "warnings": [
+   {
+    "rule": "W5",
+    "where": "study.classification.keywords",
+    "message": "recommended: keywords help the platform classify the claimset"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C16",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C17",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C18",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C19",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C20",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C22",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C23",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C24",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C26",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C27",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C37",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C42",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C43",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C44",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W23",
+    "where": "claims:C48",
+    "message": "no evidence or citation supports it and no claim rests on it: check that the source's argument uses it; leave it out if not"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C28",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C29",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C30",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C32",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C33",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C34",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C35",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C36",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C38",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C39",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C40",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C41",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C45",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C46",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C47",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C49",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C50",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C51",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C52",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C53",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C54",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C55",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C56",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C58",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C59",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C60",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C61",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W25",
+    "where": "claims:C62",
+    "message": "a secondary result on which no claim, warrant or open question rests, and that stands in no relation to another claim: keep it only if it states a loss, limit or null result of the study's own method; otherwise the result table of its evidence holds it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C5.about.object[0]",
+    "message": "D17 (variable) is part of the study the claim rests on but no setup of its evidence (E4) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C5.about.comparator",
+    "message": "D19 (method) is part of the study the claim rests on but no setup of its evidence (E4) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C7.about.subject",
+    "message": "D7 (method) is part of the study the claim rests on but no setup of its evidence (E6) names it"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C8",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C9.about.subject",
+    "message": "'input length' is the term of D58: give the ID instead"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C14.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C17.about.subject",
+    "message": "'LLMs' is the term of D30: give the ID instead"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C23",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C26",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C28.about.comparator",
+    "message": "'GPT4TS' is the term of D19: give the ID instead"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C29.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E2) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C29.about.comparator",
+    "message": "D20 (method) is part of the study the claim rests on but no setup of its evidence (E2) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C30.about.comparator",
+    "message": "D19 (method) is part of the study the claim rests on but no setup of its evidence (E3) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C34.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E5) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C35.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E5) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C35.about.comparator",
+    "message": "D33 (method) is part of the study the claim rests on but no setup of its evidence (E5) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C36.about.comparator",
+    "message": "D35 (method) is part of the study the claim rests on but no setup of its evidence (E6) names it"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C38",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C39",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C40.about.subject",
+    "message": "'LLMs' is the term of D30: give the ID instead"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C41",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C42",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C43",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C46",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C47.about.subject",
+    "message": "'heads K' is the term of D60: give the ID instead"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C49",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W27",
+    "where": "claims:C52",
+    "message": "no about: record the claim's atom (subject, object, comparator) so the claim can be found by what it is about"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C53.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C54.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C55.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C55.about.comparator",
+    "message": "D33 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C56.about.comparator",
+    "message": "D77 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C58.about.subject",
+    "message": "D78 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C59.about.comparator",
+    "message": "D66 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C60.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C61.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C61.about.comparator",
+    "message": "D19 (method) is part of the study the claim rests on but no setup of its evidence (E13) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C62.about.subject",
+    "message": "D1 (method) is part of the study the claim rests on but no setup of its evidence (E15) names it"
+   },
+   {
+    "rule": "W28",
+    "where": "claims:C62.about.comparator",
+    "message": "D19 (method) is part of the study the claim rests on but no setup of its evidence (E15) names it"
+   },
+   {
+    "rule": "W64",
+    "where": "evidence:E10.description",
+    "message": "mathematics outside a formula ('f text prototypes V ′, the time series in'): write it in LaTeX inside $…$ or $$…$$ (§8 rule 6)"
+   },
+   {
+    "rule": "W64",
+    "where": "claims:C19.about.relation",
+    "message": "mathematics outside a formula ('al forecasts ˆ Y(i) ∈ R1×H'): write it in LaTeX inside $…$ or $$…$$ (§8 rule 6)"
+   },
+   {
+    "rule": "W64",
+    "where": "claims:C48.about.relation",
+    "message": "mathematics outside a formula ('f text prototypes V ′, the time series in'): write it in LaTeX inside $…$ or $$…$$ (§8 rule 6)"
+   },
+   {
+    "rule": "W61",
+    "where": "claims",
+    "message": "C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62 have no name: give each claim a name, what its statement says in a few words, as the heading of a result does (§3.3); readers find their way by them"
+   },
+   {
+    "rule": "W70",
+    "where": "evidence",
+    "message": "E9.T1, E9.T2, E9.T3, E9.T4, E9.T5, E9.T6, E9.T7, E9.T8, E9.T9, E9.T10 are cited by no claim: write the claim that says what each shows, its pattern rather than its values (§3.4, Tables and claims), or move a file of values out of the evidence into an artefact"
+   },
+   {
+    "rule": "W9",
+    "where": "artefacts:A1.licence",
+    "message": "recommended: state the artefact's licence (SPDX identifier)"
+   },
+   {
+    "rule": "W8",
+    "where": "evidence:E1",
+    "message": "no estimate and no results: add a structured results list for the numbers this evidence produced"
+   },
+   {
+    "rule": "W8",
+    "where": "evidence:E2",
+    "message": "no estimate and no results: add a structured results list for the numbers this evidence produced"
+   },
+   {
+    "rule": "W8",
+    "where": "evidence:E8",
+    "message": "no estimate and no results: add a structured results list for the numbers this evidence produced"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C2.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C4.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "W17",
+    "where": "claims:C5.statement",
+    "message": "5% in the statement match no recorded result, table cell, test parameter, scope condition or referenced definition: record the number as a result (or the setting in the scope), or check it"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C6.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C10.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C11.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C16.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C23.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C25.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "W17",
+    "where": "claims:C38.statement",
+    "message": "6.6, 0.2% in the statement match no recorded result, table cell, test parameter, scope condition or referenced definition: record the number as a result (or the setting in the scope), or check it"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C54.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C60.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "S7",
+    "where": "claims:C62.statement",
+    "message": "possible evaluative rhetoric (e.g. 'novel', 'remarkable'; 'significant' only as 'statistically significant'); state the finding plainly"
+   },
+   {
+    "rule": "W21",
+    "where": "artefacts:A1.uri",
+    "message": "the link names a branch or a moving reference, not a commit: what it shows will change; pin it to the full commit hash"
+   },
+   {
+    "rule": "W48",
+    "where": "claims:C1",
+    "message": "no limitation affects this principal claim or what it rests on: declare what could bias, reverse or limit it within its scope (§3.9)"
+   },
+   {
+    "rule": "W1",
+    "where": "contributors:P2",
+    "message": "ror or registration recommended for organisations"
+   }
+  ]
+ },
+ "classifier": "OpenAlex/bert-base-multilingual-cased-finetuned-openalex-topic-classification-title-abstract@7856c776a1d10ae58ee91045af0776807910de96",
+ "subfield": {
+  "chosen_by": "guarantor",
+  "classifier": "openalex:subfields/1803"
+ }
+}
